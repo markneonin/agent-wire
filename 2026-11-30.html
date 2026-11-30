@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 30.11.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">2 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">30.11.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Разработчик собрал домашнюю «фабрику кода»: Claude Code в отдельных VM, задачи из Forgejo, а ключи агентам не выдаются</a></li><li><a href="#s2">Саймон Уиллисон: картинки, нарисованные LLM кодом, часто полезнее, чем от генераторов изображений</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>29.11</span></div>
+      <h2>Разработчик собрал домашнюю «фабрику кода»: Claude Code в отдельных VM, задачи из Forgejo, а ключи агентам не выдаются</h2>
+      <div class="gist"><p>Автор перенёс агентную разработку с ноутбука на б/у Dell Optiplex Micro (i5-13500T, 32 ГБ) с Proxmox: на проект своя VM, её поднимает самописный CLI kamino (cloud-init, Ansible, chezmoi). Харнесс tipoca слушает вебхуки Forgejo: метки status/ready, stage/research, stage/plan и stage/implement ведут интерактивные сессии Claude в tmux. Cron-задачи из .agents/jobs/&lt;job&gt;.md идут от отдельного Linux-пользователя без sudo и доступа к Forgejo. Они лишь заявляют действия, а tipoca сверяет их с лимитами (в примере до 1 PR и 3 issue) и выполняет сам. Sentry он опрашивает по расписанию: на новую issue отдельный Claude. Код на 99% навайбкожен; конфигов и репозитория tipoca в статье я не нашёл.</p><p>Claude Code, worktree и фоновые агенты у тебя есть, новое здесь в границах доступа. Infisical Agent Vault работает прокси и держит ключи вне VM. Деплой идёт через Semaphore UI, SSH-ключей агент не видит, но отравленный код всё ещё может попасть в прод через артефакт сборки. Автор хочет заменить Agent Vault обёрткой над mitmproxy: Infisical подталкивает к своей платформе. На HN многие сомневаются, что такая «фабрика» даёт измеримый выигрыш против обычного Claude Code или Codex. Первый шаг: изучить github.com/infisical/agent-vault, а для лимитов на действия github/gh-aw, вдохновивший формат задач.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У него задачи по расписанию только заявляют действия, а tipoca проверяет лимиты (например, 1 PR и 3 issue) и выполняет их сам. Добавить в скилл loop-design такое правило для автономных циклов?</li><li>Его фоновые задачи идут от отдельного Linux-пользователя без sudo и прав на трекер, потому что читают непроверенные данные вроде Sentry. Так же урезать права нашим headless-запускам `claude -p`, читающим чужой ввод?</li><li>Agent Vault подставляет ключи на уровне прокси, и в VM их нет. Попробовать его для агентов на отдельной машине или в поде, в дополнение к скиллу secrets?</li><li>Деплой у него делает Semaphore по вебхуку после прогона на `main`, только своим скриптом, а SSH-ключи агенту недоступны. Записать такую границу деплоя правилом в CLAUDE.md проектов с продом?</li></ul></div>
+      <a class="source" href="https://kudmitry.com/articles/self-hosted-software-development-factory/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Simon Willison</span><span>28.11</span></div>
+      <h2>Саймон Уиллисон: картинки, нарисованные LLM кодом, часто полезнее, чем от генераторов изображений</h2>
+      <div class="gist"><p>Уиллисон считает, что SVG, HTML Canvas и скрипты для Blender часто практичнее картинок от Nano Banana или ChatGPT Images. Главная причина - редактируемость: код можно поправить руками или моделью без дрейфа, который копится при переделках через text-to-image. У растровых картинок при увеличении бывают артефакты, текст не так стабилен, как настоящие шрифты, а отдельные элементы не двигаются (в апдейте отмечено: Ideogram 4.0 заявляет управление макетом через bounding boxes). Для проверки Gemini 4 Neon в AI Studio сделал SVG-постер о программе спасения какапо в дизайне 1970-х. Уиллисон дорабатывал его репликами: сделать птицу реалистичнее, найдя референсы поиском по картинкам, и исправить текст, не влезший в плашку; другие дефекты показал ещё двумя скриншотами. Цифры на постере он проверил: они верны. Фотореализм он оставляет генераторам изображений.</p><p>Тебе это важно, потому что твой скилл image-create покрывает любой запрос на картинку и опирается на Nano Banana, а постеры, диаграммы, UI-компоненты, визуализации и игровые ассеты, по Уиллисону, лучше делать кодом. Первый шаг: в AI Studio на Gemini 4 Neon попроси &quot;Create an SVG poster promoting the Kakapo recovery project, research details first&quot;, подставив свою тему, и добавь пожелание по стилю, как его &quot;make the poster look really cool and give it a 1970s graphic design&quot;.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в image-create развилку: постеры, диаграммы, UI, визуализации и игровые ассеты делать кодом (SVG, HTML Canvas, Blender-скрипт), фотореализм оставить генератору изображений?</li><li>Уиллисон показывал модели дефекты скриншотами (&quot;Also these&quot;) - добавить в скилл шаг: отрендерить SVG, посмотреть, влезает ли текст в плашки, и вернуть модели скриншот проблемных мест?</li><li>Добавить в шаблон промпта для инфопостеров &quot;research details first&quot;, а для реалистичных объектов - поиск картинок-референсов?</li><li>Он проверил, верна ли статистика на постере - добавить такую сверку фактов обязательным шагом для картинок с цифрами?</li></ul></div>
+      <a class="source" href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>GitHub: Command &#x27;[&#x27;gh&#x27;, &#x27;api&#x27;, &#x27;-X&#x27;, &#x27;GET&#x27;, &#x27;search/repositories&#x27;, &#x27;-f&#x27;, &#x27;q=coding agent in:name,description created:&gt;2026-11-16 stars:&gt;=150&#x27;, &#x27;-f&#x27;, &#x27;sort=stars&#x27;, &#x27;-f&#x27;, &#x27;per_page=20&#x27;]&#x27; returned non-zero exit status 1.</li></ul></footer>
+</main>
+
+</body>
+</html>
