@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 01.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">01.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Ratchet: линтер для CLAUDE.md и SKILL.md, превращающий часть правил в детерминированные проверки через хуки агентов</a></li><li><a href="#s2">agent-desktop-fleet (adf): несколько изолированных Linux-десктопов для агентов на своей машине, в microVM и с MCP-инструментами</a></li><li><a href="#s3">Unprompted: набор правил и линтер против шаблонного веб-дизайна от кодинг-агентов</a></li><li><a href="#s4">Cloudflare выложила веса Clairic (27B) и Clairic-flash (9B), моделей для извлечения типизированных полей из текста, картинок и PDF</a></li><li><a href="#s5">Skillland выложила три агентских скилла, которые проверяют, чинят и создают SKILL.md через свой валидатор</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>01.12</span></div>
+      <h2>Ratchet: линтер для CLAUDE.md и SKILL.md, превращающий часть правил в детерминированные проверки через хуки агентов</h2>
+      <div class="gist"><p>Ratchet - Rust-бинарник (~5 МБ, MIT), репозиторий создан 28 ноября 2026. `ratchet lint` проверяет CLAUDE.md, AGENTS.md и SKILL.md: битые ссылки, устаревшие упоминания, непроверяемые утверждения, и отделяет то, что можно форсить, от прозы. В правиле есть `when`, `level`, `deny`, замена `use`, сообщение `say` и тестовые примеры `ok`/`bad`. При вызове инструмента команда разбирается (включая `sh -c`, пайпы и редиректы) без LLM, примерно за 1,8 мс; в режиме `enforce` агент получает отказ с `fix:`. Ещё есть `ask`, `warn` и `shadow` (только лог). Поддержаны 9 агентов, включая Claude Code, Codex CLI, Gemini CLI и OpenCode. Дыры: не отслеживаются shell-маски, предыдущий `cd`, `python -c`, рекурсивный поиск; мягкое «prefer pnpm» не поднимается выше `warn`; в OpenCode правила на finish и commit работают только через `ratchet check` и CI.</p><p>Хуки у тебя уже есть, новое здесь - линтер инструкций и декларативные правила с самотестами, общие для разных агентов. Правила в `.ratchet/checks.yaml` агент не читает, и токены промпта они не тратят. Начни с `cargo install --git https://github.com/itsthecsguy/ratchet --locked ratchet-cli` (Rust 1.82+), затем `ratchet lint` и `ratchet try &quot;npm install lodash&quot;`. `ratchet setup` пока не спеши запускать: он ставит хуки и по умолчанию включает `enforce`; для обкатки есть `--level shadow`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать `ratchet lint` по нашим CLAUDE.md, AGENTS.md и SKILL.md, чтобы найти битые ссылки, устаревшие упоминания и правила, которые стоит перенести из прозы в проверки?</li><li>Добавить в наши блокирующие хуки примеры `ok`/`bad` рядом с каждым правилом, как в Ratchet, и прогонять их как самотест?</li><li>Обкатывать новые запреты в режиме только логирования (как `shadow`) и лишь после этого включать блокировку?</li></ul></div>
+      <a class="source" href="https://github.com/itsthecsguy/ratchet" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>01.12</span></div>
+      <h2>agent-desktop-fleet (adf): несколько изолированных Linux-десктопов для агентов на своей машине, в microVM и с MCP-инструментами</h2>
+      <div class="gist"><p>adf (CodeGeek04, Go, Apache-2.0) даёт только инфраструктуру, агент твой. Каждый десктоп - microVM smolvm с Xvfb, openbox и Firefox 1280x800, копия работающего шаблона (copy-on-write). Через `adf mcp` доступны создание и пауза, скриншоты, клики, ввод и `run_command`. `adf console` показывает все экраны вживую, CPU, память, последнее действие и даёт перехватить управление; только 127.0.0.1, одноразовый токен. Замеры на M5 24 ГБ: создание 0,5-1 с, простаивающий десктоп - около 0,1% ядра и 200-450 МБ, пауза около 6 с, возврат 2-3 с, автопауза через 10 минут. Нужен Mac на Apple silicon или Linux с KVM; на Linux пауза пока останавливает десктоп. Бинарники не нотаризованы. Сетевая изоляция в README не описана.</p><p>Claude in Chrome у тебя есть, а здесь у каждого агента отдельный десктоп вне твоего Chrome. В демо `scripts/demo.sh` четыре агента Claude Code работают параллельно: два QA нашли 5 и 6 реальных багов, третий собрал таблицу в LibreOffice Calc, четвёртый остановился перед финальной кнопкой покупки, и её нажал человек в консоли. По README, 42-83 с на каждого, всего $0,97. Первый шаг: `brew tap CodeGeek04/adf https://github.com/CodeGeek04/agent-desktop-fleet`, `brew install CodeGeek04/adf/adf`, затем `adf doctor`, `adf init`, `adf create a b`, `adf console`. К Claude Code: `claude mcp add --scope user adf -- &quot;$(command -v adf)&quot; mcp`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Подключить adf как MCP-сервер и дать параллельным QA-субагентам по своему десктопу: в демо два агента тестируют магазин под разными тестовыми аккаунтами. Попробовать на нашем веб-проекте?</li><li>В демо покупок агент останавливается перед финальной кнопкой, а человек нажимает её сам в `adf console`. Взять это правилом в брифы для браузерных задач с необратимым шагом?</li><li>Прогнать `scripts/demo.sh` (нужен Claude Code CLI, около $1 на Sonnet), чтобы до внедрения проверить скорость и нагрузку на своём Маке?</li></ul></div>
+      <a class="source" href="https://github.com/CodeGeek04/agent-desktop-fleet" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>01.12</span></div>
+      <h2>Unprompted: набор правил и линтер против шаблонного веб-дизайна от кодинг-агентов</h2>
+      <div class="gist"><p>mocasus/unprompted (MIT, Node.js 20+, без npm-зависимостей) пересекается с твоим скиллом frontend; новое здесь в основном готовые проверки. Внутри 40 правил (U-01–U-40) в семи скиллах: ядро, арт-дирекшн, UI, тексты, доступность, мобильные и код. Визуал берётся из своего DESIGN.md, извлекается из референсной страницы или выбирается из шести архетипов (например, ledger для финтеха и B2B, instrument для devtools). Есть линтер на 22 правила (UI, SVG, тексты, a11y, мобильные, код), проверка контраста WCAG 2.2 с подбором цвета того же тона, pre-commit hook, GitHub Action и MCP-сервер. Режим during направляет работу и в конце содержательных ответов требует «UNPROMPTED DELIVERY GATE»; after выдаёт находки как [U-xx] file:line и ждёт одобрения перед правками. Бенчмарков нет: оценки 14/100 у «сырого» экрана и 100/100 у доработанного взяты из витрины самого проекта, метод не описан. В README нет раздела об ограничениях и списка проверок линтера.</p><p>Тебе это может дать механический гейт на дизайн и тексты UI в дополнение к frontend и quality-gates. Насколько он точен, README не показывает, поэтому проверь на своём проекте. Первый шаг: `npx github:mocasus/unprompted audit ./src --strict` (это запуск стороннего кода с GitHub, сначала загляни в него). Плагин для Claude Code: `/plugin marketplace add https://github.com/mocasus/unprompted`, затем `/plugin install unprompted@unprompted`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать `audit ./src --strict` на одном своём UI и посчитать ложные срабатывания. Если линтер полезен, добавить `audit ./src --gate` в quality-gates?</li><li>Добавить в скилл frontend проверку пар цветов через `contrast --fg --bg` по WCAG 2.2?</li><li>Дать frontend режим аудита готового UI: находки в виде [ID правила] file:line, правки только после твоего одобрения?</li></ul></div>
+      <a class="source" href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Hacker News</span><span>01.12</span></div>
+      <h2>Cloudflare выложила веса Clairic (27B) и Clairic-flash (9B), моделей для извлечения типизированных полей из текста, картинок и PDF</h2>
+      <div class="gist"><p>Веса лежат в Cloudflare/clairic и Cloudflare/clairic-flash на Hugging Face, обе модели есть в Workers AI; Clairic вышла из preview. Вы задаёте типы полей и получаете значения, а в ответах также есть confidence, вероятности и позиции в тексте (spans). Новое: чтение PDF, лучше таблицы, списки и даты; до 4 картинок или страниц на запрос. Вход: до 65 273 токенов, лишнее не обрезается, а отклоняется. Свои тесты: свежие текстовые поля 335/336 (flash 328, preview 295); p50/p95 на своём сервере 358/736 мс, у flash 155/328. Это «ориентир», а не независимый бенчмарк. Платят только за вход: $0.24 за 1M токенов, flash $0.10; промо $0.10 на обе действовало до 1 декабря. Лицензию и инструкций по self-hosting в посте нет. Пост датирован 18 ноября.</p><p>Для вас это кандидат на извлечение там, где в скриптах сейчас `claude -p --json-schema`; качество против Claude пост не сравнивает. На HN замечают, что локальный запуск требует серьёзного железа и проще начать с Workers AI. Первый шаг: POST на `https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/@cf/cloudflare/clairic` с заголовком `Authorization: Bearer $CLOUDFLARE_AUTH_TOKEN` и телом `{&quot;model&quot;:&quot;clairic&quot;,&quot;state&quot;:&quot;&lt;текст&gt;&quot;,&quot;fields&quot;:{&quot;total&quot;:{&quot;type&quot;:&quot;number&quot;}}}`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У Clairic есть типизированный API с `fields` - прогнать на своей размеченной выборке рядом с `claude -p --json-schema` и сравнить точность, задержку и цену?</li><li>Ответы несут `confidence`, а у части типов и `p_null` - отдавать сомнительные поля на перепроверку Claude, подобрав порог на своих данных? Калибровку пост не описывает.</li><li>Для текстовых полей возвращаются spans - сверять в скрипте значение с фрагментом источника? При `value: null` в примере из документации всё равно есть `guess` и span, так что брать надо именно `value`.</li></ul></div>
+      <a class="source" href="https://blog.cloudflare.com/open-clairic/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>GitHub</span><span>01.12</span></div>
+      <h2>Skillland выложила три агентских скилла, которые проверяют, чинят и создают SKILL.md через свой валидатор</h2>
+      <div class="gist"><p>В репозитории skillland-io/skills (MIT, для Claude Code, Codex и Cursor) три скилла. skillland-validate запускается сам по просьбе проверить скилл: показывает балл, оценку и замечания со ссылками на страницы правил, файлы не меняет. skillland-fix вызывается только по имени: правит скилл и перепроверяет, пока тот не получит A. skillland-build задаёт вопросы, пишет папку скилла и проверяет её. Валидатор закреплён на версии: `npx -y -p @skillland/validator@0.7.0 skillland check`, новые правила приходят с релизами скиллов. Нужен Node 20+. Инструменты заранее не разрешены, так что перед запуском агент спросит. Важное ограничение: оценка показывает, насколько структура соответствует официальным рекомендациям, а не хорошо ли скилл работает.</p><p>Сами скиллы у тебя давно есть, новое здесь - балльная проверка их структуры, полезная при твоём большом наборе. У себя авторы в CI берут `@latest` с порогом: `npx -y -p @skillland/validator@latest skillland check skills --min-score 90`, ниже 90 проверка падает. Первый шаг в Claude Code: `/plugin marketplace add skillland-io/skills`, затем `/plugin install skillland@skillland`, после чего попроси проверить один из своих скиллов. С версии 2.1.275 хватает `/plugin install skillland --marketplace skillland-io/skills`. Скиллы из плагина идут с префиксом, например `/skillland:skillland-fix`. Есть и `npx skills add skillland-io/skills`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Авторы валят CI при балле ниже 90 - добавить `skillland check` с `--min-score 90` как гейт для твоих скиллов, указав свою папку и закрепив версию валидатора?</li><li>Здесь проверка только читает и запускается сама, а правка вызывается лишь по имени - так же разделить аудит и изменение скиллов в наших settings-change и settings-cleanup?</li><li>Скиллы вызывают валидатор строго на версии 0.7.0 - закреплять версии в командах `npx` внутри наших скиллов, где они есть?</li></ul></div>
+      <a class="source" href="https://github.com/skillland-io/skills" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
