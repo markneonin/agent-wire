@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 02.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">4 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">02.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">SeniorMode: библиотека из 107 инженерных решений как skill и MCP для кодинг-агентов</a></li><li><a href="#s2">Astral выпустил ty 1.0 — быстрый тайп-чекер для Python, готовый к продакшену</a></li><li><a href="#s3">Скилл make-the-film: агент сам делает короткий фильм со звуком по двум фразам</a></li></ol>
+<h2 class="section-title">Python и backend</h2><ol class="contents" style="counter-reset: item 3"><li><a href="#s4">Astral выпустила ty 1.0: быстрый тайп-чекер для Python вышел из беты, с поддержкой Pydantic и pytest</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>02.12</span></div>
+      <h2>SeniorMode: библиотека из 107 инженерных решений как skill и MCP для кодинг-агентов</h2>
+      <div class="gist"><p>SeniorMode (MIT, 215 звёзд, создан 26 ноября 2026) — набор инженерных знаний для агентов, идея «рабочего кода мало». Внутри 107 решений в 13 категориях (Security — 12, Reliability — 12, Data and storage — 12, Concurrency — 9 и т.д.), 16 стандартов (архитектура, API-контракты, безопасность, тесты, рефакторинг) и один skill, который маршрутизирует задачу в режимы Build, Audit (только чтение) и нужные стандарты. Опционально есть CLI (`search &quot;&lt;запрос&gt;&quot;`, `show &lt;id&gt;`) и read-only MCP-сервер из 7 инструментов: `search_patterns`, `get_pattern`, `compare_approaches`, `get_checklist`, `list_standards`, `get_standard`, `get_workflow`. Работает с Codex, Claude Code, Cursor, Gemini CLI, OpenCode. Примеры: перемешивание плейлиста, бронь последней комнаты (конкурентность), повтор платежа (идемпотентность), курсорная пагинация. Ограничения: записи на английском, поиск на английском и турецком; сравнения с замером «с ним и без него» пока в roadmap, то есть пользы цифрами нет. Телеметрии нет, ключ API не нужен.</p><p>Для твоей связки это не новая механика: skills, MCP и ревью у тебя есть. Нового тут только готовый каталог знаний и режим Audit как отдельный read-only проход, похожий на твои quality-gates и code-style. Первый шаг: `npx skills@1.9.0 add EnesKeremAYDIN/SeniorMode --skill seniormode --agent claude-code --copy -y` (нужен Node 22.20+) в тестовый проект и прогнать Audit на куске кода с конкурентностью или платежами.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить skill в тестовый проект и сравнить его Audit с нашим quality-reviewer на одном и том же коде.</li><li>Подключить 7-инструментный MCP (особенно `compare_approaches` и `get_checklist`) как справочник для council, когда выбираем между подходами.</li><li>Выдернуть из каталога чеклисты по идемпотентности и конкурентности и добавить их в наш testing или quality-gates как проверки.</li></ul></div>
+      <a class="source" href="https://github.com/EnesKeremAYDIN/SeniorMode" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Simon Willison</span><span>01.12</span></div>
+      <h2>Astral выпустил ty 1.0 — быстрый тайп-чекер для Python, готовый к продакшену</h2>
+      <div class="gist"><p>Astral (авторы uv и ruff) объявили ty 1.0 и рекомендуют его для продакшена. По словам Astral, в OpenAI ty стал тайп-чекером по умолчанию и самым распространённым: он покрывает много миллионов строк критичного Python-кода. При внутренней миграции получили медианное ускорение в 24 раза и снижение пикового потребления памяти на 73%. Есть встроенная поддержка Django, но нужен ещё пакет django-types. Это пост-ссылка Саймона Уиллисона от 1 декабря 2026 на блог Astral; самой статьи Astral и команд установки на странице нет, только цифры и ссылки.</p><p>Для твоего сетапа это про гейты качества: быстрый тайп-чекер удобно вешать на хук после правок агента или в gate-команду, потому что проверка не тормозит цикл. Это пересекается со скиллами quality-gates и modern-python, но самого ty у тебя там нет. Первый шаг: открыть github.com/astral-sh/ty и README, запустить ty на одном Python-проекте (например, bot/ или calls/) и сравнить время и найденные ошибки с тем, что стоит сейчас.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить ty как кандидата на тайп-проверку в скилл quality-gates и сравнить с текущим чекером на bot/ или calls/ по времени и находкам.</li><li>Если ty окажется быстрым на деле, повесить его в Stop- или post-edit хук для Python, чтобы агент сразу видел ошибки типов.</li><li>Отметить в скилле modern-python, что ty теперь рекомендован Astral для продакшена, и проверить, что типизация проекта проходит ty.</li></ul></div>
+      <a class="source" href="https://simonwillison.net/2026/Dec/1/ty/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>02.12</span></div>
+      <h2>Скилл make-the-film: агент сам делает короткий фильм со звуком по двум фразам</h2>
+      <div class="gist"><p>Это Agent Skill под Apache-2.0 (267 звёзд, репозиторий создан 29 ноября 2026). Основной файл SKILL.md занимает 57 строк. Скилл задаёт процесс, а тему, стиль, ритм, рендерер и звук оставляет агенту: палитр, шрифтов и шаблонов в нём нет. Процесс из шести шагов (0-5): выбрать сюжет с реальным движением и причинностью; записать причинную арку в две фразы и за минуты отрендерить первый кадр; дёшево проверить самый рискованный кадр или переход; рано собрать весь таймлайн вместе со звуком (workprint); осмотреть первый и последний кадры, каждый стык, быстрые движения и мелкий текст и чинить причины; на выходе проверять экспорт измерениями (чистое декодирование, точная длительность, A/V-синхрон, громкость и запас по пику) и глазами. Если звук не прослушан, это надо честно указать. Пример в README: 32-секундный ролик на Python, NumPy и GLSL-шейдерах с синтезированным стерео-саундтреком, без видеомоделей, Blender и Remotion. Нужны ffmpeg и ffprobe; рекомендуют GPU (L4, A100, H100, RTX) с EGL или CUDA, но 2D работает и на CPU. Лимитов по длине и разрешению README не называет, как и конкретную модель.</p><p>Пересечение с твоим набором: скиллы, субагенты и Remotion у тебя уже есть, и сам формат не нов. Новое здесь только дисциплина проверки: экспорт принимают по измерениям, а не по «рендер прошёл». У тебя есть montage и Remotion-пайплайн, и этот чек-лист можно перенести в них. Первый шаг: `npx skills add JamesDimachkie/make-the-film`, затем дать агенту две фразы. Для проверки этапов добавить после `---` пометку про workprint 960x540, чтобы агент остановился на ревью перед мастером 1920x1080.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в скилл montage и Remotion-пайплайн финальную проверку экспорта: ffprobe на точную длительность, чистое декодирование, A/V-синхрон, громкость и запас по пику. Подходит ли?</li><li>Ввести в montage шаг workprint: низкое разрешение (960x540) со звуком и остановка на ревью до мастера 1920x1080.</li><li>Перенять правило «быстро проверить самый рискованный кадр или переход», прежде чем собирать весь ролик, в скилл montage.</li><li>Поставить `npx skills add JamesDimachkie/make-the-film` и сравнить результат с твоим Remotion на одном и том же брифе.</li></ul></div>
+      <a class="source" href="https://github.com/JamesDimachkie/make-the-film" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Astral blog</span><span>01.12</span></div>
+      <h2>Astral выпустила ty 1.0: быстрый тайп-чекер для Python вышел из беты, с поддержкой Pydantic и pytest</h2>
+      <div class="gist"><p>ty — тайп-чекер и language server на Rust от Astral, альтернатива mypy и Pyright. 1 декабря 2026 вышла версия 1.0, до этого была бета; в Astral рекомендуют его для продакшена всем. OpenAI сделала ty основным чекером: медианное ускорение 24x и на 73% меньше пикового расхода памяти. В бенчмарках на M3 Max ty быстрее всех на 16 из 18 проектов в CLI (в 1,46x быстрее Pyrefly, в 3,56x быстрее Zuban) и на 14 из 17 в диагностике редактора. В тестах соответствия типизации у ty 14 ложных срабатываний и 13 пропусков (в бете было 224 и 405), у mypy 190 и 109. Авторы сами называют этот набор неточным показателем. Поддержка Pydantic, Django, pytest и attrs встроена. Есть новый решатель generics и двунаправленный вывод типов: ty нашёл опечатку в ключе TypedDict, которую другие чекеры пропустили. PyPI-загрузки выросли с 1,7M до 49,6M за год.</p><p>Для твоего стека (FastAPI, Pydantic, SQLAlchemy, pytest) это значит, что чекер без плагинов понимает Pydantic и pytest из коробки и быстро работает в редакторе. Про SQLAlchemy в статье ничего нет, поэтому её проверь на своём коде. Миграция с mypy безболезненнее: `ty check --add-ignore` расставляет подавления одним проходом, а `ty check --update-baseline` создаёт `ty-baseline.json`, и CI ругается только на новые ошибки. Результаты могут отличаться от mypy и Pyright: где-то ty строже, где-то мягче. Первый шаг: `uv tool install ty@latest`, затем `ty check` в одном сервисе.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать `ty check` на одном FastAPI-сервисе рядом с mypy и сравнить расхождения, особенно в коде SQLAlchemy.</li><li>Для существующего кода сделать `ty check --update-baseline` и подключить `ty-baseline.json` в CI, чтобы падать только на новых ошибках.</li><li>Поставить расширение ty для VS Code и сравнить скорость диагностики со своим нынешним чекером.</li><li>Включить `--warn unsound-return`, чтобы ловить возвраты с выведенным Any, которые `warn-return-any` в mypy пропускает.</li></ul></div>
+      <a class="source" href="https://astral.sh/blog/ty-1.0" target="_blank" rel="noopener">Источник</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Gemini CLI releases: [Errno 54] Connection reset by peer</li><li>Reddit: HTTP Error 404: Not Found</li><li>Hacker News: The read operation timed out</li></ul></footer>
+</main>
+
+</body>
+</html>

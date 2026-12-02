@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 02.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">4 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">02.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">SeniorMode: a library of 107 engineering decisions shipped as a skill and MCP server for coding agents</a></li><li><a href="#s2">Astral ships ty 1.0, a fast Python type checker it calls production-ready</a></li><li><a href="#s3">make-the-film skill: an agent makes a short film with synced sound from two sentences</a></li></ol>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 3"><li><a href="#s4">Astral ships ty 1.0: the fast Python type checker leaves beta, with built-in Pydantic and pytest support</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>02.12</span></div>
+      <h2>SeniorMode: a library of 107 engineering decisions shipped as a skill and MCP server for coding agents</h2>
+      <div class="gist"><p>SeniorMode (MIT, 215 stars, created 26 Nov 2026) is a knowledge pack for coding agents built on the idea that &quot;working code is not enough&quot;. It holds 107 engineering decisions in 13 categories (Security 12, Reliability 12, Data and storage 12, Concurrency 9, and so on), 16 standards (architecture, API contracts, security, testing, refactoring) and one skill that routes a task to Build, Audit (read-only) or the relevant standards. There is an optional CLI (`search &quot;&lt;query&gt;&quot;`, `show &lt;id&gt;`) and a read-only MCP server with 7 tools: `search_patterns`, `get_pattern`, `compare_approaches`, `get_checklist`, `list_standards`, `get_standard`, `get_workflow`. It supports Codex, Claude Code, Cursor, Gemini CLI and OpenCode. Examples: music shuffle, last-room reservation (concurrency), payment retry (idempotency), cursor pagination. Limits: records are in English, search covers English and Turkish; matched with/without comparisons are still on the roadmap, so there are no measured gains yet. No telemetry, no API key needed.</p><p>For your setup the mechanics are not new: you already have skills, MCP and review. What is new is the ready-made catalog and Audit as a separate read-only pass, close to your quality-gates and code-style. First step: `npx skills@1.9.0 add EnesKeremAYDIN/SeniorMode --skill seniormode --agent claude-code --copy -y` (Node 22.20+) in a test project, then run Audit on code that touches concurrency or payments.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install the skill in a test project and compare its Audit with our quality-reviewer on the same code.</li><li>Wire in the 7-tool MCP (especially `compare_approaches` and `get_checklist`) as a reference for council when choosing between approaches.</li><li>Pull the idempotency and concurrency checklists from the catalog into our testing or quality-gates skills as checks.</li></ul></div>
+      <a class="source" href="https://github.com/EnesKeremAYDIN/SeniorMode" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Simon Willison</span><span>01.12</span></div>
+      <h2>Astral ships ty 1.0, a fast Python type checker it calls production-ready</h2>
+      <div class="gist"><p>Astral (the makers of uv and ruff) released ty 1.0 and now recommends it for production use. Per Astral, ty is the default and most widely deployed type checker at OpenAI, covering many millions of lines of critical Python. Their internal migration gave a median 24x speedup and a 73% drop in peak memory. It has built-in Django support, but you also need the django-types package. This is a link post by Simon Willison from 1 December 2026 pointing to Astral&#x27;s blog; the page has only these numbers and links, with no install commands.</p><p>For your setup this is about quality gates: a fast type checker fits a post-edit hook or a gate command, because the check doesn&#x27;t slow the agent loop. It touches your quality-gates and modern-python skills, but ty isn&#x27;t in them. First step: open github.com/astral-sh/ty and its README, run ty on one Python project (for example bot/ or calls/), and compare runtime and findings with your current checker.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add ty as a type-check candidate in the quality-gates skill and compare it with the current checker on bot/ or calls/ for runtime and findings.</li><li>If ty is fast in practice, wire it into a Stop or post-edit hook for Python so the agent sees type errors right away.</li><li>Note in the modern-python skill that Astral now recommends ty for production, and check that the project&#x27;s typing passes ty.</li></ul></div>
+      <a class="source" href="https://simonwillison.net/2026/Dec/1/ty/" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>02.12</span></div>
+      <h2>make-the-film skill: an agent makes a short film with synced sound from two sentences</h2>
+      <div class="gist"><p>This is an Apache-2.0 Agent Skill (267 stars, repo created 29 Nov 2026). The core file, SKILL.md, is 57 lines. It governs the process and leaves subject, style, pacing, renderer and sound to the agent: no palettes, fonts or templates are hardcoded. The process has steps 0-5: pick a subject with real motion and causality; write a two-sentence causal arc and render a first frame within minutes; cheaply test the riskiest shot or transition; build the full timeline with synced sound early (a workprint); inspect first and last frames, every join, fast motion and small text, and fix root causes; verify the export by measurement (clean decode, exact duration, A/V sync, loudness and peak headroom) and by eye. Unheard audio must be reported as such. The README showcase is a 32-second film built with Python, NumPy and GLSL shaders and a synthesized stereo score, with no video generation models, Blender or Remotion. It needs ffmpeg and ffprobe. A GPU (L4, A100, H100, RTX) with EGL or CUDA is recommended, but 2D works on CPU. The README gives no limits on length or resolution and names no required model.</p><p>Overlap with your setup: skills, subagents and Remotion are already yours, and the format itself isn&#x27;t new. What is new is the verification discipline: the export is accepted on measurements, not on &quot;the render finished&quot;. You have montage and a Remotion pipeline, and this checklist can be carried into them. First step: `npx skills add JamesDimachkie/make-the-film`, then give the agent two sentences. To check the stages, add a note after `---` asking for a 960x540 workprint, so the agent pauses for review before the 1920x1080 master.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a final export check to the montage skill and the Remotion pipeline: ffprobe for exact duration, clean decode, A/V sync, loudness and peak headroom. Worth adding?</li><li>Add a workprint step to montage: a low-resolution (960x540) cut with sound, pausing for review before the 1920x1080 master.</li><li>Borrow the rule &quot;cheaply test the riskiest shot or transition before building the whole piece&quot; into the montage skill.</li><li>Install with `npx skills add JamesDimachkie/make-the-film` and compare its output with your Remotion pipeline on the same brief.</li></ul></div>
+      <a class="source" href="https://github.com/JamesDimachkie/make-the-film" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Astral blog</span><span>01.12</span></div>
+      <h2>Astral ships ty 1.0: the fast Python type checker leaves beta, with built-in Pydantic and pytest support</h2>
+      <div class="gist"><p>ty is Astral&#x27;s type checker and language server written in Rust, an alternative to mypy and Pyright. Version 1.0 came out on December 1, 2026 after a beta period, and Astral now recommends it for production for all users. OpenAI made ty its default type checker: a median 24x speedup and 73% lower peak memory. In benchmarks on an M3 Max, ty was fastest on 16 of 18 projects on the CLI (1.46x faster than Pyrefly, 3.56x faster than Zuban) and on 14 of 17 for editor diagnostics. On the Python typing conformance suite ty has 14 false positives and 13 false negatives (224 and 405 in beta); mypy has 190 and 109. The authors themselves call that suite an imperfect proxy. Support for Pydantic, Django, pytest and attrs is built in. There is a new generics solver and bidirectional inference: ty caught a misspelled TypedDict key that the other checkers missed. PyPI downloads grew from 1.7M to 49.6M in a year.</p><p>For your stack (FastAPI, Pydantic, SQLAlchemy, pytest) this means a checker that understands Pydantic and pytest without plugins and stays fast in the editor. The article says nothing about SQLAlchemy, so test that on your own code. Migrating from mypy is easier: `ty check --add-ignore` adds suppression comments in one pass, and `ty check --update-baseline` creates `ty-baseline.json`, so CI flags only new errors. Results can differ from mypy and Pyright: ty is stricter in some places and more permissive in others. First step: `uv tool install ty@latest`, then run `ty check` on one service.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Run `ty check` on one FastAPI service next to mypy and compare the differences, especially in SQLAlchemy code.</li><li>For existing code, run `ty check --update-baseline` and wire `ty-baseline.json` into CI so it fails only on new errors.</li><li>Install the ty VS Code extension and compare diagnostic speed with your current checker.</li><li>Turn on `--warn unsound-return` to catch returns of inferred Any that mypy&#x27;s `warn-return-any` misses.</li></ul></div>
+      <a class="source" href="https://astral.sh/blog/ty-1.0" target="_blank" rel="noopener">Source</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Gemini CLI releases: [Errno 54] Connection reset by peer</li><li>Reddit: HTTP Error 404: Not Found</li><li>Hacker News: The read operation timed out</li></ul></footer>
+</main>
+
+</body>
+</html>
