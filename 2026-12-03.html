@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 03.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">6 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">03.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.335: harness-audit, хук Interrupt, mcp add --web и много фиксов</a></li><li><a href="#s2">ScreenBench: локальный MCP-верстак, где агент рисует многоэкранный UI в HTML, а ты оставляешь заметки кликом</a></li><li><a href="#s3">Draftmux: GUI-редактор для PR-описаний, issue и сообщений, которые пишет агент</a></li><li><a href="#s4">Amazon выпустила Ergo — открытую модель для агентного кодинга, быстрее и дешевле Kimi K3.1 Pro</a></li><li><a href="#s5">Бретт Тейлор выложил Truss: язык, где агент пишет код вместе с формальным доказательством</a></li></ol>
+<h2 class="section-title">Python и backend</h2><ol class="contents" style="counter-reset: item 5"><li><a href="#s6">minipg: настоящий Postgres 18 одним исполняемым файлом, база — папка .pgdb, без Docker</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>03.12</span></div>
+      <h2>Claude Code 2.1.335: harness-audit, хук Interrupt, mcp add --web и много фиксов</h2>
+      <div class="gist"><p>Большой релиз Claude Code из мелких правок. Новое по делу: `/claude-api harness-audit` ищет в коде обвязки агента то, что писалось под старые модели (лимиты циклов, субагенты, управление контекстом, инжектируемые напоминания, код на старте сессии), и предлагает исправления диффом. `/claude-api prompt-audit` теперь помечает широкие правила «сначала спроси», инструкции «всегда делегируй» и строки «считай прошлые ответы выполненными». Добавлен хук-событие `Interrupt`: срабатывает при прерывании хода и говорит, кто остановил (человек, другая сессия или система). `claude mcp add --web` добавляет удалённый MCP-сервер как коннектор claude.ai (платные планы). Облачные сессии подхватывают плагины из `.claude/skills` репозитория, но хук с выходом за папку плагина через `../` там падает и может блокировать shell-команды. Ошибка «Autocompact is thrashing» теперь называет CLAUDE.md и другие файлы инструкций, если они занимают больше всего контекста. Исправлено: одновременный запуск нескольких агентов в worktree падал с «failed to read commondir»; `/import` портил CLAUDE.md не в UTF-8; MCP-токены с пятиминутной жизнью обновлялись перед каждым запросом (теперь используются половину срока).</p><p>Для тебя: у тебя много хуков, скиллов и обвязки на Opus 5.5/Sonnet 5.5, так что аудит старых костылей и правил в CLAUDE.md — самое полезное здесь. Первый шаг: запусти `/claude-api harness-audit` в корне репозитория и посмотри предложенный дифф. Заодно проверь свои хуки на пути с `../` — в облачных сессиях они сломаются.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать `/claude-api harness-audit` и `/claude-api prompt-audit` по корневому CLAUDE.md, скиллам и хукам: найти устаревшие лимиты циклов, правила «всегда спрашивай» и «всегда делегируй» — показать дифф?</li><li>Добавить хук на событие `Interrupt` (кто остановил: человек, другая сессия, система) в наши хуки или в observability, чтобы логировать причины прерываний?</li><li>Проверить свои хуки и скиллы на пути с `../` за пределы папки плагина: в облачных сессиях (`/schedule`) они падают и могут блокировать shell-команды.</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>03.12</span></div>
+      <h2>ScreenBench: локальный MCP-верстак, где агент рисует многоэкранный UI в HTML, а ты оставляешь заметки кликом</h2>
+      <div class="gist"><p>ScreenBench (npm, MIT) даёт агентам для кода 24 бесплатных дизайн-системы: в каждой 4–6 экранов, tokens.css и guide.md, плюс лёгкие микроанимации без тяжёлых библиотек. Это локальный MCP-сервер с 18 инструментами: get_design_context, list_styles, set_style, list_screens, read_screen, write_screen, screenshot_screen, open_workbench, get_feedback, resolve_feedback, update_project_rules, save_component и другие. На localhost:4310 открывается холст: файлы design/*.html появляются рядом по мере того, как агент их пишет, с pan/zoom и переключением проектов. Нажимаешь C, кликаешь элемент DOM, пишешь заметку, и агент забирает её через get_feedback(). Есть QR-код для просмотра по Wi-Fi на телефоне. Pro (разовая покупка) добавляет 17 коммерческих стилей, всего 41; ключ активируется командой screenbench activate. Репозиторий совсем свежий: 1 коммит, 183 звезды, создан 30.11.2026, внутреннее устройство README не раскрывает.</p><p>Для тебя это интересно как готовый цикл «агент пишет макет, ты тычешь в элемент, агент читает заметку», которого нет в связке Claude in Chrome и skill frontend. Слабые места: один коммит, часть стилей платная, Pro-лицензию стоит проверить до использования. Начни с `npm i -g screenbench`, затем `screenbench setup claude --dir ./design` и `screenbench serve --dir ./design`. Попроси Claude Code вызвать get_design_context и спроектировать флоу в design/.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать `screenbench setup claude --dir ./design` на тестовом проекте и сравнить с текущим скиллом frontend: даёт ли get_design_context лучшие токены, чем наш промпт?</li><li>Взять паттерн «пометка кликом по DOM-элементу, агент читает через get_feedback()» и сделать такой же в нашей review-page вместо текстовых комментариев?</li><li>Добавить в frontend-скилл правило: сначала читать tokens.css и guide.md выбранной дизайн-системы, потом писать экраны в design/*.html?</li></ul></div>
+      <a class="source" href="https://github.com/xintu1314/screenbench" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Hacker News</span><span>01.12</span></div>
+      <h2>Draftmux: GUI-редактор для PR-описаний, issue и сообщений, которые пишет агент</h2>
+      <div class="gist"><p>Draftmux (MIT, macOS Apple silicon 11+, Linux, Windows) — отдельное приложение для доводки текстов, которые пишет агент: описания PR, issues, апдейты в Slack. Команда `/draftmux` форкает текущую сессию Claude Code (или Pi) и пишет первый черновик из уже обсуждённого. Дальше Markdown редактируется рядом с превью под целевую площадку: GitHub, Slack, rich text, plain text. Выделил фрагмент — получи варианты, Shorten или Tighten; чат с агентом меняет только выделенное. ⌘⇧C копирует текст в формате назначения, либо можно сказать агенту «закончи», например завести issue. `draftmux README.md` открывает файл как черновик с отдельной сессией в его каталоге.</p><p>Из обсуждения на HN (227 очков): автор говорит, что форк нужен, чтобы возня со словами не забивала контекст основной сессии. Черновик в форке Claude Code идёт без ваших хуков и MCP, но CLAUDE.md и rules подтягиваются: стилевые правила работают, PR-проверки через хуки нет. На Windows нужен нативный установщик Claude Code, не npm. Критика: README сам читается как текст LLM, а фильтр «что важно читателю» модель пока не заменяет. Для вас это в основном идея: у вас уже есть human-writing и human-english, а форк сессии под правку текста решает другую задачу, отделяя её от основного контекста. Первый шаг: `curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh`, затем на macOS Draftmux › Install Command Line Tool…, и в Claude Code вызвать `/draftmux` на готовом PR.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Форк сессии под правку текста, чтобы не засорять основной контекст, — попробовать как приём для описаний PR и сообщений, а не только в Draftmux.</li><li>Хуки не работают в форке-черновике, а CLAUDE.md работает — держать правила стиля текстов в CLAUDE.md/rules, а не в хуках.</li><li>Поставить Draftmux и сравнить его на одном реальном PR с нашим скиллом human-writing: что быстрее, что чище.</li></ul></div>
+      <a class="source" href="https://draftmux.raine.dev/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Hacker News</span><span>01.12</span></div>
+      <h2>Amazon выпустила Ergo — открытую модель для агентного кодинга, быстрее и дешевле Kimi K3.1 Pro</h2>
+      <div class="gist"><p>Amazon Frontier Model Research 1 декабря 2026 опубликовала Ergo — «агентную reasoning-модель» с полностью открытыми весами для разработки ПО и корпоративных агентов. Цифры по бенчмаркам от самой Amazon: DeepSWE 74.2 (Kimi K3.1 Pro — 77.9), AutomationBench-AA 70.0 (73.3), Terminal-Bench 4.0 46.2% (у Kimi 63.3), FrontierSWE v2 31.5%, внутренний FMR-Bench AI SWE 65.4 против 58.6 у Kimi, но Opus 5.5 там 85.3, GPT-6 Astra 80.8. То есть Ergo — лучшая среди американских открытых моделей по семи кодинг-бенчмаркам, но не лидер и сильно слабее закрытых. На задачу в среднем 14.3 минуты и $1.41 против 21.7 минуты и $1.58 у Kimi; «на 50% быстрее» — это отношение пропускной способности, по времени выигрыш около 34%.</p><p>В прочитанной части страницы нет размера модели, контекста, цены за токен и условий лицензии. В обсуждении HN главный спор — лицензия: запрет «обходить safety и alignment», вопрос, можно ли вообще защитить веса авторским правом, ограничения на дообучение. Неподцензурную версию выложили на Hugging Face почти сразу.</p><p>Для твоего сетапа: это кандидат на дешёвый исполнитель под низкоуровневые subagents или на локальный/арендованный запуск через RunPod, не замена Opus 5.5 для ведущей роли. Первый шаг: найти веса на Hugging Face, прочитать лицензию и прогнать на 5–10 своих реальных задачах через opencode, сравнив время и цену с Sonnet 5.5.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать Ergo через opencode на 5–10 своих задачах и сравнить время и цену с Sonnet 5.5, прежде чем думать о замене.</li><li>Поднять Ergo на RunPod через skill use-runpod (llama.cpp) как дешёвый исполнитель для low-агента — после проверки размера и лицензии на Hugging Face.</li><li>Добавить Ergo в vendor-review как ещё одного рецензента, раз у него заявлен лучший результат среди американских открытых моделей.</li></ul></div>
+      <a class="source" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>Hacker News</span><span>02.12</span></div>
+      <h2>Бретт Тейлор выложил Truss: язык, где агент пишет код вместе с формальным доказательством</h2>
+      <div class="gist"><p>Truss (finiteloop/truss, Apache-2.0, автор Bret Taylor) — прототип языка для ПО, которое пишут агенты. Цель: не удобство правки человеком, а проверяемость. Код описывается контрактами (требования, гарантии на результат, доступ к памяти, эффекты). Провайдер реализует контракт и поставляет доказательство соответствия; клиент доверяет контракту и не перепроверяет реализацию. Проверить готовое доказательство сильно быстрее, чем его построить, так что стоимость верификации платит автор пакета один раз. Команды: `truss lock`, `fetch --locked`, `proof update|check|inspect`, `check`, `build`, `run`, `test`, `format`, `verify`. В stdlib примеры: сортировка, потоковый SHA-256, CRC-32, ZIP, JSON-строки. README сам называет это «just a prototype»; бенчмарков нет.</p><p>В обсуждении на HN главные возражения: доказательство подтверждает соответствие контракту, но не то, что контракт верен; формальный контракт на простую функцию длиннее реализации; у языка нет обучающего корпуса; есть Dafny, Lean, Verus. Сторонники: ревьюить можно спеку, а не весь сгенерированный код. Для вашего сетапа сам язык вряд ли нужен, но идея полезна: пусть ревью агентского кода идёт по короткой проверяемой спеке. Первый шаг: прочитать README в github.com/finiteloop/truss и пример контракта `ReplaceElement`, затем перенести идею в acceptance.md.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Перенести идею requires/ensures в acceptance.md: для каждой функции пишем короткие пред- и постусловия, и ревьюер сверяет код только с ними. Добавить это в скилл testing?</li><li>Добавить в скилл quality-reviewer шаг «сначала оцени, верна ли сама спека», потому что в HN главная критика Truss в том, что доказательство не проверяет правильность контракта.</li><li>Посмотреть пример контракта `ReplaceElement` и формат `package.proof` как образец того, как описывать эффекты функции (что читает, что меняет), и использовать формулировки в брифах сабагентам.</li></ul></div>
+      <a class="source" href="https://github.com/finiteloop/truss" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>    <article class="story" id="s6">
+      <div class="meta"><span class="number">06</span><span>Postgres Weekly</span><span>02.12</span></div>
+      <h2>minipg: настоящий Postgres 18 одним исполняемым файлом, база — папка .pgdb, без Docker</h2>
+      <div class="gist"><p>minipg (Jeff Lindsay, MIT, исследовательский прототип) — один бинарник, который запускает настоящий Postgres 18 (образ postgres:18-alpine внутри, через гипервизор h9; PG 17 — `init --pg 17`). Вся база — каталог `.pgdb` с данными, конфигом и паролями. Команды: `minipg app.pgdb` (psql-шелл), `minipg app.pgdb &quot;select 1&quot;`, `minipg url app.pgdb` (выдаёт postgres://-URL), `minipg run app.pgdb -- &lt;команда&gt;` (запуск с DATABASE_URL), `serve`, `dump`/`restore`. Фоновый сервер стартует сам и гаснет через 60 с простоя (MINIPG_IDLE). Ограничения: ~2x медленнее нативного для одного клиента, 6–12x под нагрузкой; ~33 МБ на соединение; не для облака, реплик и многих пользователей; нативный бэкенд не песочница. Linux x86_64 и Windows проверены, macOS Apple Silicon и arm64 Linux не прогонялись.</p><p>С PostgreSQL ты и так работаешь, новое здесь только способ запуска: вместо docker-compose или testcontainers для pytest и локальной разработки — файл-база, которую можно скопировать или удалить. Для продакшена это не годится, а на тестах про скорость стоит помнить. Первый шаг: собрать из github.com/progrium/minipg (нужны Zig 0.17.1, curl, jq, tar, xz; `make build`) и выполнить `minipg run test.pgdb -- pytest`, чтобы проверить, подхватит ли FastAPI/SQLAlchemy-проект DATABASE_URL.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Попробовать `minipg run test.pgdb -- pytest` вместо Postgres в Docker для локальных тестов и сравнить время прогона.</li><li>Для одноразовых скриптов и экспериментов с SQLAlchemy/Pydantic брать `minipg url app.pgdb` и подставлять результат в DATABASE_URL.</li><li>Использовать `minipg dump`/`restore` и копирование папки `.pgdb` как быстрые снапшоты тестовых данных.</li></ul></div>
+      <a class="source" href="https://postgresweekly.com/issues/676" target="_blank" rel="noopener">Источник</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
