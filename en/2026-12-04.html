@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 04.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">4 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">04.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Qwen releases open Qwen4-35B-A3B: 35B parameters, 3B active, 1M context, Apache-2.0</a></li><li><a href="#s2">Codex CLI 0.174.0: Cloud chats from the terminal, unified task list, codex exec fixes</a></li><li><a href="#s3">MiniMax announces M4: an open-weight 2.74T-parameter MoE with 1M context, weights not yet released</a></li></ol>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 3"><li><a href="#s4">ty 1.1.0 released: Django pk checks, NewType fixes, autofixes and speedups</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>04.12</span></div>
+      <h2>Qwen releases open Qwen4-35B-A3B: 35B parameters, 3B active, 1M context, Apache-2.0</h2>
+      <div class="gist"><p>Qwen4-35B-A3B is an open (Apache-2.0) multimodal MoE model. It has 35B parameters in total and 3B active per token: 256 experts, 8 routed plus 1 shared. The architecture is hybrid: Gated DeltaNet linear attention plus Qwen Sparse Attention, 40 layers. Native context is 1,048,576 tokens. It has an MTP layer. Reasoning levels: xhigh, high (default), low, off. It targets long-horizon agentic work and claims fewer rounds per task. Benchmark scores (Terminal Bench 4.1, FrontierCode-AA 2.0 and others) are only in an image on the card. From the HN thread: Artificial Analysis Index 25 versus 28 for Qwen3.8-Flash-Next and about 20 for Qwen3.8-27B. Speed: about 84 tok/s on an M5 MacBook Pro (Q4_K_S), over 100 on a 7900XTX, 438 on an RTX 6000 with NVFP4 and batching. Complaints: modest gain, low mode is &quot;brash&quot;, context degrades well before 1M, Q4 quants show little visible thinking.</p><p>For your setup it is a candidate local model for batch jobs (summarizing, extraction) where Opus is overkill. It is not a Claude Code replacement: HN users still report simple mistakes. The card does not describe a tool-calling format, so you would need to test that yourself. First step: `vllm serve &quot;Qwen/Qwen4-35B-A3B&quot;` or `docker model run hf.co/Qwen/Qwen4-35B-A3B`. For Mac, the card says MLX-VLM is supported; look for quants on the Hub. Recommended sampling for thinking: temperature 1.0, top_p 0.95, top_k 20.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Run Qwen4-35B-A3B through MLX-VLM on the Mac on one of our batch jobs (summarizing, extraction) and compare it with Sonnet 5.5 on quality and time.</li><li>Test the model&#x27;s tool calling on its own before wiring it into opencode or scripts: the card does not describe the format.</li><li>Add the recommended sampling (thinking: temp 1.0, top_p 0.95, top_k 20) to the local-models note, plus the card&#x27;s warning that low effort can raise latency and token use in agent tasks.</li></ul></div>
+      <a class="source" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Codex CLI releases</span><span>04.12</span></div>
+      <h2>Codex CLI 0.174.0: Cloud chats from the terminal, unified task list, codex exec fixes</h2>
+      <div class="gist"><p>Codex CLI 0.174.0 shipped on December 4. Headline: `codex --cloud` starts a Cloud chat from the terminal, `codex resume --cloud` reopens one, and `--env &lt;ENV_ID&gt;` picks the environment for a new chat (the terminal remembers the choice per project). The Agent Command Center lists local and connected Cloud tasks together; with `features.tui_workspace` the list docks beside the conversation on wide terminals. Also: `/diff` as a sidebar tab, a tabbed `/status` with live usage, rate limits and confirmed permissions, reasoning summary choice (Auto/Concise/Detailed/None) in `/config`, and setup wizards for Vertex AI and custom HTTPS gateways that can fill the model picker from the gateway&#x27;s `/models`.</p><p>Important `codex exec` fixes: it now honors configured approvals, inherits the saved policy and reviewer on resume or fork, warns when a human reviewer is required, and declines requests needing interactive approval. Read-only restrictions persist across repeated resumes, and Linux/Windows sandboxes enforce limits through symlinks and junctions. Remote plugin installs verify digest and signature before extraction. Multi-agent V3 gets `stop_agent`, `spawn_agent` accepts per-subagent service tiers, and the per-value additional context limit is 10,000 tokens.</p><p>For your setup this matters mostly for Codex as a second opinion: your use-codex skill runs headless `codex exec`, and approval and resume behavior changed there. First step: update Codex and run a resume task through use-codex, checking that the policy is inherited and an interactive approval request is declined rather than hanging.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>use-codex skill: after updating, verify that `codex exec` no longer hangs on approval prompts (they are now declined) and inherits the policy on resume, then note it in the skill.</li><li>vendor-review skill: add a note that `codex exec` now warns when a human reviewer is required, so treat that as an approvals refusal, not a failed review.</li><li>Try `codex --cloud --env &lt;ENV_ID&gt;` for long tasks as a cloud counterpart to /schedule and compare results with Claude routines.</li></ul></div>
+      <a class="source" href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Hacker News</span><span>03.12</span></div>
+      <h2>MiniMax announces M4: an open-weight 2.74T-parameter MoE with 1M context, weights not yet released</h2>
+      <div class="gist"><p>MiniMax-M4 is an &quot;open-weight,&quot; natively multimodal MoE model: 2.74T total parameters, 66B active per token, 1M-token context. The README lists MiniMax Sparse Attention 2 (MSA2), MFlashKV (runtime KV cache offloaded to SSD to ease HBM limits), and a &quot;scale-out-then-scale-in&quot; training recipe: domain experts are trained in parallel, then merged into one model via multi-teacher on-policy distillation (MOPD). It claims strength on long-horizon coding and agentic tasks, but the text has no benchmark numbers, only an image. No license is stated, and weights are promised &quot;soon&quot;, so they are not out yet. Access is via MiniMax Agent and the API (platform.minimax.io).</p><p>On the HN thread, pricing is $0.80 input / $3.10 output / $0.05 cached per 1M tokens, noticeably above Kimi K3.1 Pro (about a quarter of M4&#x27;s price) and DeepSeek. Opinions on quality are split: some call earlier MiniMax models overfit to benchmarks, and one team ran it on four GB200 nodes and shut it down as &quot;sloppy&quot; and expensive to host. There is also concern over an OpenRouter notice that prompts sent to MiniMax endpoints may have been read by third parties.</p><p>For your setup: it is one more cheap candidate for cross-vendor review, not a reason to move off Opus/Sonnet 5.5. First step: once weights or an API key are available, run M4 through opencode or the vendor-review skill on the same diff next to Codex and Gemini, without sending private code.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add M4 to the vendor-review skill as an optional reviewer on non-private diffs and compare its findings with Codex and Gemini.</li><li>Add a rule to CLAUDE.md or a skill: do not send private code to MiniMax endpoints, given the OpenRouter notice about prompts possibly being read by third parties.</li></ul></div>
+      <a class="source" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>ty releases</span><span>03.12</span></div>
+      <h2>ty 1.1.0 released: Django pk checks, NewType fixes, autofixes and speedups</h2>
+      <div class="gist"><p>ty 1.1.0 (released 2026-12-03) is Astral&#x27;s Python type checker. Main change: `invalid-assignment` is now reported for unsupported item or slice assignments even after narrowing an `object` with `is not None` (#30011). Django: assignments to `pk` are checked against the field&#x27;s write type, `Book.pk.hex` reports `missing-attribute` (#31269), `&lt;field&gt;_id` types are inferred correctly with `to_field` (#31268), and the LSP completes generated model attributes (#31272).</p><p>Also: `NewType` is kept when a protocol method returns `Self` (e.g. `ExitStack.enter_context`, #31211) and keeps attributes of the wrapped class (#31234); `struct.unpack_from` infers tuple length and types from a literal format string (#31230); `TypedDict.get` is more precise for unions of literal keys (#30897). Autofixes for `mismatched-*-name` diagnostics (#30628) are applied by `ty check --fix`. Memory and speed improved for overload resolution, generics and `try` blocks.</p><p>For your stack: you don&#x27;t use Django (FastAPI/Flask/SQLAlchemy), so skip that part; the assignment checks, `NewType` fixes (ID types like UserId in Pydantic/SQLAlchemy models) and speedups on large codebases are relevant. First step: upgrade with `curl --proto &#x27;=https&#x27; --tlsv1.2 -LsSf https://releases.astral.sh/github/ty/releases/download/1.1.0/ty-installer.sh | sh` and run `ty check` on your project; when migrating from Pyright, install stubs via `uv add --dev types-PyYAML`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Upgrade ty to 1.1.0 and run `ty check` on the FastAPI/SQLAlchemy services to see new invalid-assignment reports after `is not None` narrowing.</li><li>Try `ty check --fix` for autofixing `mismatched-*-name` diagnostics (only safe fixes are applied).</li><li>If you use NewType for IDs (UserId etc.), check that they now pass correctly through `ExitStack.enter_context` and protocols.</li></ul></div>
+      <a class="source" href="https://github.com/astral-sh/ty/releases/tag/1.1.0" target="_blank" rel="noopener">Source</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
