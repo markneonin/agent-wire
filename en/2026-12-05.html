@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 05.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">1 story from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">05.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">browser-pilot: an MCP server for browser QA on raw CDP, no Playwright, with .spec.ts export</a></li></ol>
+<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>05.12</span></div>
+      <h2>browser-pilot: an MCP server for browser QA on raw CDP, no Playwright, with .spec.ts export</h2>
+      <div class="gist"><p>browser-pilot (the `bp` command) is a browser automation engine built on Chromium CDP and Firefox WebDriver BiDi, with no Playwright, Puppeteer or geckodriver. It works as an Observe → Act → Verify loop rather than generating test scripts. The `bp-mcp` server exposes 6 tools: `bp_session` (sessions, tabs, emulation, baselines), `bp_observe` (semantic snapshots, Set-of-Mark screenshots), `bp_act` (click, fill, goto, eval, or a guarded `steps[]` batch), `bp_assert` (UI, URL, visual baseline, API latency, CLS), `bp_telemetry` (failed API payloads, network mocks) and `bp_report` (HTML report and Playwright `.spec.ts`). The numbers are the author&#x27;s own and not independently verified: about 65 ms per step locally, a 5–25 ms page scan, and 80–90% fewer tokens from table folding and incremental deltas. Modes: managed profile (`bp open &lt;url&gt; --role &lt;name&gt;`), live Chrome 144+ attach (`bp attach --chrome`), MV3 extension (`bp attach --ext`). It needs Node.js &gt;= 20.19.0. The project is 3 days old, with 161 stars, 12 commits and an MIT license.</p><p>For you this is more an idea source than a replacement, since you already have Claude in Chrome and the browser-use skill. Two things are worth a look: compact snapshots with deltas instead of a full DOM, and turning an agent run into a plain `.spec.ts`. First step: `git clone https://github.com/kasonye/browser-pilot.git &amp;&amp; cd browser-pilot &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; npm link`, then run `bp install-skills --project .` on a throwaway project. Check what it writes into your configs first.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install `bp` on a throwaway project (`npm link`, `bp install-skills --project .`) and compare its snapshots with Claude in Chrome on token count for the same page.</li><li>Borrow the `bp_report` idea: after an agent&#x27;s browser run, save the steps as a Playwright `.spec.ts` so the scenario can be replayed without an agent. Add this to the browser-use skill?</li><li>Use `steps[]` batches: several actions in one call save model round-trips. Describe this pattern in the browser-use skill.</li></ul></div>
+      <a class="source" href="https://github.com/kasonye/browser-pilot" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>PyCoder&#x27;s Weekly: [Errno 54] Connection reset by peer</li></ul></footer>
+</main>
+
+</body>
+</html>
