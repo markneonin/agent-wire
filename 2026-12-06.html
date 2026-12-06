@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 06.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">3 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">06.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">OpenAI выложила mcpfs: MCP-серверы как read-only файловая система с инструментами в виде bash-скриптов</a></li><li><a href="#s2">Mistral переименовал Le Chat в Vibe: чат и кодинг-агент в одном продукте, Pro за $14.99</a></li><li><a href="#s3">drawio-design: скилл, который рисует диаграммы как редактируемые .drawio-файлы с проверкой</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>05.12</span></div>
+      <h2>OpenAI выложила mcpfs: MCP-серверы как read-only файловая система с инструментами в виде bash-скриптов</h2>
+      <div class="gist"><p>mcpfs (Rust, Apache-2.0, репозиторий openai/mcpfs) монтирует один или несколько MCP-серверов как read-only файловую систему на Linux через FUSE или отдаёт её гостевой VM через vhost-user virtio-fs. Ресурсы лежат в `resources/`, skills по расширению MCP Skills (с проверкой SHA-256) в `skills/`, а инструменты в `tools/` как bash-скрипты: `--help` печатает описание и схемы, ошибка даёт ненулевой код выхода, аргументы идут как `--name VALUE`, JSON-аргумент или JSON из stdin. Открытие скрипта инструмент не запускает. Поиск `search` идёт по локальному снимку каталога без запросов к серверу. При конфликте имён добавляется префикс сервера (`tools/docs:search`). Поддержаны Streamable HTTP и stdio, токен через `MCPFS_BEARER_TOKEN` или `--bearer-token-env`. Лимиты: таймаут вызова 5 секунд, кэш 256 записей и 16 MiB с TTL 30 с, до 262 144 узлов. Авторы называют это демо, не продакшеном, и просят использовать только доверенные серверы. Только Linux, на macOS не соберётся и не смонтируется. В обсуждении на HN (59 комментариев) скептики говорят, что это «костыль» рядом с code mode, а ещё указывают на задержку FUSE и то, что байты всё равно идут через токены модели. Сторонники: инструменты как обычные исполняемые файлы можно связывать через pipe, jq и сохранённые скрипты, не прогоняя каждый результат через модель.</p><p>Для твоей настройки: идея в том, что агенту не нужны схемы MCP-инструментов в контексте, он находит их через `ls` и `--help` и компонует в bash. У тебя есть MCP (codebase-memory, Google Workspace, Telegram, RunPod) и скиллы, так что это альтернативный способ их подключать, но на твоём Mac напрямую не заработает. Первый шаг: на Linux-машине или в RunPod-поде собрать `cargo build --workspace --locked --release` и смонтировать `target/release/mcpfs-fusefs mount /tmp/openai-docs https://developers.openai.com/mcp`, затем дать Claude Code `ls /tmp/openai-docs/tools` и посмотреть, хватает ли ему `--help`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Проверить на Linux/RunPod, хватает ли Claude Code `ls` + `--help` вместо схем MCP в контексте, на примере docs-сервера OpenAI</li><li>Сравнить расход контекста: наши MCP (Google Workspace, Telegram) через обычное подключение и через mcpfs-монтирование с `--server` на каждый</li><li>Взять у mcpfs принцип «открытие описания никогда не запускает инструмент, ошибка = ненулевой код» для наших скриптов-обёрток над MCP в скиллах</li></ul></div>
+      <a class="source" href="https://github.com/openai/mcpfs" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>05.12</span></div>
+      <h2>Mistral переименовал Le Chat в Vibe: чат и кодинг-агент в одном продукте, Pro за $14.99</h2>
+      <div class="gist"><p>Mistral объединил чат Le Chat и кодинг-агента в один продукт Mistral Vibe: приложения для macOS, Windows, iOS, Android, веб, терминальный CLI, плагины для VS Code, JetBrains, Zed и Slack (Linux «скоро»). Для кода заявлены многофайловые фичи, генерация тестов, асинхронные агенты, открывающие pull request, трассировка архитектуры, миграции и обновление зависимостей; есть GitHub, GitLab, Jira и MCP (100+ коннекторов). Модель на странице названа Mistral Large 4. Цены: Free, Pro $14.99/мес, Team $24.99 за пользователя, Enterprise с on-prem. Бенчмарков, размера контекста, лимитов и команды установки на странице нет, про «chonky codebases» конкретики тоже нет.</p><p>В обсуждении на HN (385 баллов): кто неделю сравнивал с Claude Code, считает, что модели Mistral заметно слабее Opus в коде, а харнесс «голый»: нет plan mode, мало сабагентов, «smart approve» спрашивает по пустякам (лечат `--yolo` внутри контейнера Incus). Зато как ревьюер Vibe улучшил результат Claude сверх его самопроверки. Спор про то, что подписка и кредиты работают только в родном харнессе. Для твоего сетапа это не замена Claude Code, но дешёвый ещё один вендор для cross-vendor ревью. Первый шаг: поставить CLI из терминала (команды на странице нет, смотреть доки Mistral) и прогнать на одном диффе рядом с Codex и Gemini.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить Mistral Vibe CLI четвёртым ревьюером в скилл vendor-review: по отзыву с HN он находит то, что пропускает самопроверка Claude.</li><li>Если запускать Vibe автономно, делать это только в изолированном контейнере с `--yolo` (так делает комментатор с Incus), а не с «smart approve».</li></ul></div>
+      <a class="source" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>06.12</span></div>
+      <h2>drawio-design: скилл, который рисует диаграммы как редактируемые .drawio-файлы с проверкой</h2>
+      <div class="gist"><p>drawio-design (MitchStares, MIT, создан 29.11.2026, 227 звёзд) — агентный скилл, порт diagram-design Кэтрин Лавери: вместо HTML/SVG выдаёт нативные несжатые .drawio, которые открываются в draw.io desktop, diagrams.net, VS Code и Confluence/Jira. 52 типа диаграмм (архитектура, sequence, ER, swimlane, Gantt, Sankey, Wardley и др.), светлая и тёмная темы, брендовые профили. Профиль — один Markdown со ролями цветов и шрифтов, лежит в ~/.diagram-design/profiles/, проект выбирает его файлом .diagram-design со строкой `profile: acme`. Конвейер: профиль → тип → сборка через ddio.py → check_drawio.py (сетка 4px, влезает ли текст, цвета вне палитры, диагональные рёбра, общие порты, безопасность экспорта) → превью и ревью глазами → отдача файла. PNG/SVG/PDF только по запросу через export.py (draw.io CLI). Нужен Python 3.10+, для экспорта — draw.io desktop и шрифты Geist, Geist Mono, Instrument Serif. Импорт из draw.io, Mermaid, Excalidraw, PlantUML — это дайджест, по которому агент перерисовывает, а не конвертация.</p><p>Для тебя это не про оркестрацию, а про артефакты: диаграммы в виде редактируемых файлов, а не картинок, с детерминированным чекером. Полезно для документации и review-page. Паттерн «скрипт-проверщик + рендер + ревью превью» стоит подсмотреть для своих скиллов. Первый шаг: `/plugin install drawio-design --marketplace MitchStares/drawio-design` (или `npx skills add MitchStares/drawio-design`), попросить диаграмму архитектуры бота и прогнать `check_drawio.py`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить drawio-design и использовать для диаграмм в review-page вместо картинок: правится руками в draw.io, а не перегенерируется.</li><li>Скопировать паттерн «детерминированный чекер + рендер превью + ревью» (как check_drawio.py) в свои скиллы, где результат — визуальный артефакт.</li><li>Завести профиль бренда в ~/.diagram-design/profiles/ и файл .diagram-design в проектах, чтобы диаграммы везде были в одном стиле.</li></ul></div>
+      <a class="source" href="https://github.com/MitchStares/drawio-design" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Cursor changelog: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>

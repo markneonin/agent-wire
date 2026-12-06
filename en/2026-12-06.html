@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 06.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">3 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">06.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">OpenAI releases mcpfs: MCP servers as a read-only filesystem with tools as bash scripts</a></li><li><a href="#s2">Mistral renames Le Chat to Vibe: chat and coding agent in one product, Pro at $14.99</a></li><li><a href="#s3">drawio-design: a skill that draws diagrams as editable .drawio files and checks them</a></li></ol>
+<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>05.12</span></div>
+      <h2>OpenAI releases mcpfs: MCP servers as a read-only filesystem with tools as bash scripts</h2>
+      <div class="gist"><p>mcpfs (Rust, Apache-2.0, repo openai/mcpfs) mounts one or more MCP servers as a read-only filesystem on Linux via FUSE, or serves it to a guest VM over vhost-user virtio-fs. Resources live under `resources/`, skills from the MCP Skills extension (checked against SHA-256 digests) under `skills/`, and tools under `tools/` as bash scripts: `--help` prints the description and schemas, errors give a nonzero exit, and arguments are passed as `--name VALUE`, a JSON argument, or JSON on stdin. Opening a script never runs the tool. `search` works on a local catalog snapshot with no server request. Name conflicts get a server prefix (`tools/docs:search`). It supports Streamable HTTP and stdio, with the token in `MCPFS_BEARER_TOKEN` or `--bearer-token-env`. Limits: 5 s call timeout, a 256-entry / 16 MiB cache with a 30 s TTL, and up to 262,144 nodes. The authors call it a developer demo, not production, and say to use it only with trusted servers. It is Linux-only, so it won&#x27;t build or mount on macOS. In the HN thread (59 comments), skeptics call it a &quot;clever bodge&quot; next to code mode, point to FUSE latency, and note that bytes still flow through model tokens. Supporters say tools that behave like normal executables can be chained with pipes, jq and saved scripts without sending every result through the model.</p><p>For your setup: the idea is that the agent doesn&#x27;t need MCP tool schemas in context. It finds tools with `ls` and `--help` and composes them in bash. You already run MCP servers (codebase-memory, Google Workspace, Telegram, RunPod) and skills, so this is another way to attach them, but it won&#x27;t work directly on your Mac. First step: on a Linux box or a RunPod pod, run `cargo build --workspace --locked --release`, then `target/release/mcpfs-fusefs mount /tmp/openai-docs https://developers.openai.com/mcp`. Give Claude Code `ls /tmp/openai-docs/tools` and see whether `--help` is enough for it.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Test on Linux/RunPod whether Claude Code is fine with `ls` + `--help` instead of MCP schemas in context, using OpenAI&#x27;s docs server</li><li>Compare context cost: our MCP servers (Google Workspace, Telegram) attached normally vs. mounted through mcpfs with one `--server` each</li><li>Borrow the mcpfs convention (reading a tool&#x27;s description never runs it, errors give a nonzero exit) for our script wrappers around MCP in skills</li></ul></div>
+      <a class="source" href="https://github.com/openai/mcpfs" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>05.12</span></div>
+      <h2>Mistral renames Le Chat to Vibe: chat and coding agent in one product, Pro at $14.99</h2>
+      <div class="gist"><p>Mistral merged its Le Chat assistant and its coding agent into one product, Mistral Vibe: apps for macOS, Windows, iOS and Android, a web app, a terminal CLI, and VS Code, JetBrains, Zed and Slack integrations (Linux &quot;coming soon&quot;). Code features listed: multi-file feature builds, test generation, async agents that open pull requests, architecture tracing, migrations and dependency upgrades. It connects to GitHub, GitLab, Jira and MCP (100+ connectors). The page names the model only as Mistral Large 4. Pricing: Free, Pro $14.99/month, Team $24.99 per user, Enterprise with on-prem. There are no benchmarks, context size, usage limits or install command on the page, and nothing concrete about &quot;chonky codebases&quot;.</p><p>On HN (385 points): someone who tested it for a week against Claude Code found Mistral&#x27;s models clearly below Opus for coding, and the harness bare: no plan mode, limited subagents, &quot;smart approve&quot; prompts for safe calls (fixed with `--yolo` inside an Incus container). But as a reviewer, Vibe improved Claude&#x27;s output beyond Claude&#x27;s own self-review. People also argue that the subscription and credits work only in Mistral&#x27;s own harness. For your setup it is not a Claude Code replacement, but a cheap extra vendor for cross-vendor review. First step: install the CLI from a terminal (the page shows no command, check Mistral&#x27;s docs) and run it on one diff next to Codex and Gemini.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add Mistral Vibe CLI as a fourth reviewer in the vendor-review skill: an HN commenter says it catches things Claude&#x27;s self-review misses.</li><li>If you run Vibe unattended, do it only in an isolated container with `--yolo` (as the Incus commenter does), not with &quot;smart approve&quot;.</li></ul></div>
+      <a class="source" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>06.12</span></div>
+      <h2>drawio-design: a skill that draws diagrams as editable .drawio files and checks them</h2>
+      <div class="gist"><p>drawio-design (MitchStares, MIT, created 2026-11-29, 227 stars) is an agent skill ported from Cathryn Lavery&#x27;s diagram-design. Instead of HTML/SVG it writes native uncompressed .drawio files that open in draw.io desktop, diagrams.net, the VS Code extension and Confluence/Jira. It has 52 diagram types (architecture, sequence, ER, swimlane, Gantt, Sankey, Wardley and more), light and dark variants, and brand profiles. A profile is one Markdown file with colour and type roles in ~/.diagram-design/profiles/; a project picks it with a .diagram-design file containing `profile: acme`. Pipeline: resolve profile, choose type, build with ddio.py, run check_drawio.py (4px grid, text fit, off-palette colours, diagonal edges, shared ports, export safety), render a preview and review it, deliver the file. PNG/SVG/PDF only on request via export.py (draw.io CLI). Needs Python 3.10+; export needs draw.io desktop and the Geist, Geist Mono and Instrument Serif fonts. Importers for draw.io, Mermaid, Excalidraw and PlantUML produce a digest the agent redraws from, not a conversion.</p><p>This is not about orchestration but about artifacts: diagrams as editable files rather than images, with a deterministic checker. Useful for docs and review-page. The pattern of a checker script plus rendered preview plus review is worth copying into your own skills. First step: `/plugin install drawio-design --marketplace MitchStares/drawio-design` (or `npx skills add MitchStares/drawio-design`), ask for an architecture diagram of the bot and run `check_drawio.py` on it.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install drawio-design and use it for diagrams in review-page instead of images: they can be hand-edited in draw.io rather than regenerated.</li><li>Copy the pattern of a deterministic checker plus preview render plus review (like check_drawio.py) into your own skills that produce visual artifacts.</li><li>Create a brand profile in ~/.diagram-design/profiles/ and a .diagram-design file in projects so diagrams share one style.</li></ul></div>
+      <a class="source" href="https://github.com/MitchStares/drawio-design" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Cursor changelog: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
