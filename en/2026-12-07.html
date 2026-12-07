@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 07.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">4 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">07.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">A checklist of eight telltale signs of LLM-made UI, meant to be handed to your agent</a></li><li><a href="#s2">walle: a local macOS tool that cleans up the disk clutter Claude Code and Codex leave behind</a></li><li><a href="#s3">The making of the &quot;China&quot; film is now open: 24 seconds, 36 shots, built by Claude Code under human direction</a></li><li><a href="#s4">DesignTaste: an open MCP server that gives your agent real websites as visual references before it builds UI</a></li></ol>
+<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>06.12</span></div>
+      <h2>A checklist of eight telltale signs of LLM-made UI, meant to be handed to your agent</h2>
+      <div class="gist"><p>This is a gist written as a reference rather than an article: you hand it to an agent when it produces a generic UI. It lists eight smells: 1) tiny uppercase monospace labels above headings; 2) context leakage, where the UI tells end users about the stack, the build or the prompt instructions; 3) pulsing &quot;live&quot; and &quot;verified&quot; badges on normal states; 4) purple gradients and blurry blobs; 5) cards nested in cards; 6) emoji on headings and bullets; 7) marketing copy and hints that repeat the control&#x27;s label; 8) the new &quot;tasteful&quot; cliché: cream background, editorial serifs, terracotta accents. The common rule: if an element doesn&#x27;t show state, hierarchy or the next action and only proves the creator knew how to make it, delete it.</p><p>You already have a frontend skill; what&#x27;s new is a ready pre-ship audit list, plus smell eight: banning purple can easily land you in another template. The author reports that explaining why helps agents catch related symptoms the list doesn&#x27;t name. The HN thread (915 points) suggests setting a design system before generating, giving reference designs, asking the model to justify every word and element, and not expecting a one-shot result; one counterargument is that very plain styling can read as unpolished. First step: give your agent https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb and ask it to audit one of your screens or artifacts against it.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a pre-ship check for the eight smells to your frontend skill, with a short &quot;why&quot; for each?</li><li>Add a separate pass over every UI and artifact string that deletes mentions of stack, build or prompt, and hints that repeat labels?</li><li>Put a rule in frontend: badges and animation only for non-default or in-progress states, and swapping purple for cream and terracotta still counts as a cliché?</li></ul></div>
+      <a class="source" href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>07.12</span></div>
+      <h2>walle: a local macOS tool that cleans up the disk clutter Claude Code and Codex leave behind</h2>
+      <div class="gist"><p>walle (MIT, created December 1, 348 stars, macOS 13+) is a CLI, a skill and a menu bar app. It looks for dead git packs, Codex undo-store objects, task worktrees, scratch files in /tmp, old Claude Code versions and identical files. The author says this adds up to tens of GB a week on a busy machine. It learns where agents worked from their session records. Before removing anything it checks that an agent made it, nothing inside was written for 24 hours, no process is using the path, and there is no uncommitted or unpushed work. By default a headless `claude -p` or `codex exec` reviews every candidate and can veto it; it sees paths and sizes. The menu bar app checks every 10 minutes.</p><p>You already run a worktree per writer and background agents, so you are likely piling up this clutter. The skill forbids the agent to free space with `rm`, use `--force`, or clean without your yes; removals are logged to `~/.walle/ledger.jsonl`. `walle why &lt;path&gt;` shows which checks block a path, and `walle top --hours 24` shows where the last day&#x27;s writes went. First step: read install.sh, then run `curl -fsSL https://raw.githubusercontent.com/sidharthrajaram/walle/main/install.sh | bash -s -- --no-setup`, `walle setup --yes --analyst off` and `walle scan`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install walle with its skill, so that on &quot;disk full&quot; or ENOSPC the agent runs `walle scan --fast --json` and cleans only approved ids?</li><li>Copy its checks into our worktree cleanup: no writes for 24 hours, no open processes, nothing uncommitted or unpushed?</li><li>Reuse the pattern in your `claude -p` scripts: hard checks in code first, and the model can only veto a deletion?</li><li>Add a `WALLE.md` to projects holding heavy or temporary files that must not be touched?</li></ul></div>
+      <a class="source" href="https://github.com/sidharthrajaram/walle" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>07.12</span></div>
+      <h2>The making of the &quot;China&quot; film is now open: 24 seconds, 36 shots, built by Claude Code under human direction</h2>
+      <div class="gist"><p>zahT3 published the code, prompts, work log and workflow behind &quot;China&quot; (over a million views, per the repo; made November 27 to December 2). Claude Code measured the references (Anthropic&#x27;s launch films), wrote prompts and code, called Seedream, Seedance and Lyria, and rendered. The human picked, listened and approved spending. The core move: taste turned into numbers and checks. The arc peak in every shot sits at 50.5% of frame height, which cut the spread from 5.2% to 0.4%. Cost: about ¥210 for imagery and $2.24 for music. Only 12.2 of roughly 37 seconds of generated video made the film.</p><p>You already have Remotion and montage; the useful part is the measurement loop around generation. Scripts caught judder in Seedance clips that the eye missed, yet one phase bug still shipped because nobody re-measured after a fix. A composition rule written into the prompts turned different subjects into identical &quot;domes&quot;. Source assets and two audio files are missing, so a rebuild will differ. Reproduction is estimated at ¥100.6 + $0.32 excluding GPT Image, and needs Volcano Ark and OpenRouter keys, Blender and ffmpeg. First step: read general-workflow.md (10 steps); to rebuild, open https://github.com/zahT3/china in Claude Code and ask it to reproduce the film per AGENTS.md.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>They measured the reference with scripts first (cuts, motion, luminance) and ran the same scripts on their own edit. Add that step to montage?</li><li>The author rated 206 cheap candidates like/dislike, and the agent derived a taste rule from them. Build such a local picker for image-create?</li><li>Judder in generated video was caught by measuring motion frame by frame, and the whole film was re-measured after the mix. Add this check to our Remotion pipeline?</li><li>Before each paid batch the agent quoted model, resolution, count, unit price, total and retry cap. Make that a rule for image-create and use-runpod?</li></ul></div>
+      <a class="source" href="https://github.com/zahT3/china" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>07.12</span></div>
+      <h2>DesignTaste: an open MCP server that gives your agent real websites as visual references before it builds UI</h2>
+      <div class="gist"><p>DesignTaste (ethanplusai/designtaste, MIT) is a curated gallery of 274+ websites in 8 categories, with an MCP server at https://designtaste.wtf/api/mcp/ (Streamable HTTP, no key or sign-up). 238 of the sites have stitched full-page screenshots. An agent can search by keyword, category or tag (search_sites), pull details with a thumbnail (get_site), and find visually similar sites (find_similar_sites). There are also moodboards: you heart 3-6 sites, get an ID like dt_xxxxxxxx, and hand your agent the link or a ready prompt; the server has get_saved_list and an apply_saved_list prompt for this.</p><p>You already have a frontend skill; what&#x27;s new is a source of live references, so you can set the taste by picking actual sites instead of writing &quot;make it stylish&quot;. Keep in mind it&#x27;s a third-party service, and some tools write to it: create_saved_list creates a list, and submit_site sends a site for review. The repo was a few days old at the time of the note, with 170 stars. First step: claude mcp add --transport http designtaste https://designtaste.wtf/api/mcp/ For Codex: codex mcp add designtaste --url https://designtaste.wtf/api/mcp/</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Connect the designtaste MCP and add a step to your frontend skill: before a new landing page, gather references with search_sites and find_similar_sites?</li><li>Add a moodboard input to the same skill: you heart 3-6 sites, and the agent reads them by dt_ ID with get_saved_list before building?</li></ul></div>
+      <a class="source" href="https://github.com/ethanplusai/designtaste" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
