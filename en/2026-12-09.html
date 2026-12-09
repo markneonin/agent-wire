@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 09.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">09.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Google ships Nano Banana 3: layer splitting, SVG output and object-level image editing</a></li><li><a href="#s2">Codex CLI 0.175.0: Cloud tasks from scripts, hooks in plugins, codex cloud and codex apply removed</a></li><li><a href="#s3">NVIDIA releases nanolize: an agent rewrites a repo into a &quot;nano&quot; version at roughly half the tokens</a></li><li><a href="#s4">go-anything: port an app to Go piece by piece, each unit checked against recorded behavior of the original</a></li></ol>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 4"><li><a href="#s5">FastAPI 0.166.0 adds lifespan dependencies (dependencies tied to the app lifecycle)</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>08.12</span></div>
+      <h2>Google ships Nano Banana 3: layer splitting, SVG output and object-level image editing</h2>
+      <div class="gist"><p>On December 8, 2026 Google announced Nano Banana 3, its best image model so far. New: select an object by tap, doodle or text and edit only it, while the rest of the scene stays unchanged. It splits a flat image into background, objects and text layers and fills in what was hidden. Colors can be set by hex code, text restyled by font name. Transparent backgrounds work for stickers and icons. In the API and Google Flow you can request editable SVG with editable text and effects like shadows and reflections. Also improved: multi-turn editing, character and product consistency, text rendering and in-image translation, multiple reference images for one design system. Native output is 1K and 2K, upscaling to 4K and 8K. The article gives no pricing, rate limits or API model ID. Available in the Gemini API (paid tier), AI Studio, Antigravity, Flow, Figma, Adobe and Comfy. Every image carries SynthID and C2PA.</p><p>On HN: a blind vote (about 7,000 votes) gave NB3 roughly 60% against Nano Banana 2.1. Diagrams make more sense now, but errors remain (signs, object counts) and results vary between runs. One commenter says these models let you set a reasoning effort, default medium, and suggests high for quality (the article does not confirm this).</p><p>For you: you already have the image-create skill built on Nano Banana, so you can test the new model there. First step: in AI Studio with a paid key, run one prompt on the old and new versions, then request SVG or a transparent background for an asset. Take the exact model ID from the Gemini API docs, since the article doesn&#x27;t state it.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Run one prompt set through the image-create skill on the old and new Nano Banana and note in the skill when to use which (after checking the model ID in the Gemini API docs).</li><li>Add recipes to image-create for the new features: single-object edit with the scene unchanged, transparent background for sprites and icons, SVG via the API.</li><li>For the Remotion pipeline, test splitting a frame into layers (background, objects, text) so each layer can be animated separately.</li></ul></div>
+      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Codex CLI releases</span><span>09.12</span></div>
+      <h2>Codex CLI 0.175.0: Cloud tasks from scripts, hooks in plugins, codex cloud and codex apply removed</h2>
+      <div class="gist"><p>Codex CLI 0.175.0 adds `codex exec --cloud`. It runs Cloud tasks non-interactively, resumes existing Cloud threads and streams results as JSON (#65586). The old `codex cloud` and `codex apply` commands were removed; `codex exec --cloud` replaces them. The `-c` / `--config` flags are deprecated and limited to legacy config keys; other settings should go through dedicated flags or `config.toml` (#65357).</p><p>Also in the release: Agent Plugins can declare hooks in `plugin.json`, and these go through the existing hook approval flow (#65316). `/diff` shows staged, unstaged and untracked changes across the whole worktree, even from a subdirectory. New `tui.max_conversation_width` in `config.toml`, `/status` shows rate limits from custom providers, Unicode in keybindings. Fixes: `--approve-for-me` no longer carries over to `/new` and `/resume`, `--add-dir` is preserved, and `codex exec` on Unix can be interrupted when the output pipe is blocked.</p><p>For your setup: Codex is already your second opinion (use-codex and vendor-review skills via headless `codex exec`), so what&#x27;s new is the Cloud mode and JSON streaming. If your skills or scripts call `codex cloud` or `codex apply`, or pass settings via `-c`, they will break or warn after the upgrade. First step: `grep -rn &quot;codex cloud\|codex apply\| -c &quot; .claude/skills/use-codex .claude/skills/vendor-review`, then try `codex exec --cloud` on one long task.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Audit the use-codex and vendor-review skills for `codex cloud`, `codex apply` and `-c`, and move them to `codex exec --cloud` / `config.toml`.</li><li>Add a &quot;long task in the cloud&quot; mode to use-codex: `codex exec --cloud` with JSON streaming and thread resume.</li><li>Plugins can ship hooks via `plugin.json` with the normal approval flow. Consider packaging some of our hooks as a plugin for Codex.</li></ul></div>
+      <a class="source" href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>09.12</span></div>
+      <h2>NVIDIA releases nanolize: an agent rewrites a repo into a &quot;nano&quot; version at roughly half the tokens</h2>
+      <div class="gist"><p>NVlabs/nanolize (Apache 2.0, created 2026-12-04, about 580 stars) rewrites a repository from scratch into a smaller one that keeps the behaviors you select. The goal is to cut the tokens a coding agent spends reading, editing and running the code, by about half. You install a CLI (uv tool install or pipx) plus a plugin for Claude Code, Codex or Gemini (Antigravity CLI). It also runs as an MCP server: nanolize serve. It needs Python 3.11+, Git and a logged-in agent. The Claude Code and Gemini runners also need bwrap (bubblewrap).</p><p>Run it with /nanolize:nanolize path/to/repo. A local page opens where you pick which capabilities to keep. scope=all unattended=on runs it without prompts. Work happens in nanolize-runs/&lt;repo&gt;/ on separate branches. Your checkout stays untouched, and nothing is merged or uploaded unless you ask. Options: scope, parallel, pair, carry, untested, performance. The authors&#x27; results: 23 published nano repos pass 1,318 of 1,318 frozen behavior checks. Token savings vary a lot: llama.cpp −94.8%, detectron2 −36.0%. Averages are −45.3% over nine full-repo Python benchmarks and −58.8% over 14 multi-language repos (source tokens only). With a partial selection, the original includes unselected features, so the comparison is inflated. The page doesn&#x27;t describe the internal pipeline.</p><p>For your setup this is a ready example of an orchestration pattern: freeze behavior as checks, rewrite on separate branches, compare. First step: install the CLI and plugin, then run it on a small repo of yours, for example bot/, selecting only the features you need, and see how many tokens you save.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Run nanolize on a small repo of yours (for example bot/) and compare the token count before and after</li><li>Borrow the &#x27;freeze behavior as checks, then rewrite&#x27; pattern for feature-build and refactoring tasks: pin tests on current behavior first</li><li>Try nanolize serve as an MCP server if the Claude Code plugin doesn&#x27;t fit</li><li>In Workflow scripts for big refactors, give each run its own branch so the main checkout stays untouched</li></ul></div>
+      <a class="source" href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>09.12</span></div>
+      <h2>go-anything: port an app to Go piece by piece, each unit checked against recorded behavior of the original</h2>
+      <div class="gist"><p>go-anything is a Go CLI (a port of rust-anything, MIT), created 2 December 2026. Its idea: &quot;done&quot; is defined by behavior, not by your tests. `record` runs the original code and saves what it returns, throws and prints (`--from-tests` replays the original&#x27;s own test suite, `--pin-clock` fixes clock and random). An agent writes Go into stubs in `port/port.go`; `diff` replays every recorded case against the port, `fuzz` sends fresh inputs through both sides, `bench` times them. `gate` also checks gofmt, go vet, go test, unsafe/cgo, stubs, and that recorded answers were not pasted into the port. `enable`/`disable` route callers to Go and back. `go-anything go -- &lt;workload&gt;` chains profile→bridge→record→agent→diff→gate, up to 3 agent rounds. For whole apps: `app record` (with `--http`, `--effects http,smtp`, `--db-dump`), and `app front-door` forwards unported requests to the original. README numbers: Spring Boot 164/164 requests identical, prettier-go 59/59 files byte-for-byte and 13.8x faster, eslint-go 11,149/11,149. No language is &quot;Verified&quot; yet, only &quot;Tested&quot;; `go` works for TS/JS, Python, Rust, Ruby, Java. Recording executes the original&#x27;s real code; `--sandbox` is macOS/Linux only and off by default.</p><p>For you this is not new orchestration but a ready example of an external oracle for an agent loop: the loop ends on recorded behavior, not on the agent&#x27;s opinion. It overlaps with your loop-design skill and MCP; what is new is the recorded-behavior gate. First step: `go install github.com/boracomet/go-anything/cmd/go-anything@latest` (needs Go 1.25+ and a C compiler), then `go-anything setup` and `go-anything doctor` on a copy of a small repo.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>go-anything&#x27;s gate catches recorded answers pasted into the port, and stubs. Add the same check (no hardcoded expected values, no stubs) to the quality-gates skill?</li><li>Recording the original&#x27;s behavior (`record --from-tests`, `--pin-clock`) as an oracle for refactors and migrations. Add a rule to loop-design that a fix-until-green loop ends on recorded cases, not on tests the agent wrote itself?</li><li>Recording runs real code, so it offers `--sandbox` (sandbox-exec on macOS, no network, read-only repo). Use that as a template for a PreToolUse hook that runs unvetted code in a sandbox?</li><li>Try `go-anything setup` and `analyze &lt;repo&gt;` on one of your small projects to see the ranked migration plan, which needs no model.</li></ul></div>
+      <a class="source" href="https://github.com/boracomet/go-anything" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>FastAPI releases</span><span>09.12</span></div>
+      <h2>FastAPI 0.166.0 adds lifespan dependencies (dependencies tied to the app lifecycle)</h2>
+      <div class="gist"><p>FastAPI 0.166.0 (December 9, 2026) lists a single change: &quot;Add lifespan dependencies&quot;, PR #16891 by @tiangolo. The release notes give no API, examples or limits. The PR shows only this: commit messages mention documenting &quot;how to use and test lifespan dependencies&quot; and clarifying &quot;when lifespan dependencies return or yield&quot;. The docs pages touched are lifespan, events, testing-lifespan, testing-events, advanced-dependencies, dependencies-with-yield, plus the SQL databases tutorial. From the name and those edits, dependencies can apparently be attached to app startup/shutdown using the same return/yield style as regular dependencies, but that is an inference, not a confirmed fact. The release also reminds that an official skill for coding agents exists, installed with uvx library-skills.</p><p>It matters for you if you currently build pools (SQLAlchemy engine, Redis, Kafka/RabbitMQ clients) by hand in the lifespan function and put them in app.state: this may get cleaner and easier to test. You already have lifespan and yield dependencies; what is new is combining them. First step: upgrade to 0.166.0 and read fastapi.tiangolo.com/advanced/lifespan/ and testing-lifespan before rewriting anything. For agents, run uvx library-skills in the project.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Upgrade to 0.166.0 on a separate branch and read the lifespan and testing-lifespan docs before moving engine/Redis/Kafka setup from lifespan into dependencies</li><li>Run uvx library-skills in the project so the coding agent knows the features of the installed FastAPI version</li><li>Check how pytest tests with TestClient handle lifespan dependencies (testing-lifespan and testing-events pages)</li></ul></div>
+      <a class="source" href="https://github.com/fastapi/fastapi/releases/tag/0.166.0" target="_blank" rel="noopener">Source</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
