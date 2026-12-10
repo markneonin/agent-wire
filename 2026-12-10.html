@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 10.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">2 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">10.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">GemLatch подключает веб-версию Gemini к локальному коду через MCP, в том числе как субагента для Claude Code</a></li></ol>
+<h2 class="section-title">Python и backend</h2><ol class="contents" style="counter-reset: item 1"><li><a href="#s2">Вышел pgvector 1.0 с новыми дефолтами, Datadog открыл свой пулер для Postgres, а в сообществе обсуждают баг-трекер</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>10.12</span></div>
+      <h2>GemLatch подключает веб-версию Gemini к локальному коду через MCP, в том числе как субагента для Claude Code</h2>
+      <div class="gist"><p>GemLatch - MCP-шлюз на Rust (GPL-3.0, 151 звезда, репозиторий от 30 ноября). Режим по умолчанию: в Gemini Developer Mode регистрируешь свой сервер, и чат в браузере читает, ищет, патчит и запускает команды из allowlist в твоём проекте. Инструментов 8, среди них code_outline, batch_read, safe_patch, scoped_exec, rollback_last (откат по снапшоту). Второй режим, --enable-delegate: Claude Code, Cursor или Antigravity отдают задачу в Gemini Web через Chrome DevTools Protocol и получают JSON-отчёт до 3 КиБ, не тратя токены на ожидание. Ограничения жёсткие: личный аккаунт Google из США (не Workspace), интерфейс English (US), 18+, включённая история Gemini Apps, публичный HTTPS через ngrok или cloudflared. Для делегирования нужен Chrome с --remote-debugging-port=9222 и отдельным профилем. Бенчмарков и цифр экономии в тексте README нет.</p><p>Делегирование в Google у тебя уже есть через agy -p; новое здесь - расход веб-версии Gemini в роли исполнителя с доступом к репозиторию. Защита: редактирование секретов, отказ читать .env* и *.pem, запрет записи по глобам, отклонение устаревших правок по sha256, опционально отдельный git worktree (--isolate). При этом шлюз к коду торчит в интернет, защищён ключом в URL. Первый шаг, если аккаунт подходит: скачать бинарник из GitHub Releases, запустить ./gemlatch --root /path/to/your/project --allowlist ./allowlist.toml --key-file ./secret.key и проверить gemlatch doctor --skip-cdp.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>GemLatch ограничивает отчёт субагента примерно 3 КиБ в JSON: прописать такой же лимит в use-antigravity и use-codex, чтобы ответы не раздували контекст лида?</li><li>Там на каждую задачу задаются --allow-write и --forbid-write: добавить в бриф внешнему исполнителю список разрешённых путей и проверять по нему diff после выполнения?</li><li>safe_patch отклоняет правки, которые вносят в файл плейсхолдер [REDACTED: сделать такой же PreToolUse-хук на Edit и Write, чтобы замаскированный секрет не затёр настоящий?</li></ul></div>
+      <a class="source" href="https://github.com/DicSeek/gemlatch" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Postgres Weekly</span><span>09.12</span></div>
+      <h2>Вышел pgvector 1.0 с новыми дефолтами, Datadog открыл свой пулер для Postgres, а в сообществе обсуждают баг-трекер</h2>
+      <div class="gist"><p>PostgreSQL у тебя уже есть, новое вокруг него такое. pgvector 1.0 (8 декабря) включает iterative index scans для HNSW по умолчанию, из-за этого запросы с фильтром по расстоянию могут замедлиться: их советуют до апгрейда переписать через CTE `AS MATERIALIZED` (поиск с `LIMIT` внутри, фильтр снаружи) или задать `hnsw.iterative_scan = off`. У IVFFlat `probes` теперь sqrt(lists) вместо 1, Postgres 13 и 14 больше не поддерживаются. Datadog открыл PG Proxy на Go: замена PgBouncer для transaction pooling, использует несколько ядер одним процессом, умеет по opt-in слать read-only транзакции на реплики (тогда свежая запись может быть не видна). А Robert Haas предлагает завести Postgres баг-трекер: около 60% новых тредов в pgsql-hackers это баг-репорты. Решения пока нет.</p><p>Для твоих FastAPI и SQLAlchemy самое полезное из выпуска: разбор размера пула по закону Литтла (занятые соединения = запросы в секунду × время удержания). В примере при 3000 req/s удержание соединения весь HTTP-запрос (212 мс) требует 636 соединений, а только на время SQL-запросов (67 мс) хватает 200. Значит, коммить до медленной работы и ставь `idle_in_transaction_session_timeout` как страховку. Первый шаг: найти зависшие транзакции: `SELECT * FROM pg_stat_activity WHERE state = &#x27;idle in transaction&#x27;;`</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в CLAUDE.md бэкенда правило: сессию SQLAlchemy держать только вокруг запросов к БД и коммитить до внешних вызовов и другой медленной работы?</li><li>Задать в наших Postgres `idle_in_transaction_session_timeout` как страховку от сессий в состоянии &#x27;idle in transaction&#x27;?</li><li>Если где-то стоит pgvector: перед `ALTER EXTENSION vector UPDATE;` найти запросы с фильтром по расстоянию и переписать их через CTE `AS MATERIALIZED`?</li><li>Если PgBouncer упирается в одно ядро: прогнать DataDog/pg-proxy на стенде как замену в режиме transaction pooling?</li></ul></div>
+      <a class="source" href="https://postgresweekly.com/issues/677" target="_blank" rel="noopener">Источник</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>

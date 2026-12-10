@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 10.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">2 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">10.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">GemLatch connects Gemini Web to your local code over MCP, including as a subagent for Claude Code</a></li></ol>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 1"><li><a href="#s2">pgvector 1.0 ships with new defaults, Datadog open-sources its Postgres pooler, and the project debates a bug tracker</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>10.12</span></div>
+      <h2>GemLatch connects Gemini Web to your local code over MCP, including as a subagent for Claude Code</h2>
+      <div class="gist"><p>GemLatch is an MCP gateway written in Rust (GPL-3.0, 151 stars, repo created November 30). In the default mode you register your own server in Gemini Developer Mode, and the browser chat can read, search, patch and run allowlisted commands in your project. It has 8 tools, including code_outline, batch_read, safe_patch, scoped_exec and rollback_last (restore from a snapshot). The second mode, --enable-delegate, lets Claude Code, Cursor or Antigravity hand a task to Gemini Web over Chrome DevTools Protocol and get back a JSON report of up to 3 KiB, spending no tokens while waiting. The limits are strict: a personal US Google account (not Workspace), English (US) UI, 18+, Gemini Apps activity enabled, and public HTTPS through ngrok or cloudflared. Delegation also needs Chrome with --remote-debugging-port=9222 and a separate profile. The README text gives no benchmarks or savings figures.</p><p>You already delegate to Google through agy -p; what&#x27;s new is using Gemini Web as a worker with access to your repo. Safeguards: secret redaction, refusal to read .env* and *.pem, glob-based write fences, sha256 rejection of stale edits, and an optional separate git worktree (--isolate). Still, this puts a gateway to your code on the public internet, protected by a key in the URL. First step, if your account qualifies: download the binary from GitHub Releases, run ./gemlatch --root /path/to/your/project --allowlist ./allowlist.toml --key-file ./secret.key, then check it with gemlatch doctor --skip-cdp.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>GemLatch caps a subagent report at about 3 KiB of JSON: set the same limit in use-antigravity and use-codex so replies don&#x27;t bloat the lead&#x27;s context?</li><li>It sets --allow-write and --forbid-write per task: add an allowed-paths list to the brief for external workers and check their diff against it afterwards?</li><li>safe_patch rejects edits that introduce a [REDACTED placeholder into a file: add the same PreToolUse hook on Edit and Write so a masked secret never overwrites the real one?</li></ul></div>
+      <a class="source" href="https://github.com/DicSeek/gemlatch" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Postgres Weekly</span><span>09.12</span></div>
+      <h2>pgvector 1.0 ships with new defaults, Datadog open-sources its Postgres pooler, and the project debates a bug tracker</h2>
+      <div class="gist"><p>You already run PostgreSQL; here is what&#x27;s new around it. pgvector 1.0 (December 8) enables iterative index scans for HNSW by default, which can slow down queries that filter by distance: before upgrading, rewrite them with an `AS MATERIALIZED` CTE (search with `LIMIT` inside, filter outside) or set `hnsw.iterative_scan = off`. IVFFlat `probes` now defaults to sqrt(lists) instead of 1, and Postgres 13 and 14 are dropped. Datadog open-sourced PG Proxy, written in Go: a PgBouncer replacement for transaction pooling that uses multiple cores in one instance and can send opted-in read-only transactions to replicas (recent writes may then be invisible). And Robert Haas proposes a Postgres bug tracker: about 60% of new pgsql-hackers threads are bug reports. Nothing is decided yet.</p><p>For your FastAPI and SQLAlchemy code, the most useful piece is on sizing pools with Little&#x27;s Law (busy connections = requests per second × hold time). In its example at 3,000 req/s, holding a connection for the whole HTTP request (212 ms) needs 636 connections, while holding it only around SQL queries (67 ms) needs 200. So commit before slow work and set `idle_in_transaction_session_timeout` as a backstop. First step: find stuck transactions with `SELECT * FROM pg_stat_activity WHERE state = &#x27;idle in transaction&#x27;;`</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a rule to your backend CLAUDE.md: hold a SQLAlchemy session only around database queries and commit before external calls or other slow work?</li><li>Set `idle_in_transaction_session_timeout` on your Postgres as a backstop against &#x27;idle in transaction&#x27; sessions?</li><li>If you run pgvector anywhere: before `ALTER EXTENSION vector UPDATE;`, find queries that filter by distance and rewrite them with an `AS MATERIALIZED` CTE?</li><li>If PgBouncer is hitting its single-core limit: try DataDog/pg-proxy on staging as a replacement in transaction pooling mode?</li></ul></div>
+      <a class="source" href="https://postgresweekly.com/issues/677" target="_blank" rel="noopener">Source</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
