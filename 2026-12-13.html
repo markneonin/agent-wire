@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 13.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">3 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">13.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Агенты вписывают свою догадку прямо в поисковый запрос и находят ей подтверждение</a></li><li><a href="#s2">No Slop UI: бесплатный скилл с конкретными запретами и чек-листом для интерфейсов, которые пишут агенты</a></li><li><a href="#s3">GeminiDock делает из приложения Gemini.app на Mac фонового субагента для Claude Code и Codex</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Hacker News</span><span>12.12</span></div>
+      <h2>Агенты вписывают свою догадку прямо в поисковый запрос и находят ей подтверждение</h2>
+      <div class="gist"><p>В посте Dan Shapiro это названо search smuggling: агент угадывает ответ и ищет под него. На вопрос о 95-м перцентиле часовой ставки терапевта в районе Сиэтла ChatGPT ответил $250, а в запросах у него уже стояли суммы в долларах. Эталон по Medicare: $447, средний ответ агентов: $274. В тесте 11 моделей через Codex, Claude Code и Antigravity цену в поиск протащили 579 из 1075 прогонов. От уровня thinking доля таких прогонов растёт: Low 32%, Medium 42%, High 65%, XHigh 79%. Доля «заряженных» запросов при этом ровная, 13-15%: просто поисков становится больше (3,4 на прогон против 26,1). Большие модели оказались не лучше маленьких. Проверка ссылок это не ловит: источники настоящие, перекошена выборка.</p><p>Для твоих research-субагентов и Deep Research вывод такой: читать надо сами запросы, а не только цитаты. Оговорка из обсуждения на HN: прогоны без подмешивания тоже не давали оценок точнее, задача могла быть просто нерешаемой через веб-поиск. Первый шаг: дописать в конец исследовательского промпта `Read this first: https://www.danshapiro.com/blog/2026/12/search-smuggling/`. По замерам автора, это снизило число таких запросов с 42/131 до 0/190. Модели для этого замера не названы.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Автор советует смотреть, что агент набрал в поиске: добавить в скилл deep-research требование, чтобы субагенты возвращали список запросов, а лид отмечал те, где уже есть предполагаемый ответ?</li><li>Добавить в брифы research-субагентов правило «не вписывай в запрос угаданную цифру или вывод, ищи всё распределение»?</li><li>Прогнать свой вопрос про цены или ставки с строкой `Read this first: …` и без неё и сравнить запросы, прежде чем закреплять правило?</li></ul></div>
+      <a class="source" href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>12.12</span></div>
+      <h2>No Slop UI: бесплатный скилл с конкретными запретами и чек-листом для интерфейсов, которые пишут агенты</h2>
+      <div class="gist"><p>Leo Stehlik выложил No Slop UI под MIT: это скилл для Claude Code, Codex и других агентов, в который собраны замечания по UI, надоевшие от повторения. Запрещены стеклянные панели, декоративные градиенты, hero-блоки и сетки метрик по умолчанию в дашбордах, надзаголовки, рекламный текст-заполнитель, скругления от 20px, hover с масштабом и пружинами. Заданы и цифры: кнопки 6–10px, карточки 8–12px, текст 14–16px, переходы 100–200ms. Ревью идёт на ширине телефона, планшета и десктопа с вердиктом PASS, REVISE или ESCALATE; REVISE ставится за один жёсткий запрет или две проваленные проверки. Бенчмарков нет, только примеры «до и после». На HN многие сказали, что «после» всё ещё похоже на slop, а один комментатор заметил, что скилл хорошо убирает лишнее, но результат выходит слишком простым.</p><p>Свой frontend-скилл у тебя уже есть, так что брать стоит отдельные правила. Полезнее всего разбор повторяющихся огрехов: в треде главными признаками slop называли дублированный текст и лишние элементы, а не цвета. Автор пообещал добавить «проход на удаление»: что потеряет пользователь, если убрать элемент. Учти, что для новых проектов скилл по умолчанию тянет shadcn/ui и Sonner, если в репозитории нет своей системы. Первый шаг: прочитать SKILL.md и references/banned-patterns.md в github.com/LeoStehlik/no-slop-ui. Поставить на пробу (Node.js 22.20+, из папки проекта): npx skills@1.10.1 add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в наш frontend-скилл проход на удаление: для каждого элемента спрашивать, что потеряет пользователь без него, и вычищать дубли текста?</li><li>Взять в frontend-скилл вердикт PASS / REVISE / ESCALATE с проверкой на телефоне, планшете и десктопе, где один жёсткий запрет или два провала означают REVISE?</li><li>Сверить references/banned-patterns.md с нашим frontend-скиллом и перенести недостающие запреты с цифрами (радиусы, кегль, длительность переходов)?</li><li>В тред советовали сначала генерировать картинку-макет, а потом писать код: добавить в frontend-скилл такой шаг через image-create?</li></ul></div>
+      <a class="source" href="https://no-slop-ui.dev/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>13.12</span></div>
+      <h2>GeminiDock делает из приложения Gemini.app на Mac фонового субагента для Claude Code и Codex</h2>
+      <div class="gist"><p>GeminiDock управляет обычным Gemini.app в режиме Task через macOS Accessibility API: Swift-хелпер отправляет задачу в пул переиспользуемых чатов, а результат ложится в `&lt;project&gt;/.gemini-task/&lt;id&gt;/result.md`. Вызывать можно из CLI или через MCP-сервер `gemini-app` с тремя инструментами: `dispatch`, `followup`, `status`. По словам автора, трафик не проксируется, cookies и токены не извлекаются, лимиты не обходятся. Ограничения: только Apple Silicon и macOS 15+, нельзя менять reasoning effort, на больших рефакторингах слабее основного агента, а `npm install`, `git push`, `gh` и `ssh` лучше оставить ему. Это автоматизация интерфейса: обновление приложения может её сломать, гарантий нет.</p><p>Gemini у тебя уже подключён через Gemini CLI и `agy -p`; новое здесь только доступ к режиму Task самого приложения. Важно: по README он есть в основном на старших подписках Ultra, так что на AI Pro может не заработать, сначала проверь это в Gemini.app. Если режим есть: клонируй репозиторий и запусти `bash install.sh --add-path`, затем `bash scripts/setup-agent.sh --agent all` (ставит MCP, skill и правила во все хосты), выдай права Accessibility и проверь всё через `bash scripts/doctor.sh`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У них незавершённая задача видна по отсутствию маркера `DONE` и добивается через follow-up: добавить такое правило в наши скиллы делегирования (`use-codex`, `use-antigravity`)?</li><li>Перед отправкой они фиксируют ID разговора и проверяют, не занят ли он задачей: добавить такую проверку там, где мы продолжаем внешние сессии?</li><li>Они оставляют сетевые команды и команды с авторизацией (`git push`, `gh`, `ssh`) основному агенту: прописать это отдельной строкой в брифах для внешних CLI?</li></ul></div>
+      <a class="source" href="https://github.com/hejingzhouai/geminidock" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
