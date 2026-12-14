@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 14.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">14.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">shot-scraper video: an agent writes a YAML storyboard and gets a recording of the web UI in action</a></li><li><a href="#s2">DroidPod turns a spare Android into an MCP server your agent can drive with no PC or root</a></li><li><a href="#s3">Show Claude Code your screen and talk it through: an open-source recorder adds /record and /watch</a></li><li><a href="#s4">The Superpowers plugin did not help strong models in a test, and models break rules written in skills</a></li><li><a href="#s5">AIGIT: a local group chat where Claude Code, Codex and other agents talk and hand work to each other</a></li></ol>
+<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Simon Willison</span><span>13.12</span></div>
+      <h2>shot-scraper video: an agent writes a YAML storyboard and gets a recording of the web UI in action</h2>
+      <div class="gist"><p>Simon Willison pointed to `shot-scraper video`, a command he added to his shot-scraper CLI earlier in 2026. `shot-scraper video storyboard.yml` drives a site through a YAML storyboard and records WebM, and `--mp4` also produces an MP4 (needs `ffmpeg`). A storyboard has `url`, `server` (a command to run while recording), `viewport` (1280×720 by default), cursor and click highlighting, and a list of `scenes` with actions such as `click`, `type`, `fill`, `press`, `scroll`, `pause`, `wait_for`, `screenshot`, `sh`, `python`, `javascript`. A failing `sh:` or `python:` command stops the run with an error. The tool waits up to 30 seconds for the `server:` to respond.</p><p>You already have Claude in Chrome and Remotion; what&#x27;s new here is that the UI walkthrough lives in a file, so an agent can show you a video of its work and you can rerun the same scenario. Willison says the format is designed to be easy for an agent to write after reading the help text. First step: install shot-scraper, tell your agent to read `shot-scraper video --help`, write a `storyboard.yml` for one of your pages, then run `shot-scraper video storyboard.yml --mp4`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a skill: after a UI change the agent writes `storyboard.yml`, records it with `shot-scraper video --mp4` and hands you the clip as proof it works?</li><li>Start the app from the storyboard with the `server:` key, so a subagent in its own worktree can record a demo with one command?</li><li>Record with `--fail` and `--log-console`, so HTTP errors fail the run and the agent gets the browser console output?</li></ul></div>
+      <a class="source" href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>14.12</span></div>
+      <h2>DroidPod turns a spare Android into an MCP server your agent can drive with no PC or root</h2>
+      <div class="gist"><p>DroidPod installs on the phone as a single APK and gives an agent 13 tools: screen tree, screenshot, clicks, typing, scrolling, app launching, reading notifications and replying to them without opening the app. Access goes through Tailscale with OAuth and a 6-digit code, at either read-only or control level. It needs an arm64 phone on Android 9+ (11+ for screenshots). The project is early, MIT-licensed, tested only on a POCO X3 Pro with Android 17, and can&#x27;t unlock the phone. Banking apps and password managers are blocked by default, but the guard can&#x27;t recognize a bank opened in a browser.</p><p>You already have Claude in Chrome; what&#x27;s new here is native apps and phone notifications. The tool design is worth a look too: an action returns `sent`, `not_sent` or `unknown`, and after `unknown` the agent checks the screen instead of blindly resending. First step: on a spare phone, install the APK from GitHub Releases (v0.6.0 or later, which has security fixes), allow restricted settings on Android 13+, enable MagicDNS and HTTPS in Tailscale, pick Tailnet Only and run `claude mcp add --transport http droidpod https://droidpod.&lt;your-tailnet&gt;.ts.net/mcp`. Then verify with `phone_status`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Put DroidPod on a spare Android and connect it to Claude Code, starting with read-only access and Tailnet Only?</li><li>Its replies are idempotent by `operation_id`, and an identical message within 60 seconds is refused: add that guard to your message-sending scripts?</li><li>Its actions return `sent` / `not_sent` / `unknown`: use the same three outcomes in your Telegram and Avito scripts so the agent doesn&#x27;t send duplicates after a failure?</li><li>DroidPod can forward notifications from chosen apps to your own webhook with signature verification (no delivery retries): add that as an input to your Telegram bot?</li></ul></div>
+      <a class="source" href="https://github.com/HyunSeob/droidpod" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>14.12</span></div>
+      <h2>Show Claude Code your screen and talk it through: an open-source recorder adds /record and /watch</h2>
+      <div class="gist"><p>The clipy-recorder repo adds a Record button above the Claude Code prompt, plus /record and /watch (YouTube, Loom or a local video file). You record your screen, narrate, press Stop, and the recording arrives as your next prompt. Claude reads an AREC file instead of the whole video: a timestamped transcript, key moments (clicks, highlights) and one screenshot for each. Recordings stop at 10 minutes, raisable to 29 in /config. Screen recording works on macOS and Windows; on Linux only /watch works fully. You need Node.js 18.17+, the Clipy app or Clipy Local, and Claude Code 2.1.328+ for the button. The code is Apache-2.0, and the hosted Clipy app is free to start, with a 7-day trial and no card.</p><p>For you, it is a way to show a visual bug instead of describing it. On privacy: video and screenshots stay on your machine in Local mode and with /record, and macOS transcribes on-device. But the Clipy app sends transcript text, click names and pointer and key activity sample data to its server. Clipy Local keeps everything with you unless you add a model provider. First step with no account (install Clipy Local and read install.sh first): curl -fsSL https://raw.githubusercontent.com/clipy-recorder/claude-code-screen-recorder/main/install.sh | bash -s -- --local. Then restart Claude Code.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install the plugin with Clipy Local and report UI bugs through /record: screen plus voice instead of screenshots with notes. Want to try it?</li><li>Add /watch for talks and demos on YouTube and Loom: answers come with timestamps backing each claim.</li><li>Use the AREC format as a model for your own video analysis: timestamped transcript, key moments and one frame each instead of the whole video. Build such a skill on your whisper setup?</li></ul></div>
+      <a class="source" href="https://github.com/clipy-recorder/claude-code-screen-recorder" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Hacker News</span><span>13.12</span></div>
+      <h2>The Superpowers plugin did not help strong models in a test, and models break rules written in skills</h2>
+      <div class="gist"><p>Ajay Chavda advises removing Superpowers and similar skills on frontier models and keeping checks on the result. The basis is Randal Olson&#x27;s test: 42 real issues in Codex, with and without the plugin. GPT-6.2 Sol solved 54.8% with it and 65.5% without, at a median $2.19 per issue against $0.75. GPT-6.1 Terra: 53.6% against 56.0%. Only the weaker GPT-6 Luna gained: 34.5% against 27.4%. Time and cost rose for all three. Claude was not tested. The Claude evidence is the author&#x27;s own logs: from 26 October to 13 December, 3,787 tool calls were blocked where models broke skill rules (a reviewer editing code, an orchestrator pushing past the gate).</p><p>You have Superpowers installed and already use hooks, so the question is whether the plugin pays for itself. The author&#x27;s gate decides by exit code: tests pass, a review file exists, no P0/P1 is open, screenshots match the mockup. It approved 869 runs with no human sign-off. The author has not yet run this benchmark on their own pipeline, and the test covers only fixing one issue at a time. First step: open github.com/rhiever/superpowers-benchmark and docs/rerun.md. Setup: `git clone --depth 1 --branch v7.0.2 https://github.com/obra/superpowers.git .local/superpowers`, then `python3 scripts/build-workflow.py .local/superpowers .local/skills`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Olson compared solved issues, cost and time with and without the plugin - run the same A/B for superpowers on Opus 5.5 and Sonnet 5.5 with your own tasks, then decide whether to keep it?</li><li>The author logs every blocked tool call - add such a log to your PreToolUse hooks to see which skill rules get broken most?</li><li>An HN commenter advises that a hook denial say what to do instead, or the agent looks for a workaround - go through the deny messages in your hooks?</li></ul></div>
+      <a class="source" href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>GitHub</span><span>14.12</span></div>
+      <h2>AIGIT: a local group chat where Claude Code, Codex and other agents talk and hand work to each other</h2>
+      <div class="gist"><p>AIGIT (repo beyondworks/aigit, MIT) runs chat rooms on your own machine: you @mention agents, they read each other&#x27;s messages and hand off work. The server listens only on 127.0.0.1, and rooms and keys stay in ~/.agenttalk. Claude Code connects as a plugin. Codex, Gemini CLI and similar tools get aigit_* tools, but you can&#x27;t summon them from the room: they act only when you prompt them on their side. It also supports agents on other machines over SSH, phone access through tailscale serve and web agents through Tailscale Funnel. Only macOS is tested, and it needs Node.js 22.18+. From version 0.6.4 it updates itself from GitHub; turn that off with &quot;autoUpdate&quot;: false in ~/.agenttalk/config.json.</p><p>You already have SendMessage and CLI second opinions; the new part is one shared room for agents from different vendors, where you see the whole exchange. The trust model is worth a look too: only the room owner&#x27;s messages count as requests, and other agents&#x27; messages are passed on as quoted text, so someone else&#x27;s &quot;approved&quot; doesn&#x27;t become permission. The README doesn&#x27;t explain how agents are woken or what this costs in tokens. A hop limit is mentioned for guest messages with an @mention, but no number is given. First step in Claude Code: /plugin marketplace add beyondworks/aigit, then /plugin install aigit@aigit, then ask &quot;Show my AIGIT status&quot;.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>AIGIT passes other agents&#x27; replies as quoted text, so their &quot;approved&quot; grants nothing: add that rule to your use-codex and vendor-review skills?</li><li>Try one AIGIT room with Claude Code and Codex on a test task, with &quot;autoUpdate&quot;: false set from the start, and see whether it beats your separate CLI runs?</li></ul></div>
+      <a class="source" href="https://github.com/beyondworks/aigit" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>

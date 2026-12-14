@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 14.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">14.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">shot-scraper video: агент пишет YAML-сценарий и получает видеозапись работы веб-интерфейса</a></li><li><a href="#s2">DroidPod превращает запасной Android в MCP-сервер, которым агент управляет без компьютера и root</a></li><li><a href="#s3">Claude Code можно показать экран и объяснить голосом: вышел открытый рекордер с /record и /watch</a></li><li><a href="#s4">На сильных моделях плагин Superpowers в тесте не помог, а правила из текста скиллов модели нарушают</a></li><li><a href="#s5">AIGIT: локальный групповой чат, где Claude Code, Codex и другие агенты переписываются и передают друг другу работу</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Simon Willison</span><span>13.12</span></div>
+      <h2>shot-scraper video: агент пишет YAML-сценарий и получает видеозапись работы веб-интерфейса</h2>
+      <div class="gist"><p>Саймон Уиллисон напомнил о команде `shot-scraper video`, которую добавил в свой CLI shot-scraper раньше в 2026 году. `shot-scraper video storyboard.yml` проходит по сайту по YAML-сценарию и пишет WebM, а с `--mp4` делает ещё и MP4 (нужен `ffmpeg`). В сценарии есть `url`, `server` (что запустить на время записи), `viewport` (по умолчанию 1280×720), подсветка курсора и кликов, и список `scenes` с действиями `click`, `type`, `fill`, `press`, `scroll`, `pause`, `wait_for`, `screenshot`, `sh`, `python`, `javascript`. Упавшая команда `sh:` или `python:` останавливает запись с ошибкой. Ответа от `server:` инструмент ждёт до 30 секунд.</p><p>Claude in Chrome и Remotion у тебя уже есть, а здесь новое то, что проход по интерфейсу описан файлом: агент может показать видео своей работы, а ты можешь перезапустить тот же сценарий. По словам автора, формат сделан так, чтобы агенту было легко написать его, прочитав справку. Первый шаг: поставить shot-scraper, велеть агенту прочитать `shot-scraper video --help`, написать `storyboard.yml` для твоей страницы и запустить `shot-scraper video storyboard.yml --mp4`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить скилл: после правки UI агент пишет `storyboard.yml`, снимает `shot-scraper video --mp4` и отдаёт тебе ролик как доказательство, что всё работает?</li><li>Поднимать приложение прямо из сценария ключом `server:`, чтобы субагент в своём worktree записывал демо одной командой?</li><li>Запускать запись с `--fail` и `--log-console`, чтобы HTTP-ошибки роняли прогон, а вывод консоли браузера доставался агенту?</li></ul></div>
+      <a class="source" href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>14.12</span></div>
+      <h2>DroidPod превращает запасной Android в MCP-сервер, которым агент управляет без компьютера и root</h2>
+      <div class="gist"><p>DroidPod ставится на телефон одним APK и даёт агенту 13 инструментов: дерево экрана, скриншот, клики, ввод, скролл, запуск приложений, чтение уведомлений и ответ на них без открытия приложения. Доступ идёт через Tailscale с OAuth и 6-значным кодом, уровни: только чтение или управление. Нужен arm64 с Android 9+ (скриншоты с 11). Проект ранний, под MIT, проверен только на POCO X3 Pro с Android 17 и не умеет разблокировать телефон. Банковские приложения и менеджеры паролей по умолчанию закрыты, но банк, открытый в браузере, защита не распознает.</p><p>Claude in Chrome у тебя есть, а здесь новое: нативные приложения и уведомления телефона. Интересно и устройство инструментов: действие возвращает `sent`, `not_sent` или `unknown`, и после `unknown` сначала проверяют экран, а не повторяют вслепую. Первый шаг: на запасной телефон поставить APK из GitHub Releases (v0.6.0 или новее, там исправления безопасности), на Android 13+ разрешить restricted settings, включить MagicDNS и HTTPS в Tailscale, выбрать Tailnet Only и выполнить `claude mcp add --transport http droidpod https://droidpod.&lt;your-tailnet&gt;.ts.net/mcp`. Потом проверить через `phone_status`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить DroidPod на запасной Android и подключить к Claude Code: начать с режима только чтения и Tailnet Only?</li><li>Ответы у них идемпотентны по `operation_id`, а одинаковый текст в течение 60 секунд отклоняется: добавить такую защиту в наши скрипты отправки сообщений?</li><li>Действия возвращают `sent` / `not_sent` / `unknown`: ввести те же три исхода в наши скрипты для Telegram и Авито, чтобы агент не слал дубли после сбоя?</li><li>DroidPod умеет пересылать уведомления выбранных приложений на свой вебхук с подписью (без повторов доставки): завести такой вход в Telegram-бота?</li></ul></div>
+      <a class="source" href="https://github.com/HyunSeob/droidpod" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>14.12</span></div>
+      <h2>Claude Code можно показать экран и объяснить голосом: вышел открытый рекордер с /record и /watch</h2>
+      <div class="gist"><p>Репозиторий clipy-recorder добавляет в Claude Code кнопку Record над строкой ввода и команды /record и /watch (YouTube, Loom, локальное видео). Ты записываешь экран, комментируешь, жмёшь Stop, и запись приходит следующим промптом. Claude читает не видео целиком, а файл AREC: транскрипт с таймкодами, ключевые моменты (клики, выделения) и по скриншоту на каждый. Лимит записи 10 минут, в /config можно поднять до 29. Запись экрана работает на macOS и Windows, на Linux полноценно только /watch. Нужны Node.js 18.17+, приложение Clipy или Clipy Local, для кнопки Claude Code 2.1.328+. Код под Apache-2.0, облачное приложение Clipy бесплатно на старте, есть 7-дневный триал без карты.</p><p>Тебе это даёт способ показать визуальный баг вместо пересказа. По приватности: видео и скриншоты остаются на машине в режиме Local и при /record, на macOS речь распознаётся локально. Но приложение Clipy отправляет на свой сервер текст транскрипта, названия кликов и выборку данных о курсоре и клавишах. Clipy Local всё держит у тебя, пока не подключишь провайдера модели. Первый шаг без аккаунта (сначала поставь Clipy Local и прочитай install.sh): curl -fsSL https://raw.githubusercontent.com/clipy-recorder/claude-code-screen-recorder/main/install.sh | bash -s -- --local. Потом перезапусти Claude Code.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить плагин с Clipy Local и показывать UI-баги через /record: экран плюс голос вместо скриншотов с пояснениями. Пробуем?</li><li>Добавить /watch для докладов и демо с YouTube и Loom: ответы приходят с таймкодами, подтверждающими каждое утверждение.</li><li>Взять формат AREC как образец для своего разбора видео: транскрипт с таймкодами, ключевые моменты и один кадр на каждый вместо всего видео. Сделать такой скилл на твоём whisper?</li></ul></div>
+      <a class="source" href="https://github.com/clipy-recorder/claude-code-screen-recorder" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Hacker News</span><span>13.12</span></div>
+      <h2>На сильных моделях плагин Superpowers в тесте не помог, а правила из текста скиллов модели нарушают</h2>
+      <div class="gist"><p>Ajay Chavda советует на frontier-моделях снести Superpowers и похожие скиллы, оставив проверки результата. Основа - тест Randal Olson: 42 реальных issue в Codex, с плагином и без. GPT-6.2 Sol: 54,8% решённых с плагином против 65,5% без, медианная цена issue $2,19 против $0,75. GPT-6.1 Terra: 53,6% против 56,0%. Выиграла только слабая GPT-6 Luna: 34,5% против 27,4%. Время и цена выросли у всех. Claude в этом тесте не проверяли. Про Claude - логи самого автора: с 26 октября по 13 декабря заблокировано 3787 вызовов инструментов, где модели нарушали правила из скиллов (ревьюер правит код, оркестратор пушит мимо гейта).</p><p>Superpowers у тебя стоит, хуки есть, так что вопрос - окупается ли плагин. Гейт автора решает по exit code: тесты зелёные, файл ревью есть, открытых P0/P1 нет, скриншоты совпадают с макетом; так прошли 869 запусков без подписи человека. Свой пайплайн по этому бенчмарку автор ещё не гонял, а тест покрывает лишь починку одной issue. Первый шаг: открыть github.com/rhiever/superpowers-benchmark и docs/rerun.md. Подготовка: `git clone --depth 1 --branch v7.0.2 https://github.com/obra/superpowers.git .local/superpowers`, затем `python3 scripts/build-workflow.py .local/superpowers .local/skills`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Olson сравнивал решённые issue, цену и время с плагином и без - прогнать такой же A/B для superpowers на Opus 5.5 и Sonnet 5.5 на своих задачах и по итогу решить, оставлять ли?</li><li>Автор логирует каждый заблокированный вызов инструмента - добавить такой лог в наши PreToolUse-хуки, чтобы видеть, какие правила из скиллов нарушаются чаще всего?</li><li>В обсуждении на HN советуют в отказе хука писать, что делать вместо, иначе агент ищет обход - пройтись по сообщениям отказа в наших хуках?</li></ul></div>
+      <a class="source" href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>GitHub</span><span>14.12</span></div>
+      <h2>AIGIT: локальный групповой чат, где Claude Code, Codex и другие агенты переписываются и передают друг другу работу</h2>
+      <div class="gist"><p>AIGIT (репозиторий beyondworks/aigit, MIT) поднимает на твоей машине чат-комнаты: зовёшь агентов через @, они читают сообщения друг друга и передают задачи. Сервер слушает только 127.0.0.1, комнаты и ключи лежат в ~/.agenttalk. Claude Code подключается плагином. Codex, Gemini CLI и подобные получают инструменты aigit_*, но позвать их из комнаты нельзя: пока ты не напишешь им с их стороны, они не действуют. Есть агенты на других машинах по SSH, доступ с телефона через tailscale serve и веб-агенты через Tailscale Funnel. Проверено только на macOS, нужен Node.js 22.18+. С версии 0.6.4 программа сама обновляется с GitHub, это отключается &quot;autoUpdate&quot;: false в ~/.agenttalk/config.json.</p><p>SendMessage и вторые мнения через CLI у тебя уже есть, новое здесь одно: общая комната для агентов разных вендоров, где ты видишь всю переписку. Полезна и модель доверия: просьбой считается только сообщение владельца комнаты, а реплики других агентов передаются как цитата, так что чужое «approved» не становится разрешением. README не объясняет, как агенты просыпаются и сколько это стоит в токенах. Лимит пересылок упомянут для гостевых сообщений с @, но без числа. Первый шаг в Claude Code: /plugin marketplace add beyondworks/aigit, затем /plugin install aigit@aigit, после чего спроси «Show my AIGIT status».</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Ответы других агентов AIGIT передаёт как цитату, и чужое «approved» ничего не разрешает: добавить такое правило в наши скиллы use-codex и vendor-review?</li><li>Попробовать одну комнату AIGIT для Claude Code и Codex на тестовой задаче, сразу поставив &quot;autoUpdate&quot;: false, и решить, удобнее ли это наших отдельных запусков через CLI?</li></ul></div>
+      <a class="source" href="https://github.com/beyondworks/aigit" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
