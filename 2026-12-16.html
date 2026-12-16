@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 16.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">9 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">16.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.347: /eval-builder для проверки REVIEW.md на старых PR, разблокировка действий в auto mode и несколько breaking changes</a></li><li><a href="#s2">Meta выложила code-proof: скилл, с которым агент ищет баги через Lean 4, а для C доказывает их отсутствие</a></li><li><a href="#s3">Claude Code 2.1.348: UserPromptSubmit-хуки видят вложения, `claude -p` умеет чинить битый ~/.claude.json</a></li><li><a href="#s4">Fly.io выпустил Sprites 2: засыпающие Linux-песочницы для агентов, теперь с форками диска и контролем исходящего трафика</a></li><li><a href="#s5">DeepSeek обновила V4.1 Flash до версии 1214: параллельные вызовы инструментов, computer use для Claude Code, веса открыты</a></li><li><a href="#s6">Девять правил для автономных агентских циклов от инженера из Pyn, с цифрами по автомерджу, ревью и CI</a></li><li><a href="#s7">Codex CLI 0.178.0: GPT-6.3 Astra по умолчанию, режим /persistent и починенный codex exec</a></li><li><a href="#s8">video-to-markdown: локальная конвертация YouTube, Loom или видеофайла в Markdown с таймкодами и скриншотами для агента</a></li></ol>
+<h2 class="section-title">Python и backend</h2><ol class="contents" style="counter-reset: item 8"><li><a href="#s9">В Python 3.16.0a3 появился оператор ?? для подстановки значения вместо None</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>14.12</span></div>
+      <h2>Claude Code 2.1.347: /eval-builder для проверки REVIEW.md на старых PR, разблокировка действий в auto mode и несколько breaking changes</h2>
+      <div class="gist"><p>14 декабря вышел 2.1.347. Главное новое — `/eval-builder` (бета, платные планы): прогоняет `/code-review` на твоих прошлых PR и показывает, помогает ли правка `REVIEW.md`. Если auto mode заблокировал команду, по `ctrl+x y` можно разрешить её навсегда, по `ctrl+x o` — один раз. Появилась защита от `rm` домашней папки, всего диска или системной папки верхнего уровня, даже из скрипта. Починили: сабагенты не могли писать `.md` с именами на report, summary, findings, analysis; Claude затирал непрочитанную память и строки другой сессии в `MEMORY.md`; `SessionStart`-хуки с записью в `CLAUDE_ENV_FILE` дублировали строки при каждом resume и compaction.</p><p>`/code-review` у тебя уже есть, а мерить правки его инструкций на истории PR — новое. Ломающее: при заданном `CLAUDE_CONFIG_DIR` инструкции из `~/.claude` больше не грузятся; `Bash(rm *)` и `Bash(sed *)` не покрывают запуск через `xargs` (в `claude -p` будет отказ); в Agent SDK read-only команды с `$` или скобками требуют разрешения; в скиллах `$N` теперь одна цифра, дальше `$ARGUMENTS[10]`. Боту и скриптам на `claude -p` это может прилететь. Первый шаг: обновиться и запустить `/eval-builder` в репо с историей PR.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать `/eval-builder` на прошлых PR перед тем, как менять `REVIEW.md`, и оставлять только правки, которые улучшили ревью?</li><li>Грепнуть настройки и скрипты бота на `CLAUDE_CONFIG_DIR`; где задан, добавить `@~/.claude/CLAUDE.md` в его `CLAUDE.md` и слинковать `rules` с `~/.claude/rules`?</li><li>Проверить скиллы и команды на `$10` и выше и на `$N` после заглавных букв (`ID$1`), заменить на `$ARGUMENTS[N]`?</li><li>Найти в `claude -p` скриптах `xargs rm` и `xargs sed`, которые держались на `Bash(rm *)` или `Bash(sed *)`, чтобы они не начали падать на отказе?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>16.12</span></div>
+      <h2>Meta выложила code-proof: скилл, с которым агент ищет баги через Lean 4, а для C доказывает их отсутствие</h2>
+      <div class="gist"><p>Ставится как обычный скилл, режимов три. breeze: агент моделирует пару функций в Lean на любом языке, доказывает или опровергает спецификацию и прогоняет контрпример на настоящем коде; минуты, автономно (пример из README: `retry_count` делал на одну попытку больше разрешённого). flight: свойства по многим функциям, семантика языка сверяется с компилятором или интерпретатором, есть заготовки для 15 языков; дни и недели, с остановками на аппрув. cert: только C и Linux x86_64, через семантику CompCert доказывает отсутствие UB и заданные постусловия, но не покрывает знаковое переполнение, завершаемость и переполнение стека. Бенчмарков нет, в репо 2 коммита.</p><p>Ревью агентами у тебя уже есть, новое здесь другое: находку подкрепляют доказательство и воспроизведённый контрпример, а отчёт пишет, что осталось непроверенным. Но доказано только то, насколько модель совпадает с кодом. Нужны Python 3.11+, git, jq и Lean через elan. Песочницы нет, а Lean исполняет код при компиляции, поэтому чужой код гоняй в контейнере или одноразовом worktree. Первый шаг: `/plugin marketplace add facebookresearch/code-proof`, затем `/plugin install code-proof@code-proof` и попросить breeze-проверку одной функции с нетривиальной логикой.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить плагин и прогнать breeze по одной функции с ретраями или границами, например в bot/scripts или calls/call.py: занимает минуты, исходники не меняет (пишет в .code-proof/).</li><li>Он засчитывает находку после прогона контрпримера на настоящем коде: добавить в quality-reviewer правило «баг подтверждён, только если воспроизведён входом»?</li><li>Его отчёт обязан назвать область проверки и что не проверено: добавить такой раздел в отчёты наших ревью-агентов и vendor-review?</li></ul></div>
+      <a class="source" href="https://github.com/facebookresearch/code-proof" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Claude Code releases</span><span>15.12</span></div>
+      <h2>Claude Code 2.1.348: UserPromptSubmit-хуки видят вложения, `claude -p` умеет чинить битый ~/.claude.json</h2>
+      <div class="gist"><p>Релиз от 15 декабря. UserPromptSubmit-хуки получают поле `attachments`: картинки и документы из промпта, для картинок ещё и путь к файлу. С переменной `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` команда `claude -p` при повреждённом `~/.claude.json` восстанавливает его из свежего исправного бэкапа, а не падает. Если managed-хук не запустился, завис или вернул битый JSON, а `claude -p` продолжил работу, в stderr будет предупреждение. `MEMORY.md` больше не подаётся модели как инструкции к точному исполнению: строгие правила теперь место в `CLAUDE.md`. `/code-review` на Opus 5.5 и Fable ниже max effort ищет пропущенные баги и прячет мелочи, вернуть их можно через `--include-nits` и `--include-pre-existing`.</p><p>Для твоего бота и скриптов важны ещё три вещи. `claude -p` больше не исполняет сам `!`-строки из скиллов и команд, если в них идут переданные аргументы длиннее одного простого слова: их оставляют на запуск Claude. Переход чата с подписки Claude на Console API key в `claude -p` теперь останавливается без `--fork-session` или `--allow-account-switch`. И исправлено, что Claude после перезапуска заново поднимал фоновую команду, агента или MCP-вызов, которые ты остановил. Первый шаг: обновиться до 2.1.348 и задать `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` в окружении скриптов с `claude -p`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Хуки теперь получают путь к присланной картинке в `attachments`: добавить UserPromptSubmit-хук, который складывает скриншоты в папку задачи или передаёт путь сабагентам?</li><li>Битый `~/.claude.json` может остановить headless-прогон: задать `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` в bot-session.sh и скриптах с `claude -p`?</li><li>`MEMORY.md` перестал быть обязательной инструкцией: пройтись по auto memory и перенести строгие правила в `CLAUDE.md`?</li><li>`claude -p` иначе обрабатывает `!`-строки с аргументами: проверить наши скиллы и команды с `!`, которые бот или скрипты зовут headless?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Hacker News</span><span>15.12</span></div>
+      <h2>Fly.io выпустил Sprites 2: засыпающие Linux-песочницы для агентов, теперь с форками диска и контролем исходящего трафика</h2>
+      <div class="gist"><p>Sprite - это постоянная Linux-машина, которая засыпает без работы и просыпается под задачу. Во второй версии можно сделать чекпоинт и форкнуть диск во много независимых машин (память и процессы не копируются), поставить свой образ, вплоть до NixOS, ходить по SSH, задать расписание и ограничить исходящий трафик до полного запрета. По умолчанию 8 CPU, 8 ГБ RAM, 100 ГБ диска, максимум 16 vCPU и 32 ГБ. CPU $0.0385/час, память $0.021875 за ГБ-час, горячий диск $0.50 за ГиБ в месяц, холодный $0.02. Минусы: только регион Virginia, нет SOC 2 и EU-условий обработки данных, API изменился, автомиграции с первой версии нет, CLI `sprite` с новыми организациями не работает.</p><p>Worktree на агента у тебя уже есть, новое тут - отдельная машина на агента: настроил окружение раз, форкнул под N параллельных прогонов и закрыл им сеть, не рискуя Маком. Но на HN жалуются на отказы дисков, непросыпающиеся машины и зависания fsync, из-за которых git не работал, а при долгой нагрузке выходит заметно дороже EC2. Первый шаг: прочитать полный справочник через `ssh docs@sprites.dev`, затем взять новую организацию (она сразу на Sprites 2) или попросить админа включить Sprites 2 в настройках.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У них чекпоинт делается один раз и форкается под много машин: попробовать в Workflow вариант, где рискованные параллельные писатели получают по форку Sprite вместо worktree на Маке?</li><li>У Sprites есть egress-политика вплоть до полного запрета: гонять недоверенные репозитории и чужие скиллы в Sprite с закрытой сетью и записать это правилом в CLAUDE.md?</li><li>У них токены ограничены по области и отзываются по одному: выдавать облачному агенту отдельный токен на задачу и отзывать после прогона, добавить это в скилл secrets?</li></ul></div>
+      <a class="source" href="https://docs.fly.io/sprites/sprites-2/overview" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>Hacker News</span><span>14.12</span></div>
+      <h2>DeepSeek обновила V4.1 Flash до версии 1214: параллельные вызовы инструментов, computer use для Claude Code, веса открыты</h2>
+      <div class="gist"><p>14 декабря DeepSeek перевела веб, приложение и API на DeepSeek-V4.1-Flash-1214. Имя модели прежнее, `deepseek-flash`, цена не изменилась, веса лежат на Hugging Face и ModelScope. Свои цифры: Terminal Bench 4.1 — 61.1, Terminal Bench Science 0.1 — 46.5, SWE-sweep — 13.1, OSWorld V2.1 — 83.3 (только на офлайн-подмножестве из 82 задач). Кодинговые тесты гоняли в Claude Code. Модель чаще зовёт инструменты параллельно: при похожем объёме вывода меньше ожиданий и короче задача, но точного ускорения не назвали. Сама DeepSeek признаёт, что отстаёт от ведущих зарубежных моделей. На HN хвалят скорость и цену, ругают за галлюцинации и предупреждают, что API может обучаться на промптах.</p><p>Для тебя новое не Flash как второй исполнитель (сторонние модели у тебя уже есть), а готовый computer use: DeepSeek Harness отдаёт управление нативными приложениями как MCP-сервер, который подключается к Claude Code, Codex и OpenCode. Claude in Chrome покрывает только браузер. Нужны macOS 14+ или Windows 11 x64, приложение DSH, права Accessibility и Screen Recording, модель по гайду — `deepseek-flash` или 1214+. Первый шаг: установить `dsh` из меню приложения и выполнить `claude mcp add-json dsh_cua &#x27;{&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;/usr/local/bin/dsh&quot;,&quot;args&quot;:[&quot;--profile&quot;,&quot;cua-mcp&quot;],&quot;env&quot;:{&quot;DSH_CUA_CONSENT&quot;:&quot;elicit&quot;},&quot;timeout&quot;:600000,&quot;alwaysLoad&quot;:true}&#x27;` (путь проверить через `which dsh`).</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Claude in Chrome у нас работает только в браузере: попробовать MCP `dsh_cua` в одном тестовом проекте (по умолчанию он ставится на проект, без `--scope user`) на задаче в нативном приложении macOS?</li><li>`DSH_CUA_CONSENT=allow` одобряет доступ ко всем приложениям без вопросов: добавить PreToolUse-хук или правило, которое не пускает это значение в интерактивные сессии и в бота?</li><li>На HN пишут, что кеш Claude Code плохо ложится на DeepSeek, а cache hit примерно в 50 раз дешевле miss: перед переводом задач на `deepseek-flash` сравнить долю попаданий в кеш в Claude Code и в `dsh`?</li></ul></div>
+      <a class="source" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s6">
+      <div class="meta"><span class="number">06</span><span>Hacker News</span><span>15.12</span></div>
+      <h2>Девять правил для автономных агентских циклов от инженера из Pyn, с цифрами по автомерджу, ревью и CI</h2>
+      <div class="gist"><p>Базовое (одна измеримая цель, kill switch, ревью другой моделью) у тебя есть, новое в деталях. Автор считает пропускную способность как T = C / (1 − A), где C — сколько PR человек успевает отревьюить, A — доля автомерджа: 77 ручных ревью при 23% автомерджа дают 100 PR в день, при 60% уже около 190. Каждый цикл встаёт на паузу, упёршись в свой лимит открытых PR или порог merge-конфликтов. У каждого результата один цикл-владелец, иначе агенты откатывают друг друга. Инструкции цикла правит другой, надзирающий цикл. PR с оценкой ниже A, а также изменения архитектуры, безопасности и интерфейсов в автомердж не идут.</p><p>Самый переносимый приём — «cold read»: агент, не видевший описания PR, пишет своё по диффу, а судья оценивает, насколько описания сходятся. Доля PR с оценкой C и хуже упала с 33% в сентябре до 15% через месяц и 8% в ноябре, медианный PR — со 106 до 37 строк (с поправкой на размер: 28%, 13%, 10%). CI ускорили с 10 минут до 90 секунд, в том числе так: агент пишет в git trailer, какие проверки уже прогнал (`tsc`, линт, юнит-тесты), PR-сборка их пропускает, а `main` прогоняет заново. Первый шаг: возьми последний свой PR, дай свежему субагенту только дифф, попроси написать описание и сравни с настоящим.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У автора «cold read» решает, можно ли автомерджить PR: добавить в наш feature-build описание по одному диффу от свежего субагента и судью, сверяющего его с настоящим?</li><li>Каждый его цикл встаёт по своему лимиту открытых PR и порогу merge-конфликтов: добавить оба стоп-условия в чек-лист loop-design?</li><li>Линт у него идёт из PostToolUse после каждой записи файла, а ошибки написаны как промпты: завести такой хук в наших quality-gates?</li><li>Агент у него пишет прогнанные проверки в git trailer, PR-сборка их пропускает, а main прогоняет заново: попробовать в проекте, где CI тормозит?</li></ul></div>
+      <a class="source" href="https://jonathannen.com/principles-of-loop-engineering/" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s7">
+      <div class="meta"><span class="number">07</span><span>Codex CLI releases</span><span>15.12</span></div>
+      <h2>Codex CLI 0.178.0: GPT-6.3 Astra по умолчанию, режим /persistent и починенный codex exec</h2>
+      <div class="gist"><p>15 декабря вышел Codex CLI 0.178.0. Если модель не задана в конфиге, новые чаты у подходящих личных и бизнес-аккаунтов стартуют на GPT-6.3 Astra, причём её можно попробовать в одном треде, не меняя сохранённый дефолт. `/goal` теперь запускается без аргументов, а задача идёт следующим сообщением. `/persistent` включает Persistent mode, а `Tab` корректирует текущий ход, даже пока тот спит. `/status` показывает месячные траты у поддерживаемых провайдеров и гейтвеев, с предупреждениями на 70% и 85% лимита.</p><p>Ты гоняешь Codex через `codex exec`, поэтому для тебя главное там. `--json` теперь отдаёт ранее пропадавшие вызовы инструментов, хуковые промпты и активность сабагентов, а предупреждения помечены отдельно от ошибок. `exec` дожидается продолжений активного `/goal`, прежде чем вернуть финальный ответ. `codex exec resume` и `codex exec fork` сохраняют модель, провайдера и reasoning effort, если их не переопределить, а ввод из пайпа дописывается к явному промпту. На Unix ещё подчищаются дочерние процессы локальных stdio MCP-серверов при завершении или неудачном старте. Первый шаг: обновиться до 0.178.0 и прогнать обычную задачу через `codex exec --json`, посмотрев, какие события появились.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>В use-codex и vendor-review задать модель явно: без настроенной модели прогоны могут уехать на GPT-6.3 Astra, и второе мнение сменит модель без твоего решения?</li><li>Добавить в use-codex разбор `codex exec --json`, чтобы после прогона было видно вызовы инструментов, хуки и сабагентов Codex, а не только финальный ответ?</li><li>Доработки по результату ревью слать в use-codex через `codex exec resume` вместо нового запуска: модель, провайдер и effort теперь сохраняются?</li></ul></div>
+      <a class="source" href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s8">
+      <div class="meta"><span class="number">08</span><span>GitHub</span><span>16.12</span></div>
+      <h2>video-to-markdown: локальная конвертация YouTube, Loom или видеофайла в Markdown с таймкодами и скриншотами для агента</h2>
+      <div class="gist"><p>Это обёртка над открытым Clipy CLI (Apache-2.0, без аккаунта и API-ключа, Node.js 18.17+). На входе ссылка на YouTube, Loom или локальный файл, на выходе `.md` с транскриптом по таймкодам, ключевыми моментами и скриншотами, плюс папка с `frames/`, `transcript.json` и `moments.json`. У YouTube забираются субтитры, у Loom готовый транскрипт, само видео не качается. Файлы транскрибируются локально (опционально модель ~104 МБ и движок ~35 МБ, для многоязычности ещё ~161 МБ). Ограничения: YouTube без субтитров придётся скачать или дать свой `--transcript`, с серверов и VPN YouTube может упереться в проверку на бота. Без локальной или облачной модели кадры из файла берутся равномерно, а не по смыслу речи, без речевой модели транскрипта не будет.</p><p>Whisper у тебя уже есть, новое здесь готовая сборка «транскрипт + кадры + моменты» в одном файле, который можно отдать Claude Code или Codex, например запись бага в Loom или доклад с YouTube. По умолчанию данные не покидают машину, если не подключить облачного провайдера в Clipy. Первый шаг: `npx @clipy/cli@latest context import &lt;url&gt;` на ролике с субтитрами, потом дай агенту получившийся `.md`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить маленький скилл video-context: на ссылку YouTube или Loom запускать `npx @clipy/cli@latest context import` и читать получившийся `.md` вместе с кадрами из `frames/`?</li><li>Подключить его к разбору роликов в reference-videos или montage: сначала локальный файл превращать в `.md` с кадрами, чтобы агент видел содержание до выбора фрагментов?</li><li>Если встроим в свои скрипты, зафиксировать версию через `CLIPY_CLI_VERSION` и брать пути к файлам из вывода `--json`?</li></ul></div>
+      <a class="source" href="https://github.com/clipy-recorder/video-to-markdown" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>    <article class="story" id="s9">
+      <div class="meta"><span class="number">09</span><span>Python Insider</span><span>15.12</span></div>
+      <h2>В Python 3.16.0a3 появился оператор ?? для подстановки значения вместо None</h2>
+      <div class="gist"><p>15 декабря вышла третья из семи запланированных альф Python 3.16. Именно в ней добавили оператор из PEP 824: `value ?? fallback` берёт `fallback`, только если `value` равно `None`. Про `??=` в анонсе ничего нет. Ещё в списке изменений 3.16: у `uuid4()` и `uuid7()` появились реализации на C (примерно в 15–30 раз быстрее в микробенчмарках), ускорены старт и сборка мусора, в regex есть пересечение и разность наборов символов и поиск по свойствам Unicode, `memoryview` режется по нескольким измерениям без копирования, а `ssl` умеет Encrypted Client Hello при сборке с OpenSSL 4.0+.</p><p>Для твоих FastAPI- и Flask-сервисов `??` заменит `x if x is not None else default` там, где `or` ошибочно съедает `0`, `&quot;&quot;` или `False`: в query-параметрах, конфигах, nullable-колонках. Быстрые UUID могут быть заметны, если генеришь ID на каждый запрос, событие или строку. В прод рано: beta 1 с заморозкой фич 4 мая 2027, RC1 27 июля, релиз 5 октября 2027. Первый шаг: поставить сборку с https://www.python.org/downloads/release/python-3160a3/ и прогнать на ней pytest одного сервиса, регрессии отправлять в трекер CPython.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Авторы просят проверять проекты на альфе: добавить 3.16.0a3 в CI одного сервиса отдельным необязательным job с pytest?</li><li>uuid4()/uuid7() стали быстрее в 15–30 раз только по микробенчмаркам: замерить на 3.16.0a3 наш код, где ID генерятся на каждое событие или строку?</li><li>?? появляется только в 3.16: добавить в CLAUDE.md правило не писать ?? в сервисах, пока они работают на версиях ниже?</li></ul></div>
+      <a class="source" href="https://blog.python.org/2026/12/python-3160-alpha-3-is-now-available/" target="_blank" rel="noopener">Источник</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Python PEPs: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
