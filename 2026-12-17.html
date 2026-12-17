@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 17.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">17.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.349: сессия может подписаться на события MCP-сервера и начать работу, когда они придут</a></li><li><a href="#s2">PostHog выложил TasteLab: MCP-сервер, через который агент показывает варианты UI, анимаций и текстов и ждёт твой вердикт</a></li><li><a href="#s3">Meta выпустила Muse Ember 1.1: дешёвая модель для агентских подзадач, $0.07 за миллион входных токенов</a></li><li><a href="#s4">iCode Dive: опенсорсный голосовой computer-use харнесс, который управляет окнами и передаёт задачи Claude Code и Codex</a></li></ol>
+<h2 class="section-title">Python и backend</h2><ol class="contents" style="counter-reset: item 4"><li><a href="#s5">uv 0.13.17: выбор корневых TLS-сертификатов, .venv-редиректы по PEP 832 и фикс порчи кеша при установке</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>16.12</span></div>
+      <h2>Claude Code 2.1.349: сессия может подписаться на события MCP-сервера и начать работу, когда они придут</h2>
+      <div class="gist"><p>Главное в релизе от 16 декабря: Claude подписывается на событие MCP-сервера (например, `build.finished`) и принимается за работу, когда оно приходит. Это публичная бета для Pro, Max и Ultra. Нужны локальная интерактивная сессия без Code Mode и свой HTTP- или stdio-сервер на ревизии протокола 2026-07-28, коннекторы claude.ai пока не работают. В `bypassPermissions` и `dontAsk` подписаться нельзя, `/clear` и выход её завершают, с Remote Control она живёт до 30 минут. Ещё: `CLAUDE_CODE_WEB_SEARCH_MODEL` выбирает модель для веб-поиска, лимит параллельных субагентов вырос с 20 до 64 (32 при памяти до 4 ГБ), появился встроенный плагин Claude Platform с поиском по докам API. Исправлены повторный запуск команд после краша и смешивание фактов между страницами, которые субагент качал параллельно.</p><p>Подписки перекрывают часть того, ради чего у тебя `/loop` и свои вотчеры: вместо опроса сервер сам будит сессию. Но в тексте события может быть prompt injection, а Claude будет действовать с твоими правами, пока тебя нет. Осторожнее всего с источниками вроде Telegram, где пишут чужие. Учти и смену поведения: `PostToolUse`-хуки почти не получают вывод команды со `sleep`, ушедшей в фон. Первый шаг: `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`, затем спросить у Claude, на какие события он может подписаться.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У нас есть свои вотчеры и бот-сессия: попробовать отдать одно безопасное событие (например, конец сборки) через свой stdio MCP-сервер на ревизии 2026-07-28 и подписать на него Claude вместо опроса?</li><li>Проверить наши PostToolUse-хуки на Bash: если какой-то читает вывод команды со `sleep`, после ухода в фон он получит пустоту. Добавить обработку этого случая?</li><li>Если наши скрипты или ccobs считают стоимость по OTel: `cost_usd` теперь пишется отдельно на каждую попытку, для итога надо суммировать все события `api_request`. Проверить подсчёт?</li><li>Для ресёрч-скиллов с большим числом веб-поисков прогнать `CLAUDE_CODE_WEB_SEARCH_MODEL` с более дешёвой моделью и сравнить качество сводок?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>17.12</span></div>
+      <h2>PostHog выложил TasteLab: MCP-сервер, через который агент показывает варианты UI, анимаций и текстов и ждёт твой вердикт</h2>
+      <div class="gist"><p>TasteLab работает локально. Агент вызывает `create_round` с 1–12 карточками, открывается браузер, и вызов ждёт твоего ответа. Карточки бывают такие: HTML-скетч интерфейса или анимации, A/B-пара, 2–3 варианта текста с редактируемыми слотами, превью локального dev-сервера, вопрос (выбор, шкала 1–5, холст для рисования). Агенту возвращаются вердикты Accept/Maybe/Reject, теги, заметки, диффы текста и PNG твоих набросков. Если клиент оборвал ожидание по таймауту, черновик или ответ читается через `get_feedback`. Сервер слушает только 127.0.0.1, скетчи сидят в iframe без `allow-same-origin`, URL-превью ограничены localhost.</p><p>По идее это близко к plannotator и твоему review-page, но те про согласование плана, а здесь выбор вкуса по живым вариантам до того, как агент написал код на фреймворке. В `.tastelab/tastelab.toml` задаются CSS-переменные светлой и тёмной темы, CSS-файлы и шрифты, так что скетчи рисуются в стиле проекта. `tastelab serve --port 4179` держит одну вкладку на несколько сессий агентов. Первый шаг: `cargo install --git https://github.com/PostHog/tastelab`, добавить `tastelab mcp` в Claude Code как stdio MCP-сервер и попросить агента открыть TasteLab round перед следующей UI-задачей.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в скилл frontend шаг: перед кодом UI или анимации агент открывает `create_round` с несколькими HTML-скетчами и пишет код только по принятому варианту?</li><li>Для текстов лендингов рядом с human-english давать 2–3 варианта как `copy`-карточки: ты правишь слоты прямо в браузере, агент получает дифф?</li><li>Завести `.tastelab/tastelab.toml` (`tastelab init`) в проекте с дизайн-токенами, чтобы скетчи агента сразу были в наших цветах и шрифтах?</li></ul></div>
+      <a class="source" href="https://github.com/PostHog/tastelab" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Hacker News</span><span>16.12</span></div>
+      <h2>Meta выпустила Muse Ember 1.1: дешёвая модель для агентских подзадач, $0.07 за миллион входных токенов</h2>
+      <div class="gist"><p>Это самая маленькая мультимодальная модель Meta (текст, картинки, аудио, видео, контекст 1M) под массовые подзадачи: код, вызовы инструментов, саммари, извлечение из документов. Миллион токенов стоит $0.07 на входе, $0.002 из кэша, $0.35 на выходе. По данным Meta: Terminal-Bench 4.1-AA 54.0, Coding Agent Index-AA 46, OSWorld 2.1 39.1 (бинарно). На FrontierCode 2.0.1-AA у неё 29.7 против 34.9 у Haiku 5.5. На HN приводят оценку Artificial Analysis: индекс 41 при ~$0.08 за задачу, как у Sonnet 5.5 (high) за $1.64. jbellis на задачах по Rust: вдвое дешевле Ember 1.0, но не умнее, на уровне Haiku high примерно в 30 раз дешевле, уступает Haiku xhigh/max, а более высокий effort иногда ухудшает результат.</p><p>Это кандидат на дешёвый слой под Opus: чтение логов, извлечение, саммари, ещё один рецензент рядом с Codex и Gemini. Веса закрыты. Один пользователь на HN пишет, что Meta без предупреждения отключила их аккаунт (403), пока шла работа над правилами детектирования, и поддержка молчала, так что критичный пайплайн на ней без фолбэка строить рискованно. Первый шаг: завести доступ на dev.meta.ai («Start building»), направить любой OpenAI-совместимый клиент на Meta Model API с моделью `muse-ember-1.1` и прогнать одну свою рутинную подзадачу.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить `muse-ember-1.1` через OpenAI-совместимый API ещё одним рецензентом в наш vendor-review?</li><li>Сделать по образцу use-codex тонкий скилл на Ember для саммари и извлечения, с фолбэком на случай 403 от Meta?</li><li>jbellis заметил, что более высокий effort у Ember иногда даёт результат хуже: перед тем как пинить effort, прогнать 2-3 уровня на своих задачах и сравнить?</li></ul></div>
+      <a class="source" href="https://dev.meta.ai/models/muse-ember" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>17.12</span></div>
+      <h2>iCode Dive: опенсорсный голосовой computer-use харнесс, который управляет окнами и передаёт задачи Claude Code и Codex</h2>
+      <div class="gist"><p>iCode Dive (Apache-2.0, v0.3.1) позиционируется как аналог OpenAI Skydive. Говоришь или печатаешь цель, оно смотрит на активное окно и решает: кликать и печатать самому или отдать работу Claude Code, Codex, Gemini CLI, Cursor. Обе ветки идут через одну политику: dry-run (побочные действия заблокированы), review (подтверждение, для кликов плашка рядом с целью) или auto. Есть лимиты, защита от зацикливания (экран не меняется, повторный вызов, повторный клик) и локальный JSONL-журнал с реплеем без исполнения. Внутри Electron и Go-sidecar, модели Qwen-Omni-Realtime или Gemini Live, нужен свой ключ. Как именно вызываются агентские CLI и с какими флагами, в документации не описано. Оценки на OSWorld нет.</p><p>Claude Code, браузерная автоматизация и whisper у тебя есть. Новое здесь: голосовой слой над всем десктопом и агентами сразу, с общими подтверждениями. «Local-first» с оговоркой: настройки и история локальные, но звук и кадры активного окна во время сессии уходят провайдеру модели. Первый шаг: скачать DMG из Releases на https://github.com/icodehq/icode-dive (сборка не подписана, macOS предупредит), вставить ключ Gemini Live и прогнать задачу в dry-run. Из исходников нужны Go 1.26+ и Node.js 24+.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>У Dive есть стопы на повторный вызов и на «ничего не изменилось» - добавить PreToolUse-хук, который останавливает агента на одинаковых подряд вызовах инструмента?</li><li>Dive в dry-run оставляет чтение и блокирует побочные действия - завести такой переключатель хуком для браузерных задач и отправки сообщений из бота?</li><li>Dive пишет шаги с кадрами в JSONL и проигрывает их без исполнения - сохранять так же скриншоты и шаги наших browser-use прогонов для разбора ошибок?</li></ul></div>
+      <a class="source" href="https://github.com/icodehq/icode-dive" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>uv releases</span><span>16.12</span></div>
+      <h2>uv 0.13.17: выбор корневых TLS-сертификатов, .venv-редиректы по PEP 832 и фикс порчи кеша при установке</h2>
+      <div class="gist"><p>16 декабря 2026 вышел uv 0.13.17. Появился флаг --tls-ca-store: можно выбрать встроенные корневые сертификаты, системные или оба набора. uv теперь следует файлам-редиректам .venv из PEP 832, в том числе при `uv venv`, и preview-флаг для этого не нужен. Из исправлений: установка wheel и tools больше не меняет файлы в кеше через hardlink или symlink, при резолве учитываются заявленные хеши у локальных архивов по URL, а `--all-extras` для PEP 723-скриптов отклоняется без падения. Wheel, где записи в `.data` оказались файлами вместо директорий, теперь отвергаются. Ещё добавили подсказки в CLI, например про `--active` при несовпадении окружений и про пропущенные entry points в `uv sync`.</p><p>Для бэкенда на FastAPI или Celery самое полезное здесь две вещи. --tls-ca-store пригодится, если CI, Docker или корпоративный прокси с приватным индексом требуют системный CA. А фикс с hardlink и symlink касается общего кеша uv: раньше установка могла изменить закешированные файлы, которыми пользуются и другие окружения. Первый шаг: обновить uv до 0.13.17 локально и в образах CI, а там, где ловите ошибки сертификата, попробовать --tls-ca-store с системными корнями.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поднять uv до 0.13.17 локально, в CI и Docker-образах, чтобы установка не меняла файлы общего кеша через hardlink или symlink?</li><li>Если сборка тянет пакеты через корпоративный прокси или приватный индекс, добавить --tls-ca-store с системными корнями в команды uv в CI?</li></ul></div>
+      <a class="source" href="https://github.com/astral-sh/uv/releases/tag/0.13.17" target="_blank" rel="noopener">Источник</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>

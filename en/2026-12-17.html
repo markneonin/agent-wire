@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 17.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">17.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.349: a session can subscribe to MCP server events and start working when one arrives</a></li><li><a href="#s2">PostHog released TasteLab, an MCP server where the agent shows UI, motion and copy variants and waits for your verdict</a></li><li><a href="#s3">Meta released Muse Ember 1.1, a cheap model for agentic subtasks at $0.07 per million input tokens</a></li><li><a href="#s4">iCode Dive: an open-source voice computer-use harness that drives windows and hands tasks to Claude Code and Codex</a></li></ol>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 4"><li><a href="#s5">uv 0.13.17: choose TLS root certificates, PEP 832 .venv redirects, and a fix for installs modifying the cache</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>16.12</span></div>
+      <h2>Claude Code 2.1.349: a session can subscribe to MCP server events and start working when one arrives</h2>
+      <div class="gist"><p>The main item in the December 16 release: Claude can subscribe to an MCP server event (say, `build.finished`) and start working when it arrives. It&#x27;s a public beta on Pro, Max and Ultra. You need a local interactive session with Code Mode off and your own HTTP or stdio server on protocol revision 2026-07-28; claude.ai connectors don&#x27;t work yet. You can&#x27;t subscribe in `bypassPermissions` or `dontAsk`, `/clear` or exiting ends it, and with Remote Control on it lasts 30 minutes at most. Also: `CLAUDE_CODE_WEB_SEARCH_MODEL` picks the web search model, the concurrent subagent limit rose from 20 to 64 (32 with 4 GB or less), and a built-in Claude Platform plugin searches the API docs. Fixes include commands rerunning after a crash and subagents mixing facts between pages fetched in parallel.</p><p>Subscriptions overlap with part of what you use `/loop` and your own watchers for: instead of you polling, the server wakes the session. But event text can carry prompt injection, and Claude acts on it with your permissions while you&#x27;re away, so be most careful with sources like Telegram where other people write. Note one behavior change too: `PostToolUse` hooks get little or no output from a command with `sleep` that moves to the background. First step: run `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`, then ask Claude which events it can subscribe to.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>We have our own watchers and a bot session: try exposing one safe event (say, build finished) from our own stdio MCP server on revision 2026-07-28 and subscribe Claude to it instead of polling?</li><li>Check our PostToolUse hooks on Bash: any that read the output of a command with `sleep` will get little or nothing once it moves to the background. Add handling for that case?</li><li>If our scripts or ccobs compute cost from OTel: `cost_usd` is now per try, so a total means summing every `api_request` event. Verify the math?</li><li>For research skills that run many web searches, try `CLAUDE_CODE_WEB_SEARCH_MODEL` with a cheaper model and compare summary quality?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>17.12</span></div>
+      <h2>PostHog released TasteLab, an MCP server where the agent shows UI, motion and copy variants and waits for your verdict</h2>
+      <div class="gist"><p>TasteLab runs locally. The agent calls `create_round` with 1–12 items, a browser opens, and the call waits for your answer. Items can be an HTML sketch of UI or animation, an A/B pair, 2–3 copy variants with editable slots, a preview of a local dev server, or a question (choice, 1–5 scale, drawing canvas). The agent gets back Accept/Maybe/Reject verdicts, tags, notes, copy diffs and PNGs of your sketches. If a client timeout cuts the wait, `get_feedback` reads the draft or submitted answer. The server binds to 127.0.0.1 only, sketch iframes run without `allow-same-origin`, and URL previews are limited to localhost.</p><p>The idea is close to plannotator and your review-page skill, but those are for approving a plan. This is for picking by taste from live variants before the agent writes framework code. `.tastelab/tastelab.toml` takes CSS variables for light and dark themes, CSS files and font URLs, so sketches render in the project&#x27;s own style. `tastelab serve --port 4179` keeps one tab serving several agent sessions. First step: `cargo install --git https://github.com/PostHog/tastelab`, add `tastelab mcp` to Claude Code as a stdio MCP server, and ask the agent to open a TasteLab round before your next UI task.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a step to your frontend skill: before UI or motion code, the agent opens `create_round` with a few HTML sketches and codes only the accepted one?</li><li>For landing copy, alongside human-english, have the agent send 2–3 variants as `copy` items: you edit the slots in the browser and it gets the diff?</li><li>Run `tastelab init` and fill `.tastelab/tastelab.toml` with a project&#x27;s design tokens, so agent sketches come out in your colors and fonts?</li></ul></div>
+      <a class="source" href="https://github.com/PostHog/tastelab" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Hacker News</span><span>16.12</span></div>
+      <h2>Meta released Muse Ember 1.1, a cheap model for agentic subtasks at $0.07 per million input tokens</h2>
+      <div class="gist"><p>This is Meta&#x27;s smallest multimodal model (text, images, audio, video, 1M context), built for high-volume subtasks: coding, tool calls, summaries, document extraction. A million tokens costs $0.07 in, $0.002 cached, $0.35 out. Meta reports 54.0 on Terminal-Bench 4.1-AA, 46 on Coding Agent Index-AA and 39.1 on OSWorld 2.1 (binary). On FrontierCode 2.0.1-AA it scores 29.7 against 34.9 for Haiku 5.5. An HN commenter cites Artificial Analysis: index 41 at about $0.08 per task, the same score as Sonnet 5.5 (high) at $1.64. jbellis, testing on Rust tasks, found it half the cost of Ember 1.0 but no smarter, on par with Haiku high at roughly 30x less, behind Haiku xhigh/max, and sometimes worse at higher effort.</p><p>For you it&#x27;s a candidate for the cheap layer under Opus: log reading, extraction, summaries, one more reviewer next to Codex and Gemini. The weights are closed. One HN user says Meta disabled their account (403) without notice while they were improving detection rules and support never replied, so a critical pipeline on it needs a fallback. First step: get access at dev.meta.ai (&quot;Start building&quot;), point any OpenAI-compatible client at the Meta Model API with model `muse-ember-1.1`, and run one of your routine subtasks through it.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add `muse-ember-1.1` over the OpenAI-compatible API as one more reviewer in your vendor-review?</li><li>Build a thin Ember skill modeled on use-codex for summaries and extraction, with a fallback in case Meta returns 403?</li><li>jbellis found that higher effort can make Ember worse: run 2-3 effort levels on your own tasks and compare before pinning one?</li></ul></div>
+      <a class="source" href="https://dev.meta.ai/models/muse-ember" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>17.12</span></div>
+      <h2>iCode Dive: an open-source voice computer-use harness that drives windows and hands tasks to Claude Code and Codex</h2>
+      <div class="gist"><p>iCode Dive (Apache-2.0, v0.3.1) pitches itself as an alternative to OpenAI Skydive. You speak or type a goal, it looks at the active window and decides whether to click and type itself or hand the work to Claude Code, Codex, Gemini CLI or Cursor. Both paths share one policy: dry-run (side effects blocked), review (approval, with a pill next to the target for clicks) or auto. It has limits, loop guards (no change, repeated call, repeated click) and a local JSONL journal with replay that never executes anything. It&#x27;s Electron plus a Go sidecar, running on Qwen-Omni-Realtime or Gemini Live with your own key. The docs don&#x27;t say how the agent CLIs are actually invoked or with what flags. There&#x27;s no OSWorld score yet.</p><p>You already have Claude Code, browser automation and whisper. What&#x27;s new is one voice layer over the whole desktop and your agents, with shared approvals. &quot;Local-first&quot; comes with a caveat: settings and history stay on disk, but audio and active-window frames go to the model provider while a session is running. First step: grab the DMG from Releases at https://github.com/icodehq/icode-dive (it&#x27;s unsigned, so macOS will warn), paste a Gemini Live key and run a task in dry-run. Building from source needs Go 1.26+ and Node.js 24+.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Dive stops on repeated calls and on &quot;nothing changed&quot;: add a PreToolUse hook that halts an agent after identical consecutive tool calls?</li><li>Dive&#x27;s dry-run keeps reads working and blocks side effects: add the same switch as a hook for our browser tasks and the bot&#x27;s outgoing messages?</li><li>Dive logs steps and frames to JSONL and replays them without executing: save screenshots and steps from our browser-use runs the same way for debugging failures?</li></ul></div>
+      <a class="source" href="https://github.com/icodehq/icode-dive" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>uv releases</span><span>16.12</span></div>
+      <h2>uv 0.13.17: choose TLS root certificates, PEP 832 .venv redirects, and a fix for installs modifying the cache</h2>
+      <div class="gist"><p>uv 0.13.17 came out on December 16, 2026. There&#x27;s a new --tls-ca-store flag that lets you use the bundled root certificates, the system ones, or both. uv now follows PEP 832 .venv redirect files, including in `uv venv`, with no preview flag needed. On the fixes side: wheel and tool installs no longer modify cached files through hardlinks or symlinks, declared hashes on local archive URLs are honored during resolution, and `--all-extras` on PEP 723 scripts is rejected without crashing. Wheels whose `.data` entries are files instead of directories are now rejected. There are also new CLI hints, for example suggesting `--active` on a mismatched environment and explaining when `uv sync` skips entry points.</p><p>For a FastAPI or Celery backend, two items matter most. --tls-ca-store helps if your CI, Docker builds, or a corporate proxy in front of a private index need the system CA. And the hardlink/symlink fix concerns the shared uv cache: before it, an install could alter cached files that other environments also rely on. First step: upgrade uv to 0.13.17 locally and in your CI images, and wherever you hit certificate errors, try --tls-ca-store with the system roots.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Bump uv to 0.13.17 locally, in CI and in Docker images, so installs stop modifying shared cache files through hardlinks or symlinks?</li><li>If builds pull packages through a corporate proxy or private index, add --tls-ca-store with system roots to the uv commands in CI?</li></ul></div>
+      <a class="source" href="https://github.com/astral-sh/uv/releases/tag/0.13.17" target="_blank" rel="noopener">Source</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
