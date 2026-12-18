@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 18.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">18.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.352: правила deny/ask по параметру MCP-инструмента, ревью стека веток и починки workflow и `claude -p`</a></li><li><a href="#s2">git-mq: локальная очередь слияния в Git refs для параллельно работающих агентов</a></li><li><a href="#s3">Mistral выпустила превью открытых моделей Mistral 5 Nano и Flash, сделанных вместе с NVIDIA</a></li></ol>
+<h2 class="section-title">Python и backend</h2><ol class="contents" style="counter-reset: item 3"><li><a href="#s4">uv 0.14.0: несколько ломающих изменений в кэше, сертификатах, правилах сборки и lock-файлах</a></li><li><a href="#s5">ty 1.5.0: проверка неполных match, больше пойманных забытых await и новые правила для Pydantic</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>17.12</span></div>
+      <h2>Claude Code 2.1.352: правила deny/ask по параметру MCP-инструмента, ревью стека веток и починки workflow и `claude -p`</h2>
+      <div class="gist"><p>Релиз от 17 декабря. В settings теперь можно задать deny или ask на один параметр MCP-инструмента, например `mcp__github__create_pull_request(repo:acme*)`. `/code-review --stack` проверяет ветку вместе с теми, на которых она стоит, и с `--comment` шлёт замечания в PR своей ветки. Агенты workflow после сброса лимита или resume продолжают с места остановки, а не сначала. `claude -p` больше не отдаёт только хвост ответа или пустоту, когда ответ кончается thinking. На Opus 5.5 ниже max-эффорта `/code-review` в `claude -p` и VS Code теперь ищет пропущенные баги и прячет мелкие замечания; вернуть их можно через `--include-nits` и `--include-pre-existing`.</p><p>Для тебя главное: можно точечно ограничивать MCP, не запрещая инструмент целиком, а твои скрипты на `claude -p` и workflow становятся надёжнее. Ещё починили повтор действий коннектора (например, письма), когда новое сообщение прерывало Claude, и ложное «отклонено» после Esc, из-за которого работа могла делаться дважды. Первый шаг: добавить в settings ask-правило по образцу `mcp__github__create_pull_request(repo:acme*)` для своего рискованного MCP-вызова.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в settings deny/ask по параметрам для рискованных MCP-вызовов (Telegram, Google Workspace, RunPod), а не запрещать инструмент целиком?</li><li>Если твои скрипты гоняют `/code-review` через `claude -p` и ждут мелкие замечания, добавить им `--include-nits`?</li><li>Для стековых веток перейти на `/code-review --stack --comment`, чтобы замечания сами расходились по своим PR?</li><li>Если нужна статистика по скиллам и MCP в OpenTelemetry, включить `OTEL_LOG_TOOL_NAMES`: пишутся имена без входных данных?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>18.12</span></div>
+      <h2>git-mq: локальная очередь слияния в Git refs для параллельно работающих агентов</h2>
+      <div class="gist"><p>git-mq держит локальные PR и очередь слияния прямо в Git refs. Агент делает `git mq submit --wait` и ждёт, пока коммит попадёт в main (код 0) или уйдёт в карантин (код 1). `git mq drain --once --push` проверяет следующий батч, бисекцией находит сломавший коммит и пушит прошедшие в main; карточка ошибки не больше 2 КБ. `git mq impact &lt;refA&gt; [refB]` показывает затронутые цели и конфликтуют ли два ref. Есть TUI, MCP (`git mq mcp`), шаблон `AGENTS.md`, опционально изоляция сборок в Firecracker microVM. Заявлены тысячи PR в час при накладных около 40 мс, но бенчмарка в README нет. Проекту 10 дней, 150 звёзд, лицензия MIT; мост в GitHub помечен как незаконченный.</p><p>Worktree на каждого пишущего агента у тебя уже есть, новое здесь — этап после него: агенты не мёржат в main сами, а встают в общую очередь с проверкой, и `git mq sync` потом перебазирует связанные worktree на новую верхушку. Пробовать лучше на тестовом репозитории: `git mq init` по умолчанию включает auto-drain, а landing пушит в `origin/main`. Первый шаг: `cargo install --git https://github.com/stefanpenner/git-mq`, затем `git mq init`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Сейчас пишущие агенты работают в своих worktree — пустить их результат в main через `git mq submit --wait` на одном тестовом проекте?</li><li>Добавить в проекте `git mq hook install`, чтобы агенты не могли пушить в main в обход очереди?</li><li>Перед слиянием двух веток агентов проверять их `git mq impact &lt;refA&gt; &lt;refB&gt;` на конфликт и затронутые цели?</li><li>Взять приём с короткой карточкой ошибки (до 2 КБ): возвращать агенту из проверок сжатую причину падения вместо полного лога?</li></ul></div>
+      <a class="source" href="https://github.com/stefanpenner/git-mq" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Hacker News</span><span>17.12</span></div>
+      <h2>Mistral выпустила превью открытых моделей Mistral 5 Nano и Flash, сделанных вместе с NVIDIA</h2>
+      <div class="gist"><p>Обе модели MoE: Nano на 95B параметров (7B активных), Flash на 422B (24B активных). В индексе Artificial Analysis у них около 35,6 и 40,4. За миллион токенов (вход/выход) Nano стоит $0.105/$0.30, Flash $0.21/$0.60. По внутреннему тесту Mistral на 200 отложенных PR из её монорепо Flash решает 77% задач, Large 4 60%, Nano тоже выше Large 4 и быстрее более чем в 15 раз. Веса на Hugging Face, есть API и OpenRouter. Лицензия Mistral Ecosystem Open-Weight 5 это изменённая MIT: по цитате из обсуждения на HN, отдельная коммерческая нужна при выручке свыше $1 млрд. Это превью.</p><p>Для тебя это дешёвый сторонний ревьюер и кандидат в локальные модели. На HN пишут, что Nano без дополнительного квантования должна идти на 64 ГБ памяти (веса в MXFP4, ранние GGUF около 59,1 ГБ). Релизные сборки llama.cpp пока падают с `unknown model architecture: &#x27;nemochonk&#x27;`, нужна сборка из master. Один пользователь пишет, что Flash нашла 10 настоящих логических дыр в дизайн-документе, лучше других, что он пробовал. Первый шаг: прогнать `mistral-5-flash` через API Mistral или OpenRouter на своём диффе или плане и сравнить с нынешними ревьюерами.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить `mistral-5-flash` через OpenRouter или API в скилл vendor-review, в том числе для ревью планов и дизайн-документов?</li><li>Mistral мерила модели на 200 отложенных PR из своего монорепо: собрать так же небольшой набор из твоих PR и сравнить Flash и Nano с теми, кому ты сейчас отдаёшь код?</li><li>Комментатор на HN предлагает гонять Nano по каждому коммиту как проверку безопасности: попробовать такой хук или шаг в quality-gates на одном репозитории?</li></ul></div>
+      <a class="source" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>uv releases</span><span>17.12</span></div>
+      <h2>uv 0.14.0: несколько ломающих изменений в кэше, сертификатах, правилах сборки и lock-файлах</h2>
+      <div class="gist"><p>17 декабря вышел uv 0.14.0 с ломающими изменениями. Кэш теперь по умолчанию адресуется по содержимому: одна копия wheel независимо от индекса. На macOS и Windows берутся системные сертификаты (вернуть старое: `UV_TLS_CA_STORE=bundled`), на Linux всё по-прежнему. `uv pip` теперь учитывает `UV_NO_BUILD` и `UV_NO_BINARY`, а списки пакетов из CLI, окружения и конфигов объединяются (сброс: `:none:`). Размеры файлов из индекса и `uv.lock` стали верхним пределом. С `UV_LOCKED` или `UV_FROZEN` `uv run` падает, если у скрипта с inline-метаданными нет lock-файла. Неверный `exclude-newer` теперь ошибка. Удалены `native-tls`, глобальный `--isolated`, `uv init --virtual`, `uv venv --system`, `--python-fetch`.</p><p>Для ваших Python-сервисов риск в основном в CI и Docker-сборках: старые флаги и переменные могут изменить поведение или сломать шаг. Проекты с `uv_build&lt;0.14` могут пойти скачивать старый backend, и офлайн-сборка упадёт. `UV_SYSTEM_PYTHON` объявлен устаревшим, замена: `UV_PIP_SYSTEM_PYTHON`. Первый шаг перед обновлением: поищите в Dockerfile, CI и `pyproject.toml` строки `uv_build`, `UV_SYSTEM_PYTHON`, `UV_NO_BUILD`, `UV_NO_BINARY`, `native-tls`, `--isolated` и `--python-fetch`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в CI проверку, которая ищет удалённые в 0.14.0 `native-tls`, `--isolated`, `--python-fetch`, `uv venv --system`?</li><li>Проверить `uv_build&lt;0.14` в `pyproject.toml`, особенно там, где образы собираются офлайн?</li><li>Заменить в Dockerfile и CI `UV_SYSTEM_PYTHON` на `UV_PIP_SYSTEM_PYTHON`?</li><li>Если есть `exclude-newer` в конфигах, указать в датах смещение UTC, чтобы убрать новое предупреждение?</li></ul></div>
+      <a class="source" href="https://github.com/astral-sh/uv/releases/tag/0.14.0" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>ty releases</span><span>17.12</span></div>
+      <h2>ty 1.5.0: проверка неполных match, больше пойманных забытых await и новые правила для Pydantic</h2>
+      <div class="gist"><p>17 декабря вышел ty 1.5.0, тайпчекер и language server для Python от Astral. Новое правило `non-exhaustive-match` (включается вручную) находит `match`, где обработаны не все значения, по возможности перечисляет пропущенные литералы или члены enum и предлагает unsafe-фикс с ветками `NotImplementedError`. `unused-coroutine` теперь срабатывает, когда отброшен результат типа `Coroutine`, в том числе через алиасы и наследование: например, вызов `aiohttp.ClientSession.post()` без await. Pydantic-модели теперь считаются нехэшируемыми: передача изменяемой модели туда, где нужен `Hashable`, даёт `invalid-argument-type`. Frozen-модели и классы со своим `__hash__` проходят.</p><p>Для вашего asyncio и Pydantic-кода это значит, что после обновления могут появиться новые ошибки. Ещё исправлено: комментарии `# type: ignore` в метаданных PEP 723 больше не глушат весь скрипт, а безусловный `sys.exit()` не превращает ранее объявленные экспорты в `Never`. Ускорены автоимпорт, Go to Definition, Find References и hover, а также проверка зависимостей с wildcard-импортами (вроде Transformers); цифр замеров в релизе нет. Для начала поставьте 1.5.0 и запустите на своём проекте `ty check --error non-exhaustive-match`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогонять в ваших проверках `ty check --error non-exhaustive-match`, чтобы новый член enum не остался без ветки в `match`?</li><li>Прогнать asyncio-код через ty 1.5.0 и разобрать срабатывания `unused-coroutine`, чтобы найти забытые await?</li><li>Попробовать `analysis.return-type-inference = &quot;always&quot;`, чтобы ty выводил типы неаннотированных sync- и async-генераторов?</li></ul></div>
+      <a class="source" href="https://github.com/astral-sh/ty/releases/tag/1.5.0" target="_blank" rel="noopener">Источник</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li></ul></footer>
+</main>
+
+</body>
+</html>
