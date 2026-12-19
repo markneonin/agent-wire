@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 19.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">19.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.353: skills from MCP servers go GA, claude -p no longer loses structured_output</a></li><li><a href="#s2">Google releases Gemini Helium, a fast model for subagents and agent work that beats Hydrogen</a></li><li><a href="#s3">The llm plugin that reaches OpenAI models through your Codex/ChatGPT subscription is fixed for recent llm releases</a></li><li><a href="#s4">Meta releases Muse Glimmer 1.5, an open 30B model for coding and agent work on your own hardware</a></li><li><a href="#s5">Anthropic released Rattle, an experimental Rust-like language with correctness proofs down to the binary&#x27;s bytes</a></li></ol>
+<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>18.12</span></div>
+      <h2>Claude Code 2.1.353: skills from MCP servers go GA, claude -p no longer loses structured_output</h2>
+      <div class="gist"><p>Claude Code 2.1.353 shipped on December 18. Skills served by MCP servers are now generally available. For scripts, `claude -p --output-format json` gains `earlier_results`: the answers of earlier turns when background work starts another one. It also fixes `structured_output` going missing with `--json-schema` in that situation, and empty results when a reply switched to a fallback model partway. `SubagentStop` hooks can now block a subagent that reports through `SubagentHandback`, and `last_assistant_message` holds that report.</p><p>More that matters for your headless scripts and subagents. `mcp_tool` hooks now block the guarded action in some cases when their server is lost; `&quot;onFailure&quot;: &quot;continue&quot;` lets it go ahead. `disableAllHooks` and `disableSkillShellExecution` in user settings now beat a project&#x27;s `.claude/settings.json`, but not `settings.local.json`. A `find` using both `-prune` and `-delete` is now refused: it deleted files in the pruned folder. Fixed: `/rewind` could overwrite files after `/resume`, and `claude purge` deleted memory shared with a similarly named project. With `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`, the token no longer sets `x-api-key`: if you get a 401, set `ANTHROPIC_API_KEY`. First step: `claude install 2.1.353`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Your claude -p scripts with --json-schema can end up with several turns: check whether they need to read earlier_results?</li><li>SubagentStop can now send a subagent back: add a hook that checks its report from last_assistant_message?</li><li>Check your hooks for the mcp_tool type and decide where to set &quot;onFailure&quot;: &quot;continue&quot; and where blocking is what you want?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>18.12</span></div>
+      <h2>Google releases Gemini Helium, a fast model for subagents and agent work that beats Hydrogen</h2>
+      <div class="gist"><p>On December 18 Google released Gemini Helium, a model for parallel subagents and multi-step work, positioned below Neon and Argon. Google&#x27;s numbers against Hydrogen: Intelligence Index 55 vs 50 (xhigh), SWE-sweep in Antigravity CLI with parallel subagents 18.9% vs 13.5%, GraphWalks at 256k–1M tokens 86.8% vs 58.5%. At the default thinking setting it matches Hydrogen&#x27;s top score with over 40% fewer output tokens. It costs $1.50/$7.50 per million tokens, with 1M context. Successful prompt injections: 1.3% vs 3.7%. It is in the Gemini API, AI Studio and Antigravity, and the API brings back the minimal thinking level.</p><p>For you it is a direct replacement for Hydrogen, which your default worker in use-antigravity runs on. HN reports are mixed: people praise the speed (one cites 100 tok/s), while others call it slow or pricey for its intended use. One comparison puts it close to Neon on quality but short of Opus 5.5. Another commenter says an Antigravity session swapped Hydrogen for Helium in the middle of a turn. First step: check which model `agy -p` actually calls now, pick Helium in Antigravity and rerun one already solved task to compare.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Move the use-antigravity worker from Hydrogen to Helium after comparing time, tokens and quality on 2–3 of your own tasks?</li><li>Add a pattern for broad tasks to use-antigravity: ask agy to run parallel subagents, as in the SWE-sweep measurement?</li><li>Compare medium and xhigh in use-antigravity: Google claims 20–30% lower estimated coding costs than Hydrogen at medium?</li><li>If your scripts make high-volume Gemini API calls, try Helium with minimal thinking on them?</li></ul></div>
+      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Simon Willison</span><span>18.12</span></div>
+      <h2>The llm plugin that reaches OpenAI models through your Codex/ChatGPT subscription is fixed for recent llm releases</h2>
+      <div class="gist"><p>Simon Willison released llm-openai-via-codex 0.1a1 (a pre-release, 18 December). It is a plugin for his llm command-line tool: it uses your existing Codex/ChatGPT session, and requests are billed to that subscription. What&#x27;s fixed: compatibility with llm&gt;=0.32 (before this, apps such as Datasette Agent could send Codex an empty prompt); Codex no longer rejects schemas from llm --schema and --schema-multi that were missing additionalProperties. It also adds -o reasoning_effort none and max for models that support them. The full set of levels is none, low, medium, high, xhigh, max; without the option you get the model&#x27;s default.</p><p>You already have Codex CLI; what&#x27;s new is that you can call models from the same subscription with a plain llm command in your own scripts, including structured output against a schema. That helps for second opinions or small batch jobs without codex exec. You need Codex CLI installed and signed in. First step: llm install llm-openai-via-codex, then llm models -q openai-codex to see the available models, and a test run such as llm -m openai-codex/gpt-5.5 &#x27;your prompt&#x27;.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add llm with this plugin to vendor-review as a light way to ask an OpenAI model on the subscription, with an explicit -o reasoning_effort?</li><li>For scripts that need JSON from an OpenAI model, try llm --schema on the subscription as a counterpart to our claude -p --json-schema?</li><li>If we pass our own JSON schemas to Codex, check them for additionalProperties: Codex rejected schemas that lacked it?</li></ul></div>
+      <a class="source" href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>Hacker News</span><span>18.12</span></div>
+      <h2>Meta releases Muse Glimmer 1.5, an open 30B model for coding and agent work on your own hardware</h2>
+      <div class="gist"><p>Muse Glimmer 1.5 is a 30B dense multimodal model with open weights under Apache 2.0. It takes text, images and video, has a 1,048,576-token context window, and supports parallel tool calls and reasoning effort levels. There are BF16, INT4, NVFP4 and GGUF weights, plus DFlash draft models for speculative decoding. In Meta&#x27;s table (xhigh setting) it scores 74.1 on DeepSWE v1.1, against 63.0 for Qwen4-35B-A3B and 4.4 for version 1.0, and 34.9 on Terminal-Bench 4.1-AA against 21.2. Claude isn&#x27;t in the table. HN commenters praise its concise output and coding. Their speeds: RTX 4090 (Q4, speculative decoding) 75–90 tok/s, M1 Max about 20 tok/s. The 17 GB quant fits poorly on 16 GB cards, and Meta sizes for 24 GB.</p><p>You already run local models on MLX. What&#x27;s new is a candidate for agentic coding with no quotas and without sending private code out. Meta&#x27;s Muse Inference server exposes an OpenAI-compatible API at http://127.0.0.1:8000/v1. On a Mac you need Apple silicon, macOS 26.2+ and Python 3.11+. First step: `uv venv --python 3.12 .venv &amp;&amp; source .venv/bin/activate &amp;&amp; uv pip install muse-inference`, then `muse-inference pull glimmer_1_5` and `muse-inference serve`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add http://127.0.0.1:8000/v1 as a provider in opencode and put Glimmer 1.5 into vendor-review as a local reviewer for private code?</li><li>Run a couple of your typical coding tasks on it against Gemini through Antigravity, timing the whole task and not just tok/s, to see whether it works as a local worker?</li><li>If long context doesn&#x27;t fit in memory, start `muse-inference serve` with `--kv-storage q4_gs32_zpf16` so the full-attention layers&#x27; KV cache takes about a third as much?</li></ul></div>
+      <a class="source" href="https://dev.meta.ai/models/muse-glimmer" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>Hacker News</span><span>18.12</span></div>
+      <h2>Anthropic released Rattle, an experimental Rust-like language with correctness proofs down to the binary&#x27;s bytes</h2>
+      <div class="gist"><p>Rattle is a research preview: unmaintained and closed to contributions. Functions carry `requires`/`ensures` contracts written in AnTT (its own dependently typed proof assistant), and backends must prove they preserve program semantics. Goals: debug builds 10x faster than Rust, under 100 ms from edit to binary, O3 competitive with LLVM. In one demo a verified zlib decompresses about 1.5x as fast as libdeflate (preliminary benchmark). Limits: AnTT and Rattle have known holes, neither is for production, and there was no security audit. The frontend down to MIR is trusted, and the x86 and Linux model is tested, not proved. The only target is x86-64 Linux without glibc. HN commenters said the guarantees are poorly articulated.</p><p>The part for you is two skills in Agent Skills format in the `skills` folder (`rattle` and `antt`): the repo itself teaches an agent to write the new language and prove code. I didn&#x27;t open their contents. Building the compiler is heavy: 4-6 hours on 12 cores with 32 GiB, needs rustup and Bash 4.4+, and on a Mac you will probably need a Linux machine. First step: copy both folders from https://github.com/anthropics/rattle/tree/main/skills into your skills folder and read `rattle/docs/GUIDE.md`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>The repo ships two skills, `rattle` and `antt`: open them to see how Anthropic teaches an agent a language that isn&#x27;t in its training data, and borrow the techniques for our skills?</li><li>Their bootstrap rebuilds the compiler with itself and checks that the last two builds match byte for byte: add that kind of reproducibility check wherever our scripts should give identical output?</li><li>They have three implementations meeting one 500-line specification: try the same in `Workflow`, with a shared contract, several implementations in parallel, and the fastest one that passes wins?</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Pydantic releases: The read operation timed out</li></ul></footer>
+</main>
+
+</body>
+</html>
