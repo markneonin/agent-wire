@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 20.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">4 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">20.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Microsoft Research и GitHub Next выпустили PDD Kit: агент пишет спеку, доказывает код по ней и ставит проверку в CI</a></li><li><a href="#s2">Google выпустил SpannerCG: граф кода для агентов с хранением в облачном Spanner</a></li><li><a href="#s3">Разбор: по бенчмарку Artificial Analysis почти все модели Claude через API проигрывают конкурентам и по цене задачи, и по качеству</a></li><li><a href="#s4">AI Motion Studio: набор правил и скиллов, который подключает агентов к 38 инструментам для моушена, 3D, видео и звука</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>20.12</span></div>
+      <h2>Microsoft Research и GitHub Next выпустили PDD Kit: агент пишет спеку, доказывает код по ней и ставит проверку в CI</h2>
+      <div class="gist"><p>PDD Kit (Proof-Driven Development) даёт агенту скиллы и инструменты формальной верификации. Ты описываешь поведение, читаешь план в plans/__plan__.md и ресёрч в research/__research__.md, говоришь «Prove the plan», агент запускает верификатор и помечает результаты: Proven, Tested, Trusted или Not applicable. Инструменты: Lean, Verus для Rust, LemmaScript для TypeScript, Pulse для C и C#, TLA+ для протоколов и автоматов. Python в списке нет. Это исследовательский прототип, между релизами он может сильно меняться. Доказано только то, что записано в спеке, внешний недоказанный код остаётся допущением, а доказательство TLA+-модели само по себе не доказывает код: реализацию сверяют с моделью тестами.</p><p>Claude Code и Codex поддерживаются (ещё Gemini CLI, OpenCode, Copilot CLI и другие). Новое для тебя здесь то, что часть требований проверяет верификатор, а не только тесты и ревью агентов. Начни с небольшого модуля на TypeScript или Rust. Нужен Node.js LTS с npm, установка на macOS: curl -fsSL https://raw.githubusercontent.com/githubnext/pdd-kit/main/scripts/install.sh | bash. У установщика есть --dry-run, --minimal и --agents, удаление через pdd-kit uninstall.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в отчёты агентов о проверке метки Proven / Tested / Trusted / Not applicable, чтобы было видно, что доказано, а что принято на веру?</li><li>Прогнать PDD Kit на одном небольшом модуле TypeScript или Rust и, если доказательство пройдёт, оставить верификатор в CI?</li><li>Для логики с состояниями, например гейта в боте, попробовать TLA+-модель и тесты, которые сверяют с ней реализацию?</li></ul></div>
+      <a class="source" href="https://github.com/githubnext/pdd-kit" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>19.12</span></div>
+      <h2>Google выпустил SpannerCG: граф кода для агентов с хранением в облачном Spanner</h2>
+      <div class="gist"><p>Идея та же, что у твоего codebase-memory, но SpannerCG (индексатор плюс MCP) держит граф в Spanner, общий на всю команду. Его обновляют из CI (`spannercg sync`), с опциональными SCIP-индексами он даёт ссылки, проверенные компилятором, показывает радиус изменения, включая тесты, и ходит по разным репозиториям без checkout. Во внутренних A/B-тестах Google против обычного поиска по файлам: до 50% меньше токенов и до 65% меньше вызовов инструментов, результат зависит от кодовой базы, языка, reasoning effort и harness. Сравнения с другими графами кода в статье нет.</p><p>Для тебя это повод проверить, сколько граф реально экономит. На HN скепсис: открыт по сути клиент к закрытой базе, локальные графы на SQLite (codegraph и другие) обходятся без облака, а один из комментаторов не увидел улучшения результатов. Команде нужен Spanner Enterprise; одному можно локально на Spanner Omni Developer edition в течение 90 дней. Первый шаг: codelab https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents#0, для Claude Code это `claude plugin marketplace add cloudspannerecosystem/spannercg`, затем `claude plugin install spannercg@spannercg`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Google мерил токены и вызовы инструментов в A/B против поиска по файлам: прогнать так же твои задачи с codebase-memory и без него?</li><li>На HN предложили тест на устаревший граф: добавить незакоммиченный вызов и проверить, заметит ли его агент. Прогнать так codebase-memory?</li></ul></div>
+      <a class="source" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>Hacker News</span><span>19.12</span></div>
+      <h2>Разбор: по бенчмарку Artificial Analysis почти все модели Claude через API проигрывают конкурентам и по цене задачи, и по качеству</h2>
+      <div class="gist"><p>Lukas Schwab (пост от 15 декабря) сравнил цену выполнения задачи и балл Artificial Analysis Intelligence Index. На границе Парето из Claude осталась только Fable 5.2, и лишь потому, что у неё высший балл: это +0.74 пункта к GPT-6.3 Astra за 4.3× цены. В диапазоне от $0.25 до $25 за задачу больше всего качества на доллар дают модели OpenAI. Пример: GPT-6.3 Sol (max) вместо Sonnet 5.5 (high) даёт +20 пунктов и на 38% дешевле. Цена за токен у Fable и Astra одинаковая, разницу создаёт расход: Claude тратит намного больше токенов на ту же работу. Автор сам оговаривается: другой индекс может дать другой порядок (в Vals Index Claude выглядит лучше), а подписки и цены конкурентов могут быть субсидированы.</p><p>Для тебя это касается в первую очередь оплаты по API, а не работы по подписке. На HN спорят с методикой: это бенчмарковые задачи, а не длинная работа в несколько ходов, и харнесс AA не поддерживает compaction. Один комментатор приводит agentduel.com на реальных задачах: Opus $2.08 за задачу, Neon $1.54, Astra $2.65, то есть разрыв там другой. Первый шаг: взять одну свою API-задачу на Sonnet 5.5 (high), прогнать её же на GPT-6.3 Sol (max) и сравнить результат и полную стоимость.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Сравнивать модели по цене выполненной задачи, а не за токен: писать в свои скрипты с `claude -p` расход токенов и стоимость каждого прогона?</li><li>Собрать небольшой набор своих реальных задач и прогонять на нём Claude и GPT-6.3 перед тем, как закреплять модель в агентах: на HN советуют не полагаться на публичные бенчмарки?</li></ul></div>
+      <a class="source" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>20.12</span></div>
+      <h2>AI Motion Studio: набор правил и скиллов, который подключает агентов к 38 инструментам для моушена, 3D, видео и звука</h2>
+      <div class="gist"><p>gmidave/ai-motion-studio (MIT, создан 17 декабря, 201 звезда) не содержит кода самих 38 инструментов. Внутри маршрутизация в `AGENTS.md` и `CLAUDE.md`, шесть скиллов, шаблоны, скрипты (мастеринг, автосубтитры, вырезка фона, проверка GLB) и пример MCP-конфига для Blender. Установка идёт профилями: `core` (HyperFrames, проверка Remotion и FFmpeg) работает на CPU, `ai-video` и `ai-3d` требуют NVIDIA, для Wan2.2 нужно 12–24+ ГБ VRAM. У части инструментов ограничения: Gaussian Splatting только для исследований, веса AudioCraft некоммерческие (CC-BY-NC), у Fish Speech лимиты по выручке, Hunyuan3D-2 недоступен по лицензии в ЕС, Британии и Южной Корее.</p><p>Remotion, whisper и скиллы у тебя уже есть, так что новое здесь другое: HyperFrames, связка с Blender и 3D, а ещё каталог `docs/TOOLS.md` с лицензиями и требованиями к железу. Ставить всё сразу сами авторы не советуют. Первый шаг: клонировать https://github.com/gmidave/ai-motion-studio и запустить `./setup/install.sh --check`, он покажет, что уже установлено. Репозиторию всего несколько дней, поэтому скрипт перед запуском стоит прочитать.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Попробовать HyperFrames (CLI и скиллы из профиля `core`) рядом с Remotion-пайплайном на одном коротком ролике?</li><li>Взять `mcp/mcp-config.example.json` и подключить Blender MCP, если нужны 3D-сцены по промпту?</li><li>Сверить лицензии Fish Speech и Remotion из твоих пайплайнов по `docs/TOOLS.md` и `THIRD_PARTY_NOTICES.md`: у первого лимиты по выручке, у второго платная лицензия для крупных команд?</li><li>Посмотреть скрипты мастеринга и вырезки фона в `pipelines/` и перенести подходящее в скилл montage?</li></ul></div>
+      <a class="source" href="https://github.com/gmidave/ai-motion-studio" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
