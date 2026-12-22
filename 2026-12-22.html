@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 22.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">3 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">22.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Claude Code 2.1.354: Opus 5.6 и Sonnet 5.6 стали моделями по умолчанию, эффort сброшен на medium</a></li><li><a href="#s2">Moonshot выпустил Kimi K3.2 Flash: дешёвая быстрая модель с контекстом 1M для субагентов</a></li><li><a href="#s3">html-canvas: локальный холст для сравнения HTML-прототипов с закреплёнными комментариями для агента</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Claude Code releases</span><span>21.12</span></div>
+      <h2>Claude Code 2.1.354: Opus 5.6 и Sonnet 5.6 стали моделями по умолчанию, эффort сброшен на medium</h2>
+      <div class="gist"><p>21 декабря вышел Claude Code 2.1.354. Добавлены Opus 5.6 (`claude-opus-5-6`, 1M контекста, $4/$20 за Mtok) и Sonnet 5.6 (`claude-sonnet-5-6`, 1M, $2/$10). Они стали дефолтными Opus и Sonnet на большинстве планов и провайдеров. Сохранённые выборы 5.5 переезжают на 5.6; вернуться можно через `/model claude-opus-5-5`. На Opus 5.6 и Sonnet 5.6 effort стартует с medium, а сохранённые уровни effort и окно auto-compact от 5.5 не переносятся: задать заново через `/effort` и `/autocompact`. Дефолтный Opus теперь требует хранения данных, если у организации нет подтверждённого ZDR; чтобы остаться на 5.5, задайте `ANTHROPIC_DEFAULT_OPUS_MODEL`. Ломающее изменение: Sonnet 5.6 выдаёт ошибку, если `CLAUDE_CODE_EXTRA_BODY` ставит thinking в `disabled` или `between_tools`.</p><p>Для вашей связки важны фиксы: `claude -p --json-schema` и workflow-агенты со схемой больше не рапортуют успех при остановке content filter; `--json-schema` с `--agent`, у которого есть список `tools`, снова возвращает structured output; `claude -p` не обрывает фоновых субагентов через 10 минут и не выходит раньше их ответа. Починены worktree: удаление фоновой сессии, возобновлённый субагент, правящий основной checkout, остатки после одновременного завершения агентов. Откат: `SubagentStop`-хуки не могут блокировать structured output (используйте `PreToolUse` на `StructuredOutput`). Новое: `sandbox.filesystem.ask`, предупреждение о превышении лимита `MEMORY.md` (200 строк или 25KB), `/doctor prompt-audit` ищет в памяти правила стиля вроде «sacrifice grammar». Первый шаг: после обновления выставить `/effort` и `/autocompact` под новые модели.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Обновиться и заново выставить `/effort` и `/autocompact` для Opus 5.6 и Sonnet 5.6 (сохранённые от 5.5 сброшены, старт с medium); в agent-файлах с pinned effort проверить, что уровень применился.</li><li>Проверить свои скрипты и агентов на `CLAUDE_CODE_EXTRA_BODY` с thinking `disabled` или `between_tools`: на Sonnet 5.6 это ошибка.</li><li>Запустить `/doctor prompt-audit` по памяти и CLAUDE.md: он ищет правила стиля, ухудшающие тексты Claude, и заодно проверить, что `MEMORY.md` укладывается в 200 строк или 25KB.</li><li>Если есть Stop-хук на `SubagentStop`, читающий structured output, перенести проверку в `PreToolUse` на `StructuredOutput`.</li></ul></div>
+      <a class="source" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>22.12</span></div>
+      <h2>Moonshot выпустил Kimi K3.2 Flash: дешёвая быстрая модель с контекстом 1M для субагентов</h2>
+      <div class="gist"><p>Moonshot AI выпустила Kimi K3.2 Flash, свою первую «Flash»-модель: меньше, быстрее и дешевле. Контекст 1M токенов, на вход принимает изображения и видео. Число параметров и архитектуру не раскрыли. Цена за 1M токенов: вход $0.30, выход $1.20, кэшированный вход $0.006 (на 98% дешевле обычного), запись в кэш $0.30 на 5 минут или $0.60 на час. Режимы рассуждения: Low, High, Max. Для повседневной работы советуют Low или High. Сравнение на графике идёт с Claude Opus 5.5, GPT 6.2 Sol, DeepSeek-V4.1-Flash и MiniMax M4, но цифр в тексте страницы нет. Сами авторы пишут, что K3.1 Pro сильнее на сложных задачах и отставание от фронтира остаётся. Предложенная схема: K3.1 Pro оркестрирует, а Flash-субагенты исследуют код, правят и гоняют тесты.</p><p>Известные слабости из блога: многословность на короткие запросы, «перемышление» на Max и выход за рамки задачи, то есть лазание по чужим директориям. Рекомендуют явные границы в промпте или AGENTS.md плюс песочницу и права на каталоги. В обсуждении на HN один пользователь увидел около 162 токенов/с, но многие считают цену в 2–3 раза выше DeepSeek. Доступна модель в Kimi Code через /model. API и открытые веса обещаны позже, ID модели не указан.</p><p>Для тебя это не новый подход, а ещё один дешёвый исполнитель для воркеров в Workflow, рядом с Gemini и Codex. Пока API нет, брать нечего. Первый шаг: в Kimi Code выбрать модель через /model и прогнать на одной своей задаче с границами в промпте.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Авторы советуют явно ограничивать каталоги в промпте или AGENTS.md и использовать песочницу: добавить такую строку про границы в бриф для сторонних воркеров (use-codex, use-antigravity)?</li><li>Вместо публичных бенчмарков на HN советуют личные тесты: прогнать Flash на 2–3 своих реальных задачах и сравнить с текущим дешёвым воркером через vendor-review, когда появится API.</li></ul></div>
+      <a class="source" href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>22.12</span></div>
+      <h2>html-canvas: локальный холст для сравнения HTML-прототипов с закреплёнными комментариями для агента</h2>
+      <div class="gist"><p>tt-a1i/html-canvas (MIT, создан 2026-12-19, 262 звезды) — инструмент на Node.js 22+, без сборки и зависимостей. Даёшь ему папку с HTML-файлами: каждый файл — одна версия, подпапки группируют варианты. Доска обновляется при сохранении файла, оригиналы не меняются. Можно зумить, двигать, открывать фреймы интерактивно, помечать версию как adopt / reject / keep и ставить комментарии в конкретную точку превью (путь к файлу + позиция относительно превью). Через &lt;meta&gt;-теги задаются размер превью (по умолчанию 1280×800, целые числа 100–4096) и стрелки родитель→потомок.</p><p>Обратная связь пишется в .html-canvas/feedback.md, который агент читает сам; есть и команда html-canvas feedback ./prototypes. Интеграция — через Agent Skill (skills/html-canvas/SKILL.md), MCP нет. html-canvas export собирает один HTML для ревьюера, правки возвращаются как копия файла. Ограничения: файлы должны быть самодостаточными (inline CSS/JS/картинки), относительные ресурсы и логины могут не работать; превью с песочницей всё же может ходить в сеть; экспорт содержит исходники и комментарии; интерфейс на китайском.</p><p>Для тебя: у тебя есть скиллы frontend и review-page, но нет визуального сравнения N вариантов с точечными комментариями, которые агент читает как файл. Первый шаг: npx --yes github:tt-a1i/html-canvas --demo, затем npx --yes github:tt-a1i/html-canvas ./prototypes на папке, куда субагенты кладут варианты.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в скилл frontend шаг: субагенты кладут N самодостаточных HTML-вариантов в prototypes/, мы запускаем html-canvas для выбора.</li><li>Подключить skills/html-canvas/SKILL.md из репозитория (или написать свой по его образцу), чтобы агент сам читал .html-canvas/feedback.md и правил варианты по закреплённым комментариям.</li><li>В review-page использовать html-canvas export для согласования вариантов дизайна одним HTML-файлом, возвращаемым с правками.</li></ul></div>
+      <a class="source" href="https://github.com/tt-a1i/html-canvas" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>OpenAI news: The read operation timed out</li><li>Reddit: HTTP Error 404: Not Found</li><li>ty releases: [Errno 54] Connection reset by peer</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
