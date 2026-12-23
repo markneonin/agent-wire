@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 23.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">2 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">23.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Codex CLI 0.180.0: в codex exec появились --effort, --verbosity, --service-tier, --web-search и автоодобрение в workspace-write</a></li><li><a href="#s2">Плагин unrefuse: при отказе модели перезапускает ход на другой модели в pi, opencode и Claude Code</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>Codex CLI releases</span><span>23.12</span></div>
+      <h2>Codex CLI 0.180.0: в codex exec появились --effort, --verbosity, --service-tier, --web-search и автоодобрение в workspace-write</h2>
+      <div class="gist"><p>Codex CLI 0.180.0 (релиз от 23 декабря 2026) добавляет в headless-режим флаги, которых раньше не хватало для скриптов. В `codex exec` и `codex review` теперь есть `--effort` (уровень reasoning). Для локальных запусков добавились `--verbosity` и `--reasoning-summary`, а ещё `--service-tier`, `--approvals-reviewer`, `--web-search` и отдельное управление чтением памяти на один вызов. Сессии `workspace-write` по умолчанию получают автоматическое ревью одобрений. Явный выбор ревьюера и managed-политики имеют приоритет. Ещё Codex теперь дожидается завершения долгих MCP-задач и показывает прогресс в TUI и `codex exec`.</p><p>Из исправлений: автокомпакция контекста считает входящий промпт до начала хода, поэтому переполнений станет меньше. `/export` больше не теряет сообщения при частично загруженной истории. Починено применение прав Linux-песочницы через симлинки и bind mount.</p><p>Для тебя это в основном про скилл use-codex и vendor-review, которые вызывают `codex exec`. Раньше effort, видимо, приходилось задавать через конфиг, теперь его можно задать в самой команде. Первый шаг: обновить Codex и проверить `codex exec --effort high --web-search &quot;...&quot;`. Точные допустимые значения флагов в заметках не приведены, смотри `codex exec --help`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>В скилле use-codex передавать `--effort` прямо в `codex exec`, чтобы уровень reasoning выбирался под задачу, а не жил в конфиге.</li><li>В vendor-review для Codex добавить `--effort` в `codex review` и выключать `--web-search` для ревью кода, чтобы запуск был воспроизводимым.</li><li>Проверить, как новое автоодобрение в `workspace-write` ведёт себя в твоих headless-запусках, и при необходимости закрепить `--approvals-reviewer` явно.</li></ul></div>
+      <a class="source" href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>22.12</span></div>
+      <h2>Плагин unrefuse: при отказе модели перезапускает ход на другой модели в pi, opencode и Claude Code</h2>
+      <div class="gist"><p>unrefuse — плагин для pi, opencode и Claude Code (Show HN, 138 очков, 25 комментариев). Когда модель отказывается, плагин спрашивает, куда повторить, убирает отказавший ход из контекста и перезапускает его на выбранной модели. Если и она отказала, спрашивает снова со следующей; одну модель дважды не пробует. После переключения вы остаётесь на новой модели.</p><p>Детекция двухступенчатая. Стоп-причины провайдеров считаются отказом сразу: Anthropic `refusal`, OpenAI `content_filter`, Gemini SAFETY. Иначе регулярка отмечает похожий на отказ ответ, а дешёвая модель читает только этот ответ и подтверждает. Автопилот: `UNREFUSE_AUTO=1` или «Don&#x27;t ask again» (`/elsewhere auto` в Claude Code).</p><p>Ограничения. Claude Code нативно говорит только с Anthropic; запасные модели через `/elsewhere` (OpenRouter, DeepSeek, OpenAI, любой OpenAI-совместимый URL; переменные `OPENROUTER_API_KEY`, `UNREFUSE_BASE_URL`, `UNREFUSE_MODEL`) отвечают без инструментов. Каждое переключение заново шлёт контекст без кэша, оценка цены показывается до выбора. Запрос уходит другой компании; README советует применять это для ложных отказов, а не для контента, запрещённого у всех, иначе можно получить флаг на аккаунте. В обсуждении жалуются, что отказы непоследовательны, а часть исходит, возможно, от отдельного классификатора.</p><p>Для вас: Claude Code на Opus/Sonnet иногда упирается в отказы, особенно в ревью безопасности и поиске секретов. Это дешёвый способ не терять ход. Первый шаг: `claude plugin install unrefuse --marketplace day50-dev/unrefuse`, затем `/elsewhere openrouter/qwen/qwen3-coder`. Автопилот в Telegram-боте включать осторожно: фолбэк без инструментов и данные уходят стороннему провайдеру.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить unrefuse в Claude Code и прогнать на задачах ревью безопасности/поиска секретов, где Opus отказывает: `claude plugin install unrefuse --marketplace day50-dev/unrefuse`.</li><li>Настроить фолбэк через `/elsewhere` на OpenRouter (`OPENROUTER_API_KEY`) и добавить в CLAUDE.md правило: автопилот `UNREFUSE_AUTO=1` не включать в Telegram-боте, где данные не должны уходить сторонним провайдерам.</li><li>Взять паттерн «стоп-причина провайдера, потом регулярка, потом дешёвая модель-подтверждение» для хука Stop в наших скриптах `claude -p`: ловить отказ и логировать его в ccobs.</li></ul></div>
+      <a class="source" href="https://github.com/day50-dev/unrefuse" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Reddit: HTTP Error 404: Not Found</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
