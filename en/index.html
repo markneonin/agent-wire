@@ -6,7 +6,7 @@
 <style>body { margin: 0 } img { max-width: 100% }</style>
 </head>
 <body>
-<title>Agent Wire 27.12.2026</title>
+<title>Agent Wire 28.12.2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -67,21 +67,21 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   <header class="masthead">
     <span class="label">1 story from the last day of agentic development and backend</span>
     <h1>Agent Wire</h1>
-    <span class="label">27.12.2026</span>
+    <span class="label">28.12.2026</span>
   </header>
-  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">MotionSites released a free skill for websites whose scene plays as you scroll (10 designs with build prompts)</a></li></ol>
-<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <h2 class="section-title">Agentic development</h2><p class="empty">Nothing worth reading today.</p>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">FastAPI 0.169.0 adds MCP support via app.mcp() and FastMCP</a></li></ol>
   <section class="stories">
-<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
-      <div class="meta"><span class="number">01</span><span>GitHub</span><span>27.12</span></div>
-      <h2>MotionSites released a free skill for websites whose scene plays as you scroll (10 designs with build prompts)</h2>
-      <div class="gist"><p>The repo Motionsites-AI/cinematic-scroll (created 2026-12-25, MIT, 329 stars) is a plugin skill, cinematic-scroll-websites, for Claude Code, Codex, Cursor and other agents. It builds sites where scrolling drives a cinematic scene, and scrolling back plays it in reverse. It ships ten designs with full build prompts: Emberbun (a burger floats apart into layers), Ambrel (light strands, code only), Coffee Spiral, Stone Mill Matcha, Knitwear, Stride, Haulpoint, Novu, Mossline, Renaissance Film. Prompts live in references/prompts/&lt;name&gt;.md.</p><p>The skill&#x27;s flow: the agent picks the closest of the ten designs and tells you which, reads its prompt (movement, timing, layout), adapts it with your story, copy, colours and fonts, builds the page on the bundled scroll engine, checks desktop and phone, and finally lists everything it invented so you can replace it. Limit: the film sequences need an image/video generation tool the agent can call, or your own clips. Without one, scenes are built in code and you get a list of pictures and clips to make. The README does not document the frame pipeline or the stack; check SKILL.md.</p><p>For you this is mostly a set of ready landing-page prompts; you already have image-create and Remotion for the media side. First step: /plugin marketplace add Motionsites-AI/cinematic-scroll, then /plugin install cinematic-scroll-websites@cinematic-scroll-websites-skill, and ask &quot;Make a cinematic scroll website for my coffee roastery&quot;.</p></div>
-      <div class="take"><span class="label">Take for your setup</span><ul><li>Read SKILL.md and the scroll engine in plugins/cinematic-scroll-websites/ and decide whether to hook them into our frontend skill as a branch for scroll-driven landing pages.</li><li>Borrow the pattern of ending with a list of everything the agent invented (copy, pictures, colours) and add it to frontend or feature-build as a required report item.</li><li>Wire the skill to image-create: when scene frames are needed, give the agent our image generator instead of a &#x27;make these yourself&#x27; list.</li></ul></div>
-      <a class="source" href="https://github.com/Motionsites-AI/cinematic-scroll" target="_blank" rel="noopener">Source</a>
+<h2 class="section-title">Agentic development</h2>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>FastAPI releases</span><span>27.12</span></div>
+      <h2>FastAPI 0.169.0 adds MCP support via app.mcp() and FastMCP</h2>
+      <div class="gist"><p>FastAPI 0.169.0, released on 27 December 2026, has one new feature: MCP (Model Context Protocol) support through app.mcp() and FastMCP. It is PR #17036 by @tiangolo. The release notes list no fixes and no breaking changes. The release page shows no parameters for app.mcp() and no code examples, so how it works has to be read in the docs and in the PR itself.</p><p>The release also mentions an official skill for coding agents. It helps an agent use new features and recommended patterns for the FastAPI version you have installed. You install it with uvx library-skills in your project. The docs have a &quot;Develop with AI&quot; section.</p><p>This matters if you want to expose your FastAPI services to agents as tools: per the release, you can do it from the app itself. You already have FastAPI, Pydantic and pytest, so only MCP is new to you. First step: in a test project, run uvx library-skills, upgrade to 0.169.0 and read PR #17036 to see the app.mcp() signature.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install the official FastAPI skill with uvx library-skills in a project so the agent knows patterns for the installed version.</li><li>Upgrade a test service to 0.169.0 and read PR #17036 to check whether app.mcp() fits exposing our endpoints to agents.</li></ul></div>
+      <a class="source" href="https://github.com/fastapi/fastapi/releases/tag/0.169.0" target="_blank" rel="noopener">Source</a>
     </article>
-<h2 class="section-title">Python and backend</h2>
   </section>
-  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Latent Space: [Errno 54] Connection reset by peer</li><li>Reddit: HTTP Error 404: Not Found</li><li>Postgres Weekly: &lt;urlopen error timed out&gt;</li><li>Pydantic releases: nothing new for 30 days</li><li>GitHub: Command &#x27;[&#x27;gh&#x27;, &#x27;api&#x27;, &#x27;-X&#x27;, &#x27;GET&#x27;, &#x27;search/repositories&#x27;, &#x27;-f&#x27;, &#x27;q=topic:ai-agents created:&gt;2026-12-14 stars:&gt;=150&#x27;, &#x27;-f&#x27;, &#x27;sort=stars&#x27;, &#x27;-f&#x27;, &#x27;per_page=20&#x27;]&#x27; returned non-zero exit status 1.</li></ul></footer>
 </main>
 
 </body>
