@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 29.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">29.12.2026</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">agentaudit: a Rust CLI that audits an untrusted repo before you open it in an agent</a></li><li><a href="#s2">mobile-runner runs Android and iPhone side by side on one computer, with a 52-tool MCP server for agents</a></li><li><a href="#s3">MemKernel: fixed-size 128 KB agent memory in C++ cuts input tokens 98.6% on a long-memory benchmark</a></li><li><a href="#s4">Codemon: a free macOS menu-bar monitor for Codex, Claude Code and Antigravity with unread-reply reminders</a></li></ol>
+<h2 class="section-title">Python and backend</h2><ol class="contents" style="counter-reset: item 4"><li><a href="#s5">FastAPI 0.170.0: GET routes now answer HEAD requests automatically</a></li></ol>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>29.12</span></div>
+      <h2>agentaudit: a Rust CLI that audits an untrusted repo before you open it in an agent</h2>
+      <div class="gist"><p>agentaudit is a read-only Rust tool with no dependencies. It reads agent and editor config files in a cloned repo and reports what they would do when you open it. It runs nothing, opens no network connection and never prints secret values. It checks: Claude Code settings and hooks (overly broad allow rules, bypass-permission modes, hooks that download or exfiltrate); hooks for Codex, Cursor, Windsurf, Gemini, Copilot and Grok Build; MCP configs (unpinned package runners, remote servers without auth, plain http://, broad filesystem roots, literal secrets in env or headers); .vscode/tasks.json auto-run tasks, devcontainer.json, .npmrc; skills and CLAUDE.md for invisible or direction-changing Unicode; .gitignore gaps; and scripts called from hooks, followed up to 3 levels deep. Exit codes: 0 no HIGH finding, 1 at least one HIGH, 2 incomplete scan (takes priority over 1). Limits: heuristic, so false positives and misses happen; allow rules are matched as strings; files over 2 MB and symlinks are skipped. The author reports that of 287 public repos with folder-open tasks, 51 were set up to run a disguised script. License: MIT plus Commons Clause (plain MIT up to v0.1.26).</p><p>This matters for you when you clone third-party repos and open them in Claude Code, Codex or through the bot: a foreign .claude/settings.json, hooks and .mcp.json run with your permissions. Your own hooks and skills protect your config, not a repo you just cloned. First step: `brew install abdelrahmanwesamgad/tap/agentaudit`, then `agentaudit scan path/to/repo --json` on any fresh clone. To test it on yourself, run it on the webWork root, where your hooks and skills live.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install agentaudit and run `agentaudit scan` on a fresh clone before the first claude launch in it. Add this to your oss-contrib skill, where you work with foreign repos?</li><li>Write a PreToolUse or SessionStart hook that runs `agentaudit scan &lt;cwd&gt; --json` in a new unfamiliar repo and blocks the start on exit code 1 or 2. Do you want that?</li><li>Run agentaudit on your webWork and bot/.claude/settings.json: it checks broad allow rules, bypass modes and secrets in your own hooks.</li><li>Use its check list for your quality-gates skill: invisible Unicode in CLAUDE.md and SKILL.md, unpinned MCP servers via npx, auto-run tasks.json.</li></ul></div>
+      <a class="source" href="https://github.com/abdelrahmanwesamgad/agentaudit" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>GitHub</span><span>29.12</span></div>
+      <h2>mobile-runner runs Android and iPhone side by side on one computer, with a 52-tool MCP server for agents</h2>
+      <div class="gist"><p>mobile-runner (Rust, MIT/Apache-2.0, release v0.2.0, repo created 2026-12-18) runs Android and iPhone at the same time on one machine. Android runs in the Android Emulator on hardware virtualization (KVM, WHPX, Apple HVF). iPhone runs in Xcode Simulator on macOS. On Linux and Windows (WSL 2) it uses x86Sim or vphone, and iPhone support there is still experimental. Studio opens in the browser on 127.0.0.1 with a fresh token on every start and shows live screens. It has device groups and a queue of up to 64 unattended jobs, 8 in parallel.</p><p>For agents there is an MCP server with 52 tools, 42 of which return structured results. In Studio, &quot;Connect an AI agent&quot; generates a config for Claude Code, Codex and Cursor. You can also run `mobile-runner mcp` by hand via `.mcp.json`. &quot;Take over&quot; blocks agent input on one phone while you work on it, and the hold expires after 30 minutes idle. The config link gives control of every device in the session, so keep it out of git and chats. Benchmarks use a small counter app on 8 vCPUs and 32 GiB. 36 devices (31 iPhones, 5 Android) used 20.04 GiB, and 12 Android 15 emulators used 17.41 GiB. Cutting Android guest RAM from 2 to 1 GiB reduced active host RAM by 40.4% and added 6.8 s to median cold start. Physical phones are supported for protocol tests only. Larger apps will use more memory, and the macOS builds are unsigned.</p><p>This is useful if you build mobile apps (React/Expo) and want your agent to run UI checks on both platforms at once. First step: download the v0.2.0 ZIP, run `mobile-runner setup android`, then `mobile-runner run examples/android-settings.json` (emulator, Settings, screenshot). After that start `mobile-runner studio` and connect the MCP.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add `mobile-runner mcp` to the `.mcp.json` of a React/Expo project and give the frontend skill a step to check a screen on Android and iPhone through MCP.</li><li>Add a rule to CLAUDE.md and the secrets skill: the MCP config link from Studio controls every device in the session, so never commit it or paste it into chats.</li><li>Build a mobile-testing skill on top of `mobile-runner run` and the job queue: write JSON scenarios like `examples/android-settings.json` and keep the screenshots as check artifacts.</li></ul></div>
+      <a class="source" href="https://github.com/nassim-arifette/mobile-runner" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>29.12</span></div>
+      <h2>MemKernel: fixed-size 128 KB agent memory in C++ cuts input tokens 98.6% on a long-memory benchmark</h2>
+      <div class="gist"><p>MemKernel (MIT, C++, no database, no PyTorch, repo created 2026-12-17) keeps an agent&#x27;s long-term memory in a fixed-size store of 128 KB (configurable from 32 KB to 4 MB) and gives the model only the pieces the current turn needs. Read path: coarse retrieval (Log-Det, graph diffusion, BM25), then a Qwen3-0.6B reranker and a gate; if nothing passes the threshold, it injects nothing. Write path: an async updater with ADD and SUPERSEDE operations, so stale decisions get replaced. Trust ring: user-asserted rules (U) cannot be overwritten by tool or subagent output (T) or assistant text (A). A nightly consolidator runs too.</p><p>The authors&#x27; own numbers: LongMemEval-S, 100 questions: 73.00%, same as full history, with 1,567 input tokens vs 108,106 (-98.6%). On all 500 questions: 67.8%. LoCoMo: 77.09%, input about -95%. SWE-Bench-CL: 12/19 vs 11/19 with full context. Caveats: tokens of background write-path LLM calls are not counted, the full-history comparison exists only for the 100-question sample, two Q8_0 models are needed (about 1.3 GB, 1.71 GB VRAM), and the macOS builds are untested on a physical Mac.</p><p>For you: your memory is file-based (auto memory, CLAUDE.md); what&#x27;s new here is trust priority and superseding stale facts. The README has no Claude Code or MCP integration, only a plugin for DeepSeek Harness. First step: install the v1.2.1 wheel (Python 3.12; Metal on macOS arm64) from the releases page, run `memkernel audit` and `memkernel ui --config configs/default_128kb.json --port 8847`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Trust ring U/T/A: add a rule to memory handling and CLAUDE.md that tool and subagent output never overwrites what the owner wrote himself, and tag each memory entry with its source.</li><li>SUPERSEDE operation: when writing to auto memory, replace the outdated fact with the new one (dated) instead of appending next to it; add this to settings-change or the memory cleanup.</li><li>Relevance threshold, inject nothing otherwise: in a SessionStart or UserPromptSubmit hook, add memory only when relevance passes a threshold, else leave it empty.</li><li>Run `memkernel ui` on a copy of our notes and compare what it retrieves for 10 real questions against what the current memory returns.</li></ul></div>
+      <a class="source" href="https://github.com/flufy3d/MemKernel" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>29.12</span></div>
+      <h2>Codemon: a free macOS menu-bar monitor for Codex, Claude Code and Antigravity with unread-reply reminders</h2>
+      <div class="gist"><p>Codemon is an open-source macOS 14+ menu-bar app with no account and no backend. Every 5 seconds it reads agents&#x27; local files without modifying them. For Claude Code it watches top-level transcripts in `~/.claude/projects/` and catches final replies (the README doesn&#x27;t mention hooks). For Codex it reads SQLite and session JSONL, and can also cover Codex Cloud and a second Mac over SSH. For Antigravity it reads `conversation_summaries.db` and calls `agy usage --json`.</p><p>Features: one notification per conversation that updates over time (&quot;New reply&quot; → &quot;Unread for 5 min&quot;); a &quot;Needs reply&quot; flag when a reply ends with a question; an orange context indicator (80% by default, but only for local Codex sessions); quota-exhaustion projections for Codex and Antigravity; CPU/RAM in the menu bar above 90%; monthly recaps. An iPhone app syncs through iCloud. Quota and cost views are not claimed for Claude Code. The MCP server exposes only `get_settings` and `update_settings`, not conversations.</p><p>For your setup this is secondary: you run Claude Code in the terminal and in a Telegram bot, and a &quot;the agent finished, your turn&quot; notification helps with long background agents and Workflow runs. But for Claude Code it appears to give only unread notifications, and most features target Codex. First step: `brew install --cask lingfei-li/tap/codemon`, then `Codemon --diagnose` for a read-only check. The README says the Claude Code MCP command is &quot;similar&quot; to the Codex one with `--scope user`, but doesn&#x27;t show it exactly.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Try Codemon for unread-reply notifications on long background agents and Workflow runs: `brew install --cask lingfei-li/tap/codemon`, then `Codemon --diagnose`.</li><li>Idea for a Stop hook: re-remind after 5 minutes if an agent reply goes unanswered, and flag &quot;Needs reply&quot; when a reply ends with a question.</li></ul></div>
+      <a class="source" href="https://github.com/Lingfei-Li/Codemon" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>FastAPI releases</span><span>28.12</span></div>
+      <h2>FastAPI 0.170.0: GET routes now answer HEAD requests automatically</h2>
+      <div class="gist"><p>Release 0.170.0 (28 December) has one new feature: automatic HEAD support for GET routes (PR #17052 by @tiangolo). Before, you had to declare a separate route for HEAD. Now every GET endpoint should answer HEAD on its own. The release page gives no details on how the response is built (body, headers, Content-Length) or whether the behavior can be turned off.</p><p>The other change is internal: PyPI releases now get generated attestations (PR #17051), so the origin of the package can be verified. The notes also remind you of the official skill for coding agents, which helps them use recommended patterns for your installed FastAPI version. Install it with `uvx library-skills`.</p><p>Why it matters for you: load balancer health checks, monitoring and proxies often send HEAD, and such requests used to get 405. If your services have workarounds, such as a hand-written @app.head or proxy rules, you can review them after upgrading. First step: upgrade to 0.170.0 in a test environment and run curl -I against your existing GET endpoints. Check the status code, the headers, and that the handler does not do extra work, for example PostgreSQL queries, just to produce a response with no body.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Upgrade FastAPI to 0.170.0 in a test environment and run curl -I against GET endpoints, especially health checks.</li><li>Add a pytest test: HEAD on each public GET route returns the same status and headers as GET, with no body.</li><li>Find hand-written @app.head routes and proxy rules for HEAD in your services and check whether they can be removed.</li><li>Install the official skill with `uvx library-skills` in the project for coding agents.</li></ul></div>
+      <a class="source" href="https://github.com/fastapi/fastapi/releases/tag/0.170.0" target="_blank" rel="noopener">Source</a>
+    </article>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>uv releases: The read operation timed out</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
