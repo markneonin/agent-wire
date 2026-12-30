@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 30.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">3 новости за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">30.12.2026</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">Modulator: открытый слой правил и завершающих гейтов для агентов, включая Claude Code</a></li><li><a href="#s2">Marlin-4B: 4B-модель на базе Qwen3.5 с «тихим» рассуждением в KV-памяти, 115 ток/с на M4 Max, но с оговорками по бенчмаркам</a></li><li><a href="#s3">Скилл illustrate: по названию предмета строит офлайн-HTML с интерактивным разрезом</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>30.12</span></div>
+      <h2>Modulator: открытый слой правил и завершающих гейтов для агентов, включая Claude Code</h2>
+      <div class="gist"><p>Modulator (PathGuided, Apache-2.0, 468 звезд, репозиторий создан 20 декабря 2026) встраивается в цикл агента и вмешивается по событиям start, tool_call, tool_result и finish, а не полагается на статичный AGENTS.md. На здоровых ходах он не тратит токены. Ответы четырех видов: Tell (напоминание или доказательство), Change (правка входа инструмента, вывод больше 16 KiB уезжает в файл), Refuse (блок вызова или удержание завершения) и Review (свежая сессия на изолированной копии рабочей папки). Завершающий гейт не даст build закончиться, пока, например, typecheck не прошел на текущей ревизии. Есть 23 универсальных правила и 30 стек-паков; командные правила лежат в .modulator/pack.json и требуют SHA-256-одобрения через modulator trust approve. Для слабых моделей build получает до двух самопроверок на изолированной копии; у frontier-семейств они отключаются сами. Отдельные witness-проверки просят другие модели сломать работу, дальше идут только воспроизведенные сбои. Поддержано 12 агентов, в том числе Claude Code, Codex, OpenCode, Antigravity CLI. Править вызов до запуска умеет только Pi. Нужен Node.js &gt;= 22.19.0, установка с GitHub, не из npm.</p><p>У тебя Stop-хуки, quality-gates и vendor-review уже закрывают похожее, а на Opus 5.5 самопроверки Modulator все равно отключились бы. Нового тут два: правила, разложенные по событиям с общим слоем приоритетов, и witness, который передает дальше только воспроизведенные сбои. Первый шаг: git clone https://github.com/PathGuided/modulator.git, cd modulator, npm run demo (офлайн), затем modulator init в тестовом проекте.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Witness-проверка: другая модель пытается сломать результат, а дальше идут только воспроизведенные сбои. Добавить такой шаг в vendor-review, чтобы не получать выдуманные замечания?</li><li>Автоматически выносить вывод инструментов больше 16 KiB в файл с коротким указателем в контексте (хук PostToolUse). Сделать у нас?</li><li>Слои правил с приоритетом универсальные, стек, команда (при совпадении ID побеждает команда) и SHA-256-одобрение командных правил. Взять эту схему для наших хуков и скиллов?</li><li>Завершающий гейт: Stop-хук не отпускает build, пока typecheck не прошел на текущей ревизии. Проверить, что quality-gates привязан именно к текущему коммиту?</li></ul></div>
+      <a class="source" href="https://github.com/PathGuided/modulator" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>29.12</span></div>
+      <h2>Marlin-4B: 4B-модель на базе Qwen3.5 с «тихим» рассуждением в KV-памяти, 115 ток/с на M4 Max, но с оговорками по бенчмаркам</h2>
+      <div class="gist"><p>Simeron выложили Marlin-4B: open-weight модель на Qwen3.5-4B, контекст 256K, сборка Q4_K_M весит 2.6 ГБ, лицензия Apache-2.0. Идея: без новых параметров в архитектуру добавлена рекуррентная KV-память. Промежуточные состояния цикла проецируются обратно на таблицу эмбеддингов, записываются в KV сразу после BOS (до 512 слотов «тихого» рассуждения), потом идёт короткий прямой ответ. Скорость 114.9 ток/с на Apple M4 Max, около 60 ток/с на бесплатном Colab T4.</p><p>Цифры из README: среднее по шести тестам 66.0% против 65.1% у Devstral Small 2 24B. Gemma 4 12B выигрывает везде (среднее 78.0%, HumanEval 98.2 против 86.6, MATH-500 87.4 против 71.8). В обсуждении HN заголовок назвали cherry-picking: сравнивали со старой Gemma 3 12B и устаревшим Mistral 3.2, потом авторы добавили Gemma 4. Заявленные 54% GPQA относятся к bf16, у 4-битной сборки 43.3%. LiveCodeBench 27.4%. Пользователь с RTX 5060 не получил рабочее веб-приложение и заметил, что модель проигнорировала AGENT.md. Для агентного кода она не годится, для быстрых коротких ответов на M-серии может подойти.</p><p>Для твоего стека: у тебя уже есть локальные модели на MLX, так что это ещё один кандидат на дешёвую быструю роль (классификация, короткие справки, черновики). Первый шаг: `ollama run hf.co/SimeronAI/Marlin-4B --hidethinking` или `llama-cli -hf SimeronAI/Marlin-4B:Q4_K_M -ngl 99 -c 16384 -fa on -ctk q8_0 -ctv q8_0 --reasoning-budget 512 --temp 0` (нужен llama.cpp build 13368+).</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Прогнать Marlin-4B на твоём Mac рядом с текущей локальной MLX-моделью на 10-20 реальных коротких задачах (классификация, справка) и сравнить скорость и качество, прежде чем куда-то подключать.</li><li>Урок из HN: заголовочные цифры были для bf16 (GPQA 54%), а у Q4 сборки 43.3%. В скилл оценки локальных моделей добавить правило: мерить именно ту квантизацию, которую будем запускать.</li><li>Не отдавать модели агентные задачи: пользователь увидел, что она проигнорировала AGENT.md и сломала простое приложение. Использовать только как no-think быстрый воркер для коротких ответов.</li></ul></div>
+      <a class="source" href="https://github.com/simeronAI/marlin" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>30.12</span></div>
+      <h2>Скилл illustrate: по названию предмета строит офлайн-HTML с интерактивным разрезом</h2>
+      <div class="gist"><p>illustrate (boraiks/illustrate, MIT, репозиторий создан 23.12.2026, 295 звёзд) - скилл для агента: называешь машину или орган, получаешь один HTML-файл до 2 МБ, работающий офлайн, с рисунком, который можно проигрывать по шагам, разрезать и вращать. Агент не пишет код рисования: он составляет один файл данных (детали, шаги, подписи, факты с источниками), валидатор говорит, что поправить, а фиксированный рантайм (three.js) рисует страницу. Каждый факт и пропорция обязаны иметь страницу, URL и цитату; сборка отвергает записи без них, но сама страницы не открывает. Это делает `python scripts/quotes.py subject.json`: открывает адреса и ищет цитату дословно. Совпадает ли цитата со смыслом фразы, не проверяет никто. Для 18 органов есть reference/measures.json с размерами из статей. Лимиты: 10-15 деталей на страницу, большие объекты выходят грубо, суставы слабее всего, обычно 10-25 минут и несколько сборок. Врачи и инженеры страницы не проверяли. Протестировано в Claude Code; Codex и Antigravity пробовали по одному разу.</p><p>Для тебя это скорее готовый скилл для объяснений, чем новая техника, но приём полезен: агент пишет данные, а не код, рантайм фиксирован, валидатор возвращает правки, цитаты проверяются скриптом. Нужен Python 3 без пакетов и Chrome для самопроверки страницы. Первый шаг: `git clone --depth 1 https://github.com/boraiks/illustrate &quot;$HOME/.claude/skills/illustrate&quot;`, затем `/illustrate a water pump`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить скилл и прогнать `/illustrate` на предмете из нашей области, чтобы оценить качество разреза и время сборки</li><li>Перенять схему «агент пишет JSON, валидатор возвращает правки, фиксированный рантайм рисует» для наших генерируемых страниц (например, review-page) вместо свободного HTML</li><li>Добавить в скиллы с фактами скрипт, который открывает URL и ищет цитату дословно, как `quotes.py`</li></ul></div>
+      <a class="source" href="https://github.com/boraiks/illustrate" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
