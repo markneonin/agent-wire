@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 02.01.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 stories from the last day of agentic development and backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">02.01.2027</span>
+  </header>
+  <h2 class="section-title">Agentic development</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">picgrep: a Rust grep for local images, with an Agent Skill and MCP server for coding agents</a></li><li><a href="#s2">Brendan Gregg describes how he uses prompts and agents for performance optimization</a></li><li><a href="#s3">Bleed: a free in-browser design editor with MCP where an agent edits the same file as a human</a></li><li><a href="#s4">Three skills give agents PRINCIPLES.md, GOALS.md and a cheapest-disproof research step, with a checker script</a></li><li><a href="#s5">better-microcopy skill: agent writes shorter button labels, dialogs and errors without dropping details users need</a></li></ol>
+<h2 class="section-title">Python and backend</h2><p class="empty">Nothing worth reading today.</p>
+  <section class="stories">
+<h2 class="section-title">Agentic development</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>02.01</span></div>
+      <h2>picgrep: a Rust grep for local images, with an Agent Skill and MCP server for coding agents</h2>
+      <div class="gist"><p>picgrep is a Rust CLI (repo created 2026-12-29, 468 stars, self-described early alpha). It searches local images fully offline, read-only, with no telemetry. Queries cover object counts and exclusions (`cat{2} on sofa -dog`), layout (`@top`), OCR with regex (`text:/INV-\d+/`), quality and color (`-blur`, `-dark`, `red mug`), semantic CLIP (`clip:&quot;wild animals in nature&quot;`) and `--similar ref.jpg` for duplicates. Flags follow grep: `-r`, `-l`, `-0` for xargs, `-c`, `-v`, `--json/--jsonl`, `--contact-sheet out.jpg` (one labeled grid), `--explain` (why an image matched). Exit codes 0/1/2. Formats: JPEG, PNG, WebP, HEIC, 16 RAW types. Models run on ONNX: 31 packs (YOLO, DETR, OCR, CLIP, SigLIP 2), with `--commercial-only`.</p><p>Project&#x27;s own CPU benchmarks: cached queries 28–43 ms, 1,000 CLIP images in 9.5 s and 267 MB. In an agentic test the picgrep skill scored F1 0.880 vs 0.829 for an rclip skill and 0.715 for a vanilla agent, opening 27 images instead of 446 and 357. It is one run per cell, 45 trials, so the gap is small. Caveats: counts are per image, detector errors (threshold 0.35), some packs are AGPL or non-commercial, `clip/open` is English-only.</p><p>For your setup: the agent queries an index instead of viewing hundreds of images. Useful for reference-videos, montage, screenshots and Telegram attachments. It ships an Agent Skill for Claude Code and an MCP server over stdio. First step: install via Homebrew or the README curl script, then run `picgrep -r --jsonl &quot;text:/INV-\d+/&quot; ./folder`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Install picgrep and feed its `--jsonl` into the reference-videos/montage skills, so the agent picks frames and references by query instead of opening every image?</li><li>Install their Agent Skill for Claude Code and compare, on our screenshot and reference folders, how many images the agent opens with and without it?</li><li>Adopt `--contact-sheet out.jpg` as a pattern: one labeled grid instead of dozens of images in a subagent&#x27;s context, and add it to image-create or review-page?</li><li>For offline sandboxes, run `picgrep setup --with-clip` and set `PICGREP_OFFLINE=1` in the bot environment?</li></ul></div>
+      <a class="source" href="https://github.com/sunmodza/picgrep" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>31.12</span></div>
+      <h2>Brendan Gregg describes how he uses prompts and agents for performance optimization</h2>
+      <div class="gist"><p>Brendan Gregg (perf author, now at OpenAI) wrote on 29 Dec 2026 that performance engineering has a third era: after math (1960s–2000s) and tools (2000s–2020s) come prompts, skills and agents. His production prompt takes an hour of CPU profile data from a continuous profiler and asks for 10 optimizations as a table sorted by expected speedup, with a trade-offs column. It writes no code at that step. It also says to skip work someone else is already fixing or recently pushed (the tool kept rediscovering colleagues&#x27; undeployed fixes) and to use subagents. Then you pick items from the list, and the agent builds canary, staging and statistical tests and opens PRs; staff fix dozens of perf bugs a week this way. Colleagues built a 24x7 system that finds regressions and proposes fixes, with a human still approving (OpenAI&#x27;s Performance Factory). He tested analyzers on hundreds of performance labs to measure how many each solves, because convincing but wrong analysis is the main risk. The post doesn&#x27;t include the full prompt text (it was not in the page as I read it); slides and videos from SREcon EU 2026 and LPC 2026 are linked.</p><p>HN thread tips: &quot;find 10 issues&quot; makes agents invent weak candidates, so treat the number as a maximum; ask for hardware counters (cache misses, IPC); allow breaking compatibility; give the agent a good profiler; build a small eval harness with a known issue to compare models and prompts. For you: Workflow and subagents already cover &quot;candidate list → workers&quot;. New is the &quot;table with trade-offs, no code yet&quot; step and grading an analyzer on known cases. First step: grab SREcon2026EU_PerformancePrompts.pdf and run such a prompt on your bot&#x27;s profile.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a skill (or extend code-investigation) for perf: profile → table of up to 10 optimizations with expected speedup and trade-offs, no code yet, number as a maximum, not a quota.</li><li>Put a line in that prompt: skip anything already being fixed in open branches, PRs or Backlog.md tickets, as Gregg did after repeated rediscoveries.</li><li>Build a small eval harness with a few known issues and pass/fail criteria, and rerun it across models (Opus/Sonnet/Codex) whenever the prompt changes.</li><li>After an autonomous run, add a follow-up step of probing questions (&quot;why can&#x27;t we do Y?&quot;) and explicit permission to break compatibility.</li></ul></div>
+      <a class="source" href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>02.01</span></div>
+      <h2>Bleed: a free in-browser design editor with MCP where an agent edits the same file as a human</h2>
+      <div class="gist"><p>Bleed (anomalyco/bleed, MIT, created 2026-12-29, 2501 stars) is a browser design tool with no account: layout (auto layout, CSS Grid), photo editing (52 non-destructive adjustments, GPU background removal), live shaders (14 built-in plus custom WGSL) and code export (CSS, HTML, Tailwind, React, SwiftUI, DTCG tokens). It opens .fig, .psd, .ai, .pdf and .svg, and exports PSD, SVG, PDF, PNG and more. It is written in Blood (~285k lines), compiled to WebAssembly and native binaries; rendering uses WebGPU with a WebGL2 fallback.</p><p>For agents: a hosted MCP at `https://bleed.build/mcp` (type http), 105 document tools, 7 project tools and 623 RPC commands. In the editor, Agents → Connect agent gives a `bdp_...` code and the agent calls `project_connect`. Access is read, comment or edit for 15 minutes to 24 hours (default 4). 157 design rules check agent output, and a whole agent turn can be undone in one click. There is a local `bleed mcp` that runs without a browser, plus a skill at `skills/bleed-design/SKILL.md`. Caveat: the hosted endpoint can read agent requests; the local mode keeps the key on your machine.</p><p>For you this is a ready visual layer for agents: mockups, thumbnails and previews for mediaresource could go to Claude Code over MCP instead of image generation. First step: `docker build -t bleed .` and `docker run --rm -p 127.0.0.1:48995:48995 bleed`, then add `bleed mcp` to your MCP config and read `skills/bleed-design/SKILL.md`. Quick check: `bleed new poster.bleed --sample showcase` and `bleed --file poster.bleed render -o look.png`.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Connect the local `bleed mcp` (no browser needed) to Claude Code as an MCP server and try it on one mediaresource thumbnail.</li><li>Take `skills/bleed-design/SKILL.md` as a template and write your own wrapper skill next to frontend/image-create.</li><li>Use `bleed --file x.bleed render -o look.png` as a verification step: the agent edits the layout, renders a PNG and looks at it.</li><li>Borrow the pattern: 157 design rules that check agent output, plus one-click undo of a whole agent turn, as an idea for your own gates.</li></ul></div>
+      <a class="source" href="https://github.com/anomalyco/bleed" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>02.01</span></div>
+      <h2>Three skills give agents PRINCIPLES.md, GOALS.md and a cheapest-disproof research step, with a checker script</h2>
+      <div class="gist"><p>frankchu91/elemental-agent-skills (MIT, created 2026-12-29, 349 stars) is a set of three skills for Claude Code and Codex, each maintaining one Markdown file in the project. /design-principles decides how to resolve tradeoffs and maintains PRINCIPLES.md (decision rules, not value statements). /project-goals defines how success is measured, overall and per subsystem, in GOALS.md: every target has a baseline, a target and a guardrail. /empirical-research checks a new ask against the first two, starting with the cheapest test that could disprove it, and writes the verdict to docs/research/*.md. Principles constrain goals, goals judge research, verdicts feed back into both; agents may only propose changes to principles and goals, and a human approves.</p><p>A standard-library script, tools/elemental.py, offers init, check, research new and audit. Principles and goals have stable IDs (P1, G2); a verdict must cite them or check fails, and each verdict is exactly one of adopt, adapt, reject, ask. A goal without a guardrail fails too, and check --strict also fails on stale baselines. The authors ran 195 runs over 13 decisions and two models (Opus, Haiku), graded by script. Right decisions: Opus 25/26 with files plus skills, 26/26 files only, 21/26 neither. The skills did not beat plain files on accuracy; their gain is the audit trail: a cited, checked record in 65/65 runs versus 3/65 with files only. Limits: one test project, hand-written files, and whether the skills help write good files was not measured.</p><p>You already have grilling, council, task-context and review-page, so what is new is persistent PRINCIPLES.md/GOALS.md with IDs and machine-checked citations. First step: /plugin marketplace add frankchu91/elemental-agent-skills, then /plugin install elemental@elemental-agent-skills.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add GOALS.md (baseline, target, guardrail per goal) to a project with an autonomous loop (/loop, /schedule) and run `elemental.py check` as a gate in quality-gates</li><li>Create PRINCIPLES.md with IDs (P1, P2) and require subagent reports to name the principle that changed a decision, and council or review-page verdicts to cite IDs</li><li>Add a rule to task-framing or feature-build: test a new idea with the cheapest disproof first and record one verdict (adopt/adapt/reject/ask) in docs/research/</li><li>Put a CLAUDE.md rule in place: agents change PRINCIPLES.md and GOALS.md only by proposal, a human approves</li></ul></div>
+      <a class="source" href="https://github.com/frankchu91/elemental-agent-skills" target="_blank" rel="noopener">Source</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>GitHub</span><span>02.01</span></div>
+      <h2>better-microcopy skill: agent writes shorter button labels, dialogs and errors without dropping details users need</h2>
+      <div class="gist"><p>rileycx/better-microcopy (created 2026-12-29, 387 stars) is a single file, skills/better-microcopy/SKILL.md, for coding agents. It trims extra text in buttons, dialogs and error messages but keeps what a person needs to decide. The agent reads the surrounding UI and the code behind each action, writes the button label first, then asks what a reader could still misunderstand from the title and controls. If it can&#x27;t verify what an action does, it must ask or flag the gap. It edits only UI text. Examples: a rename dialog can drop its how-to paragraph, but a delete dialog must say whether the folder can be recovered; an export button can state the record count (&quot;280 customers&quot;) if the handler exports every match.</p><p>The benchmark is author-run: 24 English tasks on three models, two AI reviewers grading blind. Without the skill 61/72, with it 71/72 (Sonnet 5.6: 17 to 24 of 24). But a one-sentence prompt scored 69/72, so the skill&#x27;s margin over a minimal prompt is small. No human test of whether the edited screens are clearer; English only.</p><p>For you this is a compact example of a narrow skill that grounds copy in code (&quot;don&#x27;t describe an action until you&#x27;ve read its handler&quot;) and compares honestly against a minimal prompt. First step: `npx skills add rileycx/better-microcopy` and try it on one dialog in your bot or UI. Or read SKILL.md and lift the rule into your frontend skill.</p></div>
+      <div class="take"><span class="label">Take for your setup</span><ul><li>Add a rule to your frontend skill: before writing a button or dialog text, read the action&#x27;s handler, and if what it does is unclear, ask instead of guessing.</li><li>For delete, export and cancellation dialogs, require the consequences in the text: whether it&#x27;s recoverable, how many records, when access ends.</li><li>Benchmark your own skills against a one-sentence prompt on 20+ tasks with two blind model reviewers. Here the gap was 71 vs 69 out of 72.</li></ul></div>
+      <a class="source" href="https://github.com/rileycx/better-microcopy" target="_blank" rel="noopener">Source</a>
+    </article>
+<h2 class="section-title">Python and backend</h2>
+  </section>
+  <footer class="problems"><span>Sources with problems</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>Astral blog: nothing new for 30 days</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>

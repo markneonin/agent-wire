@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body { margin: 0 } img { max-width: 100% }</style>
+</head>
+<body>
+<title>Agent Wire 02.01.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* one reading column: masthead, contents, then stories as numbered dispatches */
+:root {
+  --bg: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2130;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f55d4;
+  --warn: #a2560f;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141b; --paper: #181c25; --ink: #e4e7ee; --muted: #9aa3b5; --rule: #2a303d; --accent: #8ea6ff; --warn: #e3a35f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+.page { max-width: 44rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.5rem; }
+.page, .stories, .story, .take, .gist { grid-template-columns: minmax(0, 1fr); }
+.story { overflow-wrap: anywhere; }
+.masthead { display: grid; gap: .35rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.contents { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.contents li { counter-increment: item; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; min-width: 0; }
+.contents li::before { content: counter(item, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.contents a { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; line-height: 1.3; }
+.contents a:hover, .contents a:focus-visible { color: var(--accent); }
+.stories { display: grid; gap: 1.25rem; }
+.story { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; display: grid; gap: .6rem; min-width: 0; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.meta .number { color: var(--accent); font-weight: 500; }
+.story h2 { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.story p { margin: 0; overflow-wrap: anywhere; }
+.story .gist { display: grid; gap: .75rem; }
+.take { display: grid; gap: .3rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+.take ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.source { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.source:hover, .source:focus-visible { text-decoration: underline; }
+.section-title { font-family: var(--display); font-size: 1.1rem; margin: 0; padding-top: .5rem; border-top: 2px solid var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.empty { color: var(--muted); font-style: italic; }
+.problems { border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; font-family: var(--mono); font-size: .78rem; color: var(--warn); }
+.problems ul { margin: 0; padding-left: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main class="page">
+  <header class="masthead">
+    <span class="label">5 новостей за последние сутки агентной разработки и backend</span>
+    <h1>Agent Wire</h1>
+    <span class="label">02.01.2027</span>
+  </header>
+  <h2 class="section-title">Агентная разработка</h2><ol class="contents" style="counter-reset: item 0"><li><a href="#s1">picgrep: grep для локальных картинок на Rust, с Agent Skill и MCP-сервером для агентов</a></li><li><a href="#s2">Брендан Грегг описал, как использует промпты и агентов для оптимизации производительности</a></li><li><a href="#s3">Bleed: бесплатный браузерный дизайн-редактор с MCP, в который агент может править тот же файл, что и человек</a></li><li><a href="#s4">Три скилла для агента: PRINCIPLES.md, GOALS.md и проверка новых идей дешёвым тестом, с проверяющим скриптом</a></li><li><a href="#s5">Скилл better-microcopy: агент пишет короткие подписи кнопок, диалоги и ошибки, не теряя важных деталей</a></li></ol>
+<h2 class="section-title">Python и backend</h2><p class="empty">Сегодня ничего достойного нет.</p>
+  <section class="stories">
+<h2 class="section-title">Агентная разработка</h2>    <article class="story" id="s1">
+      <div class="meta"><span class="number">01</span><span>GitHub</span><span>02.01</span></div>
+      <h2>picgrep: grep для локальных картинок на Rust, с Agent Skill и MCP-сервером для агентов</h2>
+      <div class="gist"><p>picgrep — CLI на Rust (репозиторий создан 2026-12-29, 468 звёзд, сами авторы называют его ранней альфой). Ищет по локальным картинкам полностью офлайн, без телеметрии, только чтение. Запросы: счётчики и исключения объектов (`cat{2} on sofa -dog`), расположение (`@top`), OCR с regex (`text:/INV-\d+/`), качество и цвет (`-blur`, `-dark`, `red mug`), CLIP по смыслу (`clip:&quot;wild animals in nature&quot;`) и `--similar ref.jpg` для дублей. Флаги как у grep: `-r`, `-l`, `-0` для xargs, `-c`, `-v`, `--json/--jsonl`, `--contact-sheet out.jpg` (одна сетка с подписями), `--explain` (почему картинка подошла). Коды выхода 0/1/2. Форматы: JPEG, PNG, WebP, HEIC, 16 RAW. Модели на ONNX: 31 пакет (YOLO, DETR, OCR, CLIP, SigLIP 2), есть `--commercial-only`.</p><p>По их бенчмаркам на CPU: кэшированный запрос 28–43 мс, 1000 картинок через CLIP — 9,5 с и 267 МБ. В агентном тесте со скиллом picgrep F1 0,880 против 0,829 у rclip-скилла и 0,715 у агента без инструмента, при этом открыто 27 картинок вместо 446 и 357. Но это один прогон, 45 попыток, разница небольшая. Минусы: счёт по одному кадру, ошибки детектора (порог 0,35), часть моделей с AGPL или некоммерческой лицензией, `clip/open` только на английском.</p><p>Для твоего сетапа: агент перестаёт «смотреть» сотни картинок, а спрашивает индекс. Полезно для reference-videos, montage, скриншотов и тг-вложений. Есть готовые Agent Skill для Claude Code и MCP по stdio. Первый шаг: поставить через Homebrew или curl-скрипт из README и выполнить `picgrep -r --jsonl &quot;text:/INV-\d+/&quot; ./папка`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Поставить picgrep и скормить его `--jsonl` в скилл reference-videos/montage, чтобы агент отбирал кадры и рефы запросом, а не открывал каждую картинку?</li><li>Поставить их Agent Skill для Claude Code и сравнить на наших папках со скриншотами и рефами, сколько картинок агент открывает с ним и без?</li><li>Использовать `--contact-sheet out.jpg` как приём: одна сетка с подписями вместо десятков картинок в контексте субагента — добавить в скилл image-create или review-page?</li><li>Для офлайн-песочниц выполнить `picgrep setup --with-clip` и задать `PICGREP_OFFLINE=1` в окружении бота?</li></ul></div>
+      <a class="source" href="https://github.com/sunmodza/picgrep" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s2">
+      <div class="meta"><span class="number">02</span><span>Hacker News</span><span>31.12</span></div>
+      <h2>Брендан Грегг описал, как использует промпты и агентов для оптимизации производительности</h2>
+      <div class="gist"><p>Брендан Грегг (автор книг и инструментов по perf, сейчас в OpenAI) в посте от 29.12.2026 описывает третью эру перформанс-инжиниринга: после математики (1960–2000-е) и инструментов (2000–2020-е) идут промпты, скиллы и агенты. Рабочий промпт: агент берёт час CPU-профиля из continuous profiler и выдаёт 10 оптимизаций таблицей, отсортированной по ожидаемому ускорению, с колонкой trade-offs. Код на этом шаге не пишет. В промпте есть пункты «пропусти то, что уже чинит кто-то другой или недавно запушено» (инструмент заново находил чужие недеплоенные фиксы) и «используй субагентов». Затем из списка выбирают пункты, агент строит canary/staging и статистические тесты и открывает PR; сотрудники так чинят десятки проблем в неделю. Коллеги собрали 24x7 систему, которая находит регрессии и предлагает фиксы, но человек пока одобряет (Performance Factory от OpenAI). Анализаторы он прогонял на сотнях perf-лабораторий, чтобы мерить долю решённых: убедительный, но неверный анализ — главный риск. Полного текста промпта в посте нет (в пересказе страницы он не вошёл), есть слайды и видео докладов SREcon EU 2026 и LPC 2026.</p><p>В обсуждении HN: «найди 10 проблем» заставляет выдумывать слабые кандидаты, число лучше давать как максимум; просить счётчики железа (cache misses, IPC); разрешать ломать совместимость; давать агенту хороший профайлер; делать мини-стенд с известной проблемой для сравнения моделей и промптов. Для вас: ваш Workflow и субагенты уже покрывают схему «список кандидатов → исполнители». Новое — шаблон «сначала таблица с trade-offs без кода» и оценка качества анализатора на наборе известных случаев. Первый шаг: скачать слайды SREcon2026EU_PerformancePrompts.pdf и прогнать такой промпт на профиле вашего бота.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в скилл code-investigation или отдельный скилл «perf-prompt»: профиль → таблица до 10 оптимизаций с ожидаемым ускорением и trade-offs, без кода, число как максимум, не квота.</li><li>Вписать в такой промпт пункт «пропусти то, что уже чинится в открытых ветках/PR/тикетах Backlog.md» — Грегг добавил его из-за повторных находок.</li><li>Собрать мини-стенд для оценки: несколько известных проблем с pass/fail и прогонять на них промпты и модели (Opus/Sonnet/Codex) при смене промптов.</li><li>После автономного прогона добавить шаг уточняющих вопросов «почему нельзя сделать Y?» и разрешение ломать совместимость.</li></ul></div>
+      <a class="source" href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s3">
+      <div class="meta"><span class="number">03</span><span>GitHub</span><span>02.01</span></div>
+      <h2>Bleed: бесплатный браузерный дизайн-редактор с MCP, в который агент может править тот же файл, что и человек</h2>
+      <div class="gist"><p>Bleed (anomalyco/bleed, MIT, создан 2026-12-29, 2501 звезда) — дизайн-инструмент в браузере без аккаунта: вёрстка (auto layout, CSS Grid), фоторедактор (52 неразрушающие коррекции, GPU-удаление фона), живые шейдеры (14 встроенных + свой WGSL) и экспорт кода (CSS, HTML, Tailwind, React, SwiftUI, DTCG-токены). Открывает .fig, .psd, .ai, .pdf, .svg, экспортирует PSD, SVG, PDF, PNG и др. Написан на языке Blood (~285 тыс. строк), компилируется в WebAssembly и нативные бинарники; рендер WebGPU с откатом на WebGL2.</p><p>Для агентов: хостед MCP `https://bleed.build/mcp` (тип http), 105 инструментов документа, 7 проектных и 623 RPC-команды. В редакторе Agents → Connect agent выдаёт код `bdp_...`, агент вызывает `project_connect`; доступ read/comment/edit на срок от 15 минут до 24 часов (по умолчанию 4). 157 дизайн-правил проверяют вывод агента, целый ход агента откатывается одним кликом. Есть локальный `bleed mcp` без браузера и скилл `skills/bleed-design/SKILL.md`. Оговорка: через хостед-эндпоинт сервер может читать запросы агента, локальный режим держит ключ у вас.</p><p>Для вас это готовый визуальный слой для агентов: макеты, тумбнейлы и превью для mediaresource можно отдавать Claude Code через MCP вместо генерации картинок. Первый шаг: `docker build -t bleed .` и `docker run --rm -p 127.0.0.1:48995:48995 bleed`, затем добавить `bleed mcp` в MCP-конфиг и прочитать `skills/bleed-design/SKILL.md`. Для быстрой проверки: `bleed new poster.bleed --sample showcase` и `bleed --file poster.bleed render -o look.png`.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Подключить `bleed mcp` (локальный, без браузера) как MCP-сервер к Claude Code и прогнать на одном тумбнейле из mediaresource.</li><li>Забрать `skills/bleed-design/SKILL.md` как образец и сделать по нему свой скилл-обёртку рядом с frontend/image-create.</li><li>Использовать `bleed --file x.bleed render -o look.png` как шаг проверки результата: агент правит макет, рендерит PNG и смотрит на него.</li><li>Перенять приём: 157 дизайн-правил, проверяющих вывод агента, и откат целого хода одним кликом, как идею для наших гейтов.</li></ul></div>
+      <a class="source" href="https://github.com/anomalyco/bleed" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s4">
+      <div class="meta"><span class="number">04</span><span>GitHub</span><span>02.01</span></div>
+      <h2>Три скилла для агента: PRINCIPLES.md, GOALS.md и проверка новых идей дешёвым тестом, с проверяющим скриптом</h2>
+      <div class="gist"><p>Репозиторий frankchu91/elemental-agent-skills (MIT, создан 2026-12-29, 349 звёзд) — три скилла для Claude Code и Codex, каждый ведёт один Markdown-файл в проекте. /design-principles решает, как разрешать компромиссы, и поддерживает PRINCIPLES.md (правила решений, а не декларации ценностей). /project-goals задаёт, как измерять успех, в целом и по подсистемам, и ведёт GOALS.md: у каждой цели baseline, target и guardrail. /empirical-research проверяет новую задачу против первых двух, начиная с самого дешёвого теста, который может её опровергнуть, и пишет вердикт в docs/research/*.md. Принципы ограничивают цели, цели судят исследования, вердикты возвращаются в принципы и цели; менять принципы и цели агент может только предложением, утверждает человек.</p><p>Есть скрипт tools/elemental.py (стандартная библиотека): init, check, research new, audit. У принципов и целей стабильные ID (P1, G2), вердикт обязан на них ссылаться, иначе check падает; вердикт ровно один: adopt, adapt, reject или ask. Цель без guardrail тоже не проходит, check --strict падает ещё и на устаревших baseline. Авторы прогнали 195 запусков на 13 решениях и двух моделях (Opus, Haiku), оценка скриптом. Верных решений: Opus 25/26 со скиллами и файлами, 26/26 только с файлами, 21/26 без всего. Сами скиллы точность над голыми файлами не подняли, их плюс — след для аудита: цитируемая проверенная запись 65/65 против 3/65 только с файлами. Ограничения: один тестовый проект, файлы писались вручную, пользу скиллов для их написания не мерили.</p><p>У тебя уже есть grilling, council, task-context и review-page, так что новое здесь — постоянные файлы PRINCIPLES.md/GOALS.md с ID и машинная проверка ссылок. Первый шаг: /plugin marketplace add frankchu91/elemental-agent-skills, затем /plugin install elemental@elemental-agent-skills.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в проект с автономным циклом (/loop, /schedule) GOALS.md с baseline, target и guardrail у каждой цели и прогонять `elemental.py check` как гейт в quality-gates</li><li>Завести PRINCIPLES.md с ID (P1, P2) и требовать в итоговом отчёте сабагента ссылку на принцип, повлиявший на решение, а в вердикте council или review-page — ID</li><li>Вписать в скилл task-framing или feature-build правило: новую идею сначала проверять самым дешёвым тестом на опровержение, вердикт одним из adopt/adapt/reject/ask в docs/research/</li><li>Закрепить в CLAUDE.md: агент правит PRINCIPLES.md и GOALS.md только предложением, утверждает человек</li></ul></div>
+      <a class="source" href="https://github.com/frankchu91/elemental-agent-skills" target="_blank" rel="noopener">Источник</a>
+    </article>
+    <article class="story" id="s5">
+      <div class="meta"><span class="number">05</span><span>GitHub</span><span>02.01</span></div>
+      <h2>Скилл better-microcopy: агент пишет короткие подписи кнопок, диалоги и ошибки, не теряя важных деталей</h2>
+      <div class="gist"><p>Репозиторий rileycx/better-microcopy (создан 2026-12-29, 387 звёзд) — один файл skills/better-microcopy/SKILL.md для кодинг-агентов. Он убирает лишний текст в кнопках, диалогах и сообщениях об ошибках, но оставляет то, что нужно для решения. Порядок работы: агент читает окружающий UI и код за действием, сначала пишет подпись кнопки, потом спрашивает себя, что читатель всё ещё может понять неверно по заголовку и кнопкам. Если не может проверить, что делает действие, он должен спросить или пометить пробел. Правит только UI-текст. Примеры: в диалоге переименования можно убрать инструкцию, а в диалоге удаления нужно сказать, можно ли восстановить папку; на кнопке экспорта — число записей («280 customers»), если обработчик выгружает все совпадения.</p><p>Бенчмарк авторский: 24 английские задачи на трёх моделях, два ИИ-ревьюера вслепую. Без скилла 61/72, со скиллом 71/72 (Sonnet 5.6: 17→24 из 24). Но промпт в одно предложение дал 69/72, так что выигрыш от самого скилла невелик. Люди не проверяли, стали ли экраны понятнее; только английский.</p><p>Для тебя это готовый образец узкого скилла с проверкой через код («не пиши про действие, пока не прочитал обработчик») и честным сравнением с минимальным промптом. Первый шаг: `npx skills add rileycx/better-microcopy` и прогнать на одном диалоге в своём боте или UI. Либо прочитать SKILL.md и вставить правило в skill frontend.</p></div>
+      <div class="take"><span class="label">Что взять себе</span><ul><li>Добавить в скилл frontend правило: перед текстом кнопки или диалога прочитать обработчик действия, а если не ясно, что оно делает, спросить, а не угадывать.</li><li>Для диалогов удаления, экспорта и отмены подписки требовать в тексте последствия: можно ли восстановить, сколько записей, когда кончается доступ.</li><li>Свои скиллы сравнивать с промптом в одно предложение на 20+ задачах с ревью двумя моделями вслепую. Здесь разница была 71 против 69 из 72.</li></ul></div>
+      <a class="source" href="https://github.com/rileycx/better-microcopy" target="_blank" rel="noopener">Источник</a>
+    </article>
+<h2 class="section-title">Python и backend</h2>
+  </section>
+  <footer class="problems"><span>Источники с проблемами</span><ul><li>Codex CLI releases: nothing new for 30 days</li><li>Reddit: HTTP Error 404: Not Found</li><li>Astral blog: nothing new for 30 days</li><li>Pydantic releases: nothing new for 30 days</li></ul></footer>
+</main>
+
+</body>
+</html>
